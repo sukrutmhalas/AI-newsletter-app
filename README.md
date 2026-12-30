@@ -32,7 +32,9 @@
 
 The 34 concepts are only the start. They give anyone who isn't well versed in AI a place to begin their learning journey, from “What is machine learning?” to agents and AI law.
 
-**Planned next:** once a reader has caught up with those, the app adds one new concept every day, so their knowledge keeps growing. This isn't built yet. The demo stays at the first 34.
+Once a reader has caught up with those, the app adds one new concept every day, weekends included, so their knowledge keeps growing. If five new ones are waiting unread, it pauses until the reader catches up.
+
+**Where this stands:** it is built into my own version and was tested with made-up concepts. It starts the morning after I finish the first 34, so no real one has been added yet. The demo doesn’t have it and stays at the first 34.
 
 ## Why I built it
 
