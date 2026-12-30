@@ -1,4 +1,4 @@
-// Takes the README's screenshots: the app's own pages in a browser at the size of a Pixel 6a, with the sample content.
+// Takes the README's screenshots: the app's own pages in a browser at the size of a Pixel 6a, in dark mode, with the sample content.
 //   NODE_PATH=$(npm root -g) node tools/screenshots.cjs [output folder]
 // Needs Playwright with Chromium, and Python 3. With --serve it only starts a local preview and prints the address.
 const{chromium}=require('playwright'),fs=require('fs'),os=require('os'),path=require('path'),http=require('http'),{execFileSync}=require('child_process');
@@ -12,11 +12,11 @@ r.writeHead(200,{'content-type':type[path.extname(f)]||'application/octet-stream
 (async()=>{await new Promise(r=>srv.listen(serve?8080:0,'127.0.0.1',r));const url=`http://127.0.0.1:${srv.address().port}/news.html#`;
 if(serve)return console.log('Open '+url+'path and press Ctrl+C to stop.');
 fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
-const shot=async(name,tab,act,dark)=>{const c=await b.newContext({viewport:{width:412,height:870},deviceScaleFactor:2,hasTouch:true,isMobile:true,colorScheme:dark?'dark':'light'}),p=await c.newPage();
+const shot=async(name,tab,act)=>{const c=await b.newContext({viewport:{width:412,height:870},deviceScaleFactor:2,hasTouch:true,isMobile:true,colorScheme:'dark'}),p=await c.newPage();
 p.on('pageerror',e=>{console.error(name,e.message);process.exitCode=1});p.on('console',m=>{if(m.type()==='error'){console.error(name,m.text());process.exitCode=1}});
 await p.addInitScript(d=>{localStorage['me-docs']||=d},docs);await p.goto(url+tab);await p.waitForTimeout(2500);if(act)await act(p);await p.waitForTimeout(700);await p.screenshot({path:path.join(out,name+'.png')});await c.close()};
 const frame=(p,s)=>p.frames().filter(f=>f!==p.mainFrame()&&!f.isDetached()&&f.url().includes(s)).at(-1);
 const month=async p=>{await frame(p,'market').getByRole('button',{name:'Chip designer'}).tap();await frame(p,'market').locator('.per button').nth(2).tap()};
-await Promise.all([shot('path','path'),shot('today','today'),shot('map','map-view'),shot('models','models'),shot('shares','market',month,true),
+await Promise.all([shot('path','path'),shot('today','today'),shot('map','map-view'),shot('models','models'),shot('shares','market',month),
 shot('quiz','map-view',async p=>{const f=frame(p,'map');await f.locator('#mode').tap();await f.getByText('All topics').tap();await f.getByRole('button',{name:/^Start/}).tap();await p.waitForTimeout(400);await f.locator('#opts button').first().tap()})]);
 await b.close();srv.close();fs.rmSync(www,{recursive:true})})();

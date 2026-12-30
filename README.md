@@ -1,6 +1,6 @@
 # Next Word
 
-**An Android app for staying up to date with AI in a few minutes a day.** It covers:
+**Next Word is an Android app for staying up to date with AI in a few minutes a day.** It covers:
 
 - **What is happening:** one main story each weekday and why it matters at work, instead of a flood of headlines
 - **Which AI models lead:** the top models, how they score on benchmarks, and which ones you can download
@@ -9,14 +9,14 @@
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/screenshots/path.png" width="240" alt="Path tab with the next concept to learn"><br><b>Path</b><br>The first 34 concepts, one next step</td>
-<td align="center" width="33%"><img src="docs/screenshots/today.png" width="240" alt="Today tab with a sample edition"><br><b>Today</b><br>A short edition, with “Can you skip it?”</td>
-<td align="center" width="33%"><img src="docs/screenshots/map.png" width="240" alt="Map tab with concepts joined by lines"><br><b>Map</b><br>How the concepts connect</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/path.png" width="240" alt="Path tab with the next concept to learn"><br><b>Path</b><br>One next step at a time</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/today.png" width="240" alt="Today tab with a sample edition"><br><b>Today</b><br>One short edition a day</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/map.png" width="240" alt="Map tab with concepts joined by lines"><br><b>Map</b><br>How the concepts connect</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/quiz.png" width="240" alt="Quiz question with the answer explained"><br><b>Quiz</b><br>Missed questions come back sooner</td>
-<td align="center"><img src="docs/screenshots/models.png" width="240" alt="Models tab with a bar chart of sample scores"><br><b>Models</b><br>Open and closed models compared</td>
-<td align="center"><img src="docs/screenshots/shares.png" width="240" alt="Shares tab in dark mode with the biggest days numbered"><br><b>Shares</b><br>The biggest days, each with a reason</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/quiz.png" width="240" alt="Quiz question with the answer explained"><br><b>Quiz</b><br>Missed questions come back</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/models.png" width="240" alt="Models tab with a bar chart of sample scores"><br><b>Models</b><br>Open and closed models compared</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/shares.png" width="240" alt="Shares tab with the biggest days numbered"><br><b>Shares</b><br>Why the big days happened</td>
 </tr>
 </table>
 
