@@ -1,0 +1,1872 @@
+{
+ "a2a": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does the Agent2Agent protocol let agents do?",
+    "right": "Find each other and work together",
+    "why": "It is an open standard for agents from different vendors.",
+    "wrong": [
+     {
+      "note": "It is about communication, not training.",
+      "text": "Train each other to become better models"
+     },
+     {
+      "note": "It does not work that way, and sharing logins is unsafe.",
+      "text": "Share one login for all company systems"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How do A2A and MCP differ?",
+    "right": "A2A links agents to each other; MCP links an agent to tools",
+    "why": "One is for agent to agent, the other for agent to tool.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "A2A links an agent to tools; MCP links agents to each other"
+     },
+     {
+      "note": "They do different jobs and can be used together.",
+      "text": "They are competing versions of the same thing"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "When is A2A most likely to matter to you?",
+    "right": "When your agent must deal with a supplier's agent",
+    "why": "It matters when a process crosses company or vendor lines.",
+    "wrong": [
+     {
+      "note": "No second agent is involved.",
+      "text": "When one bot copies data between two spreadsheets"
+     },
+     {
+      "note": "You may not need it yet.",
+      "text": "When all your agents already run in one platform"
+     }
+    ]
+   }
+  ]
+ },
+ "agent-skills": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is an agent skill?",
+    "right": "Written instructions that teach an agent one task",
+    "why": "It is a folder of instructions, sometimes with templates or scripts.",
+    "wrong": [
+     {
+      "note": "That is an eval or a benchmark.",
+      "text": "A score that shows how well an agent performs its tasks"
+     },
+     {
+      "note": "It is meant for the agent.",
+      "text": "A certificate for people who use AI"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does a skill differ from a tool?",
+    "right": "A skill explains how; a tool lets the agent act",
+    "why": "A tool gives an ability. A skill gives the know-how to use it well.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "A skill lets the agent act; a tool explains how"
+     },
+     {
+      "note": "They do different jobs and work well together.",
+      "text": "There is no difference"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Your team always writes monthly reports in the same way. How could a skill help?",
+    "right": "The agent follows your written procedure each time",
+    "why": "You write the procedure once, and the agent can follow it every time.",
+    "wrong": [
+     {
+      "note": "That is the opposite of what you want.",
+      "text": "The agent designs a new and better layout every month"
+     },
+     {
+      "note": "It still needs the figures.",
+      "text": "The agent no longer needs any data"
+     }
+    ]
+   }
+  ]
+ },
+ "ai-agent": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What makes an AI system an agent?",
+    "right": "It chooses its own next steps to reach a goal",
+    "why": "An agent decides what to do next, uses tools and checks results.",
+    "wrong": [
+     {
+      "note": "That is only presentation.",
+      "text": "It has a friendly name and a picture"
+     },
+     {
+      "note": "That is a simple chatbot.",
+      "text": "It answers one question at a time and then waits for the next"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What does an agent do that a fixed workflow does not?",
+    "right": "Decide the order of the steps itself",
+    "why": "In a workflow the steps are set in advance. An agent chooses them.",
+    "wrong": [
+     {
+      "note": "Both are software.",
+      "text": "Run without any computer"
+     },
+     {
+      "note": "Fixed workflows are the more predictable of the two.",
+      "text": "Guarantee the same result each time"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Every expense claim follows the same five steps. What should you build?",
+    "right": "A fixed workflow",
+    "why": "When the steps are known, a fixed workflow is cheaper and more predictable.",
+    "wrong": [
+     {
+      "note": "It costs more and adds risk without a benefit.",
+      "text": "An agent that decides the steps"
+     },
+     {
+      "note": "This adds even more complexity.",
+      "text": "A team of several agents"
+     }
+    ]
+   }
+  ]
+ },
+ "ai-benchmark": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is an AI benchmark?",
+    "right": "A fixed exam many models take, so results can be compared",
+    "why": "Everyone takes the same test, so the scores can be compared.",
+    "wrong": [
+     {
+      "note": "That measures popularity, not ability.",
+      "text": "A record of how many people use each model every month"
+     },
+     {
+      "note": "Price is a separate comparison.",
+      "text": "A model's price list"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does a benchmark differ from your own evals?",
+    "right": "It compares models in general; evals test your process",
+    "why": "A high general score does not prove that a model fits your task.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "It tests your process; evals compare models in general"
+     },
+     {
+      "note": "A general exam cannot know your cases.",
+      "text": "It is always more accurate for your work"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A model tops the ranking this week. How should you use that?",
+    "right": "Shortlist it, then test it on your own cases",
+    "why": "Rankings change within weeks and hide strengths and weaknesses.",
+    "wrong": [
+     {
+      "note": "You do not yet know if it suits your work.",
+      "text": "Switch all your processes to it before it changes again"
+     },
+     {
+      "note": "They are useful for a first selection.",
+      "text": "Ignore all rankings"
+     }
+    ]
+   }
+  ]
+ },
+ "ai-capex": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is AI capital spending?",
+    "right": "Money put into data centres and chips",
+    "why": "Companies buy long-lasting things such as buildings and hardware.",
+    "wrong": [
+     {
+      "note": "Salaries are usually running costs.",
+      "text": "Salaries of AI trainers"
+     },
+     {
+      "note": "That is what customers pay.",
+      "text": "The price of a chatbot subscription"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does it differ from the cost of inference?",
+    "right": "It is investment up front; inference is the cost of each use",
+    "why": "First you build the data centre, then you pay to run answers in it.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "It is the cost of each use; inference is the investment"
+     },
+     {
+      "note": "One is building, the other is running.",
+      "text": "It is the same cost, but reported once a year"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A company raises its AI spending and its share price falls. What is a likely reason?",
+    "right": "Investors doubt that the spending will pay off",
+    "why": "Investors watch whether the money will come back as profit.",
+    "wrong": [
+     {
+      "note": "Sometimes the price rises on the same news.",
+      "text": "Spending more money always lowers a company's share price"
+     },
+     {
+      "note": "They are.",
+      "text": "Companies are not allowed to invest in AI"
+     }
+    ]
+   }
+  ]
+ },
+ "ai-chips": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What are most chips used for AI?",
+    "right": "GPUs, which run many calculations at once",
+    "why": "Training and running models needs many calculations side by side.",
+    "wrong": [
+     {
+      "note": "Memory is needed too, but it does not do the calculating.",
+      "text": "Memory chips, which store the finished answers"
+     },
+     {
+      "note": "They can do it, but far too slowly for large models.",
+      "text": "Ordinary office computer processors"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Research on 2025 found two main limits on AI chip supply. Which were they?",
+    "right": "Advanced packaging and fast memory",
+    "why": "Epoch AI found that packaging and high-bandwidth memory were the tightest points.",
+    "wrong": [
+     {
+      "note": "These were not the tightest points.",
+      "text": "The design of the processor and its software"
+     },
+     {
+      "note": "These matter for data centres, but the study pointed to chip parts.",
+      "text": "Electricity and trained staff"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "You want to follow AI suppliers in the market news. Which group belongs on your list?",
+    "right": "Chip designers, chip makers and memory makers",
+    "why": "All three groups are needed to build an AI chip.",
+    "wrong": [
+     {
+      "note": "They depend on the suppliers, but are not suppliers of chips.",
+      "text": "Only the companies that make well-known chatbots"
+     },
+     {
+      "note": "They buy the chips.",
+      "text": "Only the companies that rent out data centres"
+     }
+    ]
+   }
+  ]
+ },
+ "ai-governance": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is AI governance?",
+    "right": "Rules, roles and checks for using AI",
+    "why": "It decides who may use AI for what, and who checks it.",
+    "wrong": [
+     {
+      "note": "It is about how organisations manage AI.",
+      "text": "A government that is run by AI"
+     },
+     {
+      "note": "A filter can be one part of it, but governance is wider.",
+      "text": "Software that blocks every risky AI answer"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does governance relate to the law?",
+    "right": "The law sets the minimum; governance is how you meet it",
+    "why": "Good governance covers legal duties and your own risks.",
+    "wrong": [
+     {
+      "note": "Your own rules cannot do that.",
+      "text": "Governance replaces the law once a company has its own rules"
+     },
+     {
+      "note": "Governance also covers your own standards.",
+      "text": "They are the same thing"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Your company uses many AI tools, but nobody has an overview. What is a good first step?",
+    "right": "A list of systems, owners and risks",
+    "why": "You cannot manage what you have not listed.",
+    "wrong": [
+     {
+      "note": "This often pushes use out of sight.",
+      "text": "A ban on all AI tools until further notice"
+     },
+     {
+      "note": "It does not give you an overview.",
+      "text": "A larger model for everyone"
+     }
+    ]
+   }
+  ]
+ },
+ "chip-export-controls": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What do chip export controls limit?",
+    "right": "Which countries may buy advanced AI chips",
+    "why": "Governments limit who can get advanced chips and the machines that make them.",
+    "wrong": [
+     {
+      "note": "That would be a technical or energy rule.",
+      "text": "How much power an advanced AI chip may use"
+     },
+     {
+      "note": "They are about sales and access.",
+      "text": "How long a chip may be used before it is replaced"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "The US law passed in December 2026 covers more than selling chips. What else?",
+    "right": "Using such chips through a cloud service",
+    "why": "Renting access through the cloud can give the same computing power as buying.",
+    "wrong": [
+     {
+      "note": "Everyday use like this is not the target.",
+      "text": "Using a chatbot to write business emails abroad"
+     },
+     {
+      "note": "The law is about advanced chips and access to them.",
+      "text": "Publishing research papers about AI"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "New export limits are announced. Whose share price would you check first?",
+    "right": "Companies that sell advanced chips abroad",
+    "why": "The limits decide where these companies may sell.",
+    "wrong": [
+     {
+      "note": "They are not directly affected.",
+      "text": "Companies that write software for local shops"
+     },
+     {
+      "note": "There is no direct link.",
+      "text": "Companies that use AI only for their own emails"
+     }
+    ]
+   }
+  ]
+ },
+ "closed-model": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is a closed model?",
+    "right": "One you can only use through a provider's service",
+    "why": "The weights are not published, so you cannot run it yourself.",
+    "wrong": [
+     {
+      "note": "That is a retired model. Closed is about access.",
+      "text": "One that its maker no longer updates or supports"
+     },
+     {
+      "note": "It is the other way round: you normally reach it online.",
+      "text": "One that works only without the internet"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What do you give up with a closed model compared with an open-weight one?",
+    "right": "The option to run it on your own computers",
+    "why": "You depend on the provider for price, availability and data handling.",
+    "wrong": [
+     {
+      "note": "Closed models can handle business documents.",
+      "text": "The option to use it for business documents"
+     },
+     {
+      "note": "You normally do pay the provider.",
+      "text": "The need to pay for use"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A small team without servers wants a strong model quickly. What is a sensible start?",
+    "right": "A closed model through a provider",
+    "why": "The provider runs everything, so the team can begin at once.",
+    "wrong": [
+     {
+      "note": "This takes money, time and skills the team lacks.",
+      "text": "Buying servers and running the largest open model"
+     },
+     {
+      "note": "This is very expensive.",
+      "text": "Training a new model"
+     }
+    ]
+   }
+  ]
+ },
+ "computer-use": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "How does computer use work?",
+    "right": "The AI looks at the screen, then clicks and types",
+    "why": "It works from screenshots, with mouse and keyboard.",
+    "wrong": [
+     {
+      "note": "That would be a direct connection, without the screen.",
+      "text": "The AI reads the program's data directly"
+     },
+     {
+      "note": "The AI does the clicking.",
+      "text": "A person clicks and types while the AI gives advice"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does it differ from robotic process automation?",
+    "right": "It reacts to what it sees instead of following a script",
+    "why": "A bot repeats fixed steps. Computer use decides from the screen.",
+    "wrong": [
+     {
+      "note": "It can misclick or misread. Scripts are steadier on stable screens.",
+      "text": "It is always the more reliable choice for repeated tasks"
+     },
+     {
+      "note": "It can do both.",
+      "text": "It can only read, never click"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "When is computer use a reasonable choice?",
+    "right": "An old system has no other way in",
+    "why": "It can reach systems that offer no other access, within a restricted environment.",
+    "wrong": [
+     {
+      "note": "The direct connection is faster and more precise.",
+      "text": "A direct connection to the system already exists"
+     },
+     {
+      "note": "Important steps need a person to confirm.",
+      "text": "Payments must go out with nobody checking"
+     }
+    ]
+   }
+  ]
+ },
+ "context-engineering": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is context engineering?",
+    "right": "Choosing everything the model sees for a task",
+    "why": "It covers instructions, documents, tools and message history.",
+    "wrong": [
+     {
+      "note": "That is hardware design.",
+      "text": "Building the chips a model runs on"
+     },
+     {
+      "note": "That happens after the answer.",
+      "text": "Rewriting a model's answers so they read more naturally"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does it differ from prompt engineering?",
+    "right": "It covers all the information, not just the instructions",
+    "why": "Prompt engineering is about the wording of instructions. Context engineering is the wider job.",
+    "wrong": [
+     {
+      "note": "Length is a small part of it.",
+      "text": "It is only about writing shorter prompts"
+     },
+     {
+      "note": "That is fine-tuning.",
+      "text": "It changes the model's internal numbers through extra training"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "An assistant gives vague answers about your returns process. What is a sensible first step?",
+    "right": "Check that it is given the current returns policy",
+    "why": "Poor answers often come from missing information, and that is quick to fix.",
+    "wrong": [
+     {
+      "note": "It would still lack the policy.",
+      "text": "Switch to a larger and more expensive model right away"
+     },
+     {
+      "note": "This is slow, costly and rarely needed.",
+      "text": "Train a new model from scratch"
+     }
+    ]
+   }
+  ]
+ },
+ "embeddings": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What are embeddings?",
+    "right": "Lists of numbers that capture meaning",
+    "why": "Items with similar meaning get similar numbers.",
+    "wrong": [
+     {
+      "note": "That is the everyday meaning of embedding.",
+      "text": "Images and charts placed inside a text document"
+     },
+     {
+      "note": "They have nothing to do with access.",
+      "text": "Passwords stored in a database"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does search with embeddings differ from keyword search?",
+    "right": "It matches meaning, even when the words differ",
+    "why": "Similar meanings sit close together, so different wording can still match.",
+    "wrong": [
+     {
+      "note": "That is keyword search.",
+      "text": "It only finds exact spelling"
+     },
+     {
+      "note": "It works on the content itself.",
+      "text": "It looks at file names and dates rather than the content"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Customers describe the same fault in many different words. How can embeddings help?",
+    "right": "By grouping tickets with similar meaning",
+    "why": "Tickets about the same fault get similar numbers, so they can be grouped.",
+    "wrong": [
+     {
+      "note": "They only represent content.",
+      "text": "By repairing the fault"
+     },
+     {
+      "note": "You would lose real complaints.",
+      "text": "By deleting tickets with spelling mistakes"
+     }
+    ]
+   }
+  ]
+ },
+ "eu-ai-act": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "How does the EU AI Act sort uses of AI?",
+    "right": "By risk",
+    "why": "Some uses are banned, high-risk ones have strict duties, and others need openness.",
+    "wrong": [
+     {
+      "note": "Cost does not decide the duties.",
+      "text": "By price"
+     },
+     {
+      "note": "Use in the EU is what matters.",
+      "text": "By the country the model comes from"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does the law treat high-risk uses compared with banned ones?",
+    "right": "High-risk uses are allowed under strict duties",
+    "why": "High risk means careful, not forbidden.",
+    "wrong": [
+     {
+      "note": "Only some uses are banned.",
+      "text": "Both are forbidden, but banned uses carry higher fines"
+     },
+     {
+      "note": "They have the strictest duties of the permitted uses.",
+      "text": "High-risk uses have no rules"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "You plan to automate CV screening in the EU. What should you do first?",
+    "right": "Check the risk level and get legal advice",
+    "why": "AI for hiring can fall under the high-risk rules.",
+    "wrong": [
+     {
+      "note": "Changing it later is costly and risky.",
+      "text": "Launch it first and check the rules once it works well"
+     },
+     {
+      "note": "Hiring is one of the high-risk areas.",
+      "text": "Assume it is a minimal-risk use"
+     }
+    ]
+   }
+  ]
+ },
+ "evals": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is an eval?",
+    "right": "A test that scores an AI system's output",
+    "why": "You give the system an input and score what comes out.",
+    "wrong": [
+     {
+      "note": "A licence is a legal permission.",
+      "text": "A licence to use a model"
+     },
+     {
+      "note": "A list does not measure quality.",
+      "text": "A list of the features that an AI system offers"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Who or what can do the scoring in an eval?",
+    "right": "Code, another model or a person",
+    "why": "All three are used, and each has strengths and weaknesses.",
+    "wrong": [
+     {
+      "note": "Code and models can score too, often faster.",
+      "text": "Only a person"
+     },
+     {
+      "note": "You can and should run your own.",
+      "text": "Only the company that made the model"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "The model behind your invoice process gets an update. What should you do?",
+    "right": "Run your test cases again",
+    "why": "Re-running the same tests shows whether the process still works.",
+    "wrong": [
+     {
+      "note": "An update can make some tasks worse.",
+      "text": "Assume it is better because it is newer"
+     },
+     {
+      "note": "By then the damage is done.",
+      "text": "Wait for customers to complain"
+     }
+    ]
+   }
+  ]
+ },
+ "fine-tuning": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is fine-tuning?",
+    "right": "Extra training on your own examples",
+    "why": "An existing model is trained a little further on a smaller set of examples.",
+    "wrong": [
+     {
+      "note": "That does not change the model.",
+      "text": "Writing a longer and clearer prompt for a model"
+     },
+     {
+      "note": "That is managing capacity.",
+      "text": "Turning down the number of users"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "When does fine-tuning fit better than RAG?",
+    "right": "When you need a consistent style or format",
+    "why": "Fine-tuning shapes behaviour. RAG supplies facts.",
+    "wrong": [
+     {
+      "note": "RAG suits this, because you only update documents.",
+      "text": "When the facts it needs change every single week"
+     },
+     {
+      "note": "Fine-tuning depends on good examples.",
+      "text": "When you have no example data"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A team wants to fine-tune because answers are poor. What do you suggest first?",
+    "right": "Try better instructions and RAG",
+    "why": "Instructions and RAG are quicker and cheaper to try.",
+    "wrong": [
+     {
+      "note": "That is a big effort before trying cheaper options.",
+      "text": "Collect 100,000 examples straight away"
+     },
+     {
+      "note": "It is too early to give up.",
+      "text": "Stop using AI for this task"
+     }
+    ]
+   }
+  ]
+ },
+ "hallucination": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is a hallucination in AI?",
+    "right": "A false answer that sounds right",
+    "why": "The model states something untrue with confidence.",
+    "wrong": [
+     {
+      "note": "An AI picture is not an error in itself.",
+      "text": "A picture made by AI"
+     },
+     {
+      "note": "Refusing is not the same as making something up.",
+      "text": "An answer the model refuses to give you"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Why do language models hallucinate?",
+    "right": "They predict likely text, not checked facts",
+    "why": "Likely text is often true, but not always.",
+    "wrong": [
+     {
+      "note": "A model can lean that way, but the root cause is that it predicts text.",
+      "text": "They are designed to give the answer people want to hear"
+     },
+     {
+      "note": "A shortage makes them slow, not wrong.",
+      "text": "They run out of computing power"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "An assistant writes a report with five study references. What do you do?",
+    "right": "Check that each study exists and says this",
+    "why": "Invented sources are a common form of hallucination.",
+    "wrong": [
+     {
+      "note": "Made-up references often look complete.",
+      "text": "Trust it, because the references look complete"
+     },
+     {
+      "note": "It can confirm a wrong answer too.",
+      "text": "Ask it whether it is sure and accept a yes"
+     }
+    ]
+   }
+  ]
+ },
+ "human-in-the-loop": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does \"human in the loop\" mean?",
+    "right": "A person takes part in an automated process",
+    "why": "The person can approve, correct or stop what the system does.",
+    "wrong": [
+     {
+      "note": "There is automation, plus a person.",
+      "text": "A process with no automation"
+     },
+     {
+      "note": "It refers to a real person.",
+      "text": "A model is trained to behave as a person would"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Which question helps you decide where to place a person?",
+    "right": "What would a mistake cost, and can it be undone?",
+    "why": "Put people where mistakes are costly or permanent.",
+    "wrong": [
+     {
+      "note": "Easy steps may not be the risky ones.",
+      "text": "Which step is the quickest and easiest one to review?"
+     },
+     {
+      "note": "Review is slow and people get tired.",
+      "text": "How can a person check everything?"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Which step most needs a person's approval?",
+    "right": "Sending a large payment to a new supplier",
+    "why": "A wrong payment is costly and hard to get back.",
+    "wrong": [
+     {
+      "note": "A mistake here is cheap and easy to undo.",
+      "text": "Sorting incoming newsletters into the right folder"
+     },
+     {
+      "note": "A wrong name does little harm.",
+      "text": "Suggesting a file name"
+     }
+    ]
+   }
+  ]
+ },
+ "inference": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is inference?",
+    "right": "Running a trained model to get an answer",
+    "why": "Inference happens every time somebody uses the model.",
+    "wrong": [
+     {
+      "note": "That is training.",
+      "text": "Teaching a new model from a large set of examples"
+     },
+     {
+      "note": "That is investment in hardware.",
+      "text": "Buying chips for a data centre"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How do training and inference differ?",
+    "right": "Training builds the model; inference uses it",
+    "why": "The model learns during training, then is used many times.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "Training uses the model; inference builds it"
+     },
+     {
+      "note": "Both apply to every kind of data.",
+      "text": "Training is for text; inference is for images"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "You estimate the monthly running cost of an AI process. What do you need?",
+    "right": "Cost per case and number of cases per month",
+    "why": "Running cost is the cost of each case multiplied by how many you have.",
+    "wrong": [
+     {
+      "note": "It does not tell you what use costs.",
+      "text": "The year the model was released"
+     },
+     {
+      "note": "That is the maker's cost, not yours.",
+      "text": "The number of people who trained the model"
+     }
+    ]
+   }
+  ]
+ },
+ "intelligent-document-processing": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does intelligent document processing do?",
+    "right": "Reads documents and pulls out useful data",
+    "why": "It takes data from invoices, forms and contracts and passes it on.",
+    "wrong": [
+     {
+      "note": "That is a printer's job.",
+      "text": "Prints documents faster"
+     },
+     {
+      "note": "It reads documents instead of drafting them.",
+      "text": "Drafts new contracts from a short description"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does it go beyond simple scanning?",
+    "right": "It works out which text is the date, total or name",
+    "why": "A scan is only a picture. This turns it into data that systems can use.",
+    "wrong": [
+     {
+      "note": "That does not tell you what the text means.",
+      "text": "It makes the picture sharper and the file size smaller"
+     },
+     {
+      "note": "That is archiving.",
+      "text": "It stores the paper original"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "The system is unsure about the total on a blurry invoice. What should happen?",
+    "right": "A person checks that invoice",
+    "why": "Send low-confidence cases to a person and let the clear ones pass.",
+    "wrong": [
+     {
+      "note": "A wrong total could be paid.",
+      "text": "It enters its best guess and moves on"
+     },
+     {
+      "note": "One unclear case is no reason to stop.",
+      "text": "All invoices go back to manual work"
+     }
+    ]
+   }
+  ]
+ },
+ "llm": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "How does a large language model write an answer?",
+    "right": "Piece by piece, predicting what should come next",
+    "why": "It builds the answer one small piece at a time, each time predicting what comes next.",
+    "wrong": [
+     {
+      "note": "It generates text rather than fetching stored answers.",
+      "text": "By finding a matching finished answer in a large database"
+     },
+     {
+      "note": "No person is involved.",
+      "text": "By asking a person in the background"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What can a large language model handle that older rule-based automation mostly could not?",
+    "right": "Free text, such as emails and notes",
+    "why": "Free text varies too much for fixed rules. Language models can work with it.",
+    "wrong": [
+     {
+      "note": "Ordinary software already does this reliably.",
+      "text": "Adding up long columns of numbers"
+     },
+     {
+      "note": "Scheduled scripts have done this for decades.",
+      "text": "Running the same step every night"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Which job suits a large language model best?",
+    "right": "Sorting customer emails by what each person is asking for",
+    "why": "Emails come in endless wordings, which is where a language model helps.",
+    "wrong": [
+     {
+      "note": "A formula is exact and cheaper.",
+      "text": "Calculating the exact VAT on every line of a long invoice"
+     },
+     {
+      "note": "An ordinary scheduled task does this.",
+      "text": "Backing up files every evening"
+     }
+    ]
+   }
+  ]
+ },
+ "machine-learning": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "How does machine learning software come to know what to do?",
+    "right": "It finds patterns in example data",
+    "why": "Machine learning picks up patterns from examples and applies them to new data.",
+    "wrong": [
+     {
+      "note": "That is ordinary software.",
+      "text": "A programmer writes every rule by hand"
+     },
+     {
+      "note": "Looking things up is not learning.",
+      "text": "It looks up each answer in a manual"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What separates machine learning from ordinary rule-based software?",
+    "right": "Its behaviour comes from data, not hand-written rules",
+    "why": "In ordinary software people write the rules. In machine learning the patterns come from the data.",
+    "wrong": [
+     {
+      "note": "It makes predictions, and predictions can be wrong.",
+      "text": "It never makes a mistake"
+     },
+     {
+      "note": "It also works with numbers, images and sound.",
+      "text": "It can only be used for text, never for numbers or images"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Every order above 10,000 euros needs a manager's approval. What is the best way to automate this check?",
+    "right": "A simple fixed rule",
+    "why": "When a clear rule does the job, it is cheaper and easier to check than a model.",
+    "wrong": [
+     {
+      "note": "It would cost more and could get a clear rule wrong.",
+      "text": "A model trained on past approvals"
+     },
+     {
+      "note": "That does not answer whether this order needs approval.",
+      "text": "A model that predicts how large future orders will be"
+     }
+    ]
+   }
+  ]
+ },
+ "mcp": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is the Model Context Protocol for?",
+    "right": "Connecting AI applications to tools and data",
+    "why": "It is a shared, open way to make these connections.",
+    "wrong": [
+     {
+      "note": "That is a benchmark.",
+      "text": "Measuring how well different AI models perform"
+     },
+     {
+      "note": "That is called model routing.",
+      "text": "Picking the cheapest model for each task"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What does MCP do that a custom-built link does not?",
+    "right": "It works with different AI products",
+    "why": "You connect a system once, and any product that supports the standard can use it.",
+    "wrong": [
+     {
+      "note": "A connection cannot promise that.",
+      "text": "It makes the model's answers always correct"
+     },
+     {
+      "note": "You still have to control access.",
+      "text": "It removes the need for access rights"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "You are choosing software for a process that will use AI. What is a useful question about MCP?",
+    "right": "\"Do you support MCP?\"",
+    "why": "Support for the standard makes it easier to connect the product to AI tools later.",
+    "wrong": [
+     {
+      "note": "MCP is a standard, not a model.",
+      "text": "\"Is MCP your largest language model?\""
+     },
+     {
+      "note": "MCP is not a chatbot.",
+      "text": "\"Which MCP chatbot do you use?\""
+     }
+    ]
+   }
+  ]
+ },
+ "open-source-ai": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does open source AI include?",
+    "right": "Weights, training code and full information about the data",
+    "why": "You can use it, study it, change it and share it.",
+    "wrong": [
+     {
+      "note": "Free to use does not mean open.",
+      "text": "A free website where anyone can chat with the model"
+     },
+     {
+      "note": "That is open weight.",
+      "text": "Only the finished model, ready to download and run"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Why are many models called \"open source\" really only open weight?",
+    "right": "Their training data or code is not published",
+    "why": "Without the recipe you cannot fully study how the model was made.",
+    "wrong": [
+     {
+      "note": "Price does not decide this.",
+      "text": "Their makers charge money for some of the services"
+     },
+     {
+      "note": "Their weights are published. The recipe is what is missing.",
+      "text": "Their weights are kept secret"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A vendor says its model is \"open\". What do you ask?",
+    "right": "\"What exactly is published, and under which licence?\"",
+    "why": "\"Open\" is used loosely, so ask for the details.",
+    "wrong": [
+     {
+      "note": "New does not mean open.",
+      "text": "\"Is it the newest model?\""
+     },
+     {
+      "note": "This says nothing about openness.",
+      "text": "\"How many languages and file types can it handle?\""
+     }
+    ]
+   }
+  ]
+ },
+ "open-weight-model": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What can you do with an open-weight model?",
+    "right": "Download it and run it on your own computers",
+    "why": "The weights, the numbers it learned, are published.",
+    "wrong": [
+     {
+      "note": "The training data usually stays private.",
+      "text": "See all of the data that was used to train it"
+     },
+     {
+      "note": "Licences can limit use.",
+      "text": "Use it without reading the licence"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does open weight differ from open source AI?",
+    "right": "Open weight shares the finished model, not the full recipe",
+    "why": "Open source also needs the training code and full information about the data.",
+    "wrong": [
+     {
+      "note": "It is the model that is shared.",
+      "text": "Open weight shares the training data, but not the model itself"
+     },
+     {
+      "note": "They are often mixed up, but they differ.",
+      "text": "They mean exactly the same"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Patient data must not leave your own systems. Why look at an open-weight model?",
+    "right": "You can run it on your own systems",
+    "why": "Running it yourself keeps the data in your control.",
+    "wrong": [
+     {
+      "note": "Closed models held the top scores in December 2026.",
+      "text": "It is always more accurate than a closed one"
+     },
+     {
+      "note": "The biggest ones need data-centre hardware.",
+      "text": "It runs well on any office laptop"
+     }
+    ]
+   }
+  ]
+ },
+ "process-mining": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does process mining use to show how a process runs?",
+    "right": "Event logs from business systems",
+    "why": "Systems record each step, and process mining builds a picture from that.",
+    "wrong": [
+     {
+      "note": "Interviews show what people think happens.",
+      "text": "Interviews with the people who do the work"
+     },
+     {
+      "note": "It uses data the systems already record.",
+      "text": "Cameras in the office"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does it differ from the process drawn in the manual?",
+    "right": "It shows what really happens, including detours",
+    "why": "Real processes include delays, loops and shortcuts that manuals leave out.",
+    "wrong": [
+     {
+      "note": "That is the manual.",
+      "text": "It shows the ideal version that people should follow"
+     },
+     {
+      "note": "It looks at recorded events.",
+      "text": "It shows next year's plan"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "You want to automate purchase approvals. Why use process mining first?",
+    "right": "To find where time is lost and get a baseline",
+    "why": "You see what to fix first, and can later prove the improvement.",
+    "wrong": [
+     {
+      "note": "You still need their knowledge.",
+      "text": "To avoid talking to the people involved"
+     },
+     {
+      "note": "It analyses. It does not approve.",
+      "text": "To let the software approve simple purchases itself"
+     }
+    ]
+   }
+  ]
+ },
+ "prompt-injection": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is prompt injection?",
+    "right": "Text that makes a model act against its owner's intent",
+    "why": "The text can be typed in or hidden in something the model reads.",
+    "wrong": [
+     {
+      "note": "That is a way to compare models.",
+      "text": "Sending the same prompt to several models at once"
+     },
+     {
+      "note": "Long prompts can cause trouble, but they are not an attack.",
+      "text": "A prompt so long that the model forgets how it started"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What makes an injection indirect?",
+    "right": "It is hidden in content the model reads",
+    "why": "A web page, file or email can carry the instruction.",
+    "wrong": [
+     {
+      "note": "That is a direct injection.",
+      "text": "It is typed straight into the chat by the attacker"
+     },
+     {
+      "note": "That is a different attack, on the training data.",
+      "text": "It changes the model during its training"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "An agent reads incoming emails and can send payments. What reduces the risk most?",
+    "right": "Require a person's approval for payments",
+    "why": "No filter is complete, so limit what the agent can do alone.",
+    "wrong": [
+     {
+      "note": "Instructions alone can be overridden.",
+      "text": "Tell the agent in its instructions to be careful"
+     },
+     {
+      "note": "A short email can carry an attack too.",
+      "text": "Accept only short emails"
+     }
+    ]
+   }
+  ]
+ },
+ "rag": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does retrieval-augmented generation do before the model writes its answer?",
+    "right": "It looks up relevant passages in trusted documents",
+    "why": "It finds passages first, then the model writes from them.",
+    "wrong": [
+     {
+      "note": "The model itself does not change.",
+      "text": "It retrains the model on your question"
+     },
+     {
+      "note": "Approval is a separate step you could add.",
+      "text": "It asks a person to approve the question before going on"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Your policy changes. What do you update in a RAG system?",
+    "right": "The document",
+    "why": "The answers come from your documents, so changing the document is enough.",
+    "wrong": [
+     {
+      "note": "The model stays the same.",
+      "text": "The model"
+     },
+     {
+      "note": "It can only use the documents you keep up to date.",
+      "text": "Nothing, it notices by itself"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Staff need answers from a 400-page handbook, with a reference to the page. Which approach fits best?",
+    "right": "RAG over the handbook",
+    "why": "RAG finds the right passage and can show where it came from.",
+    "wrong": [
+     {
+      "note": "It shapes behaviour, but does not reliably give exact facts or page references.",
+      "text": "Fine-tuning a model on the handbook"
+     },
+     {
+      "note": "The reader would still have to search.",
+      "text": "A bot that opens the handbook on screen"
+     }
+    ]
+   }
+  ]
+ },
+ "reasoning-model": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does a reasoning model do before it answers?",
+    "right": "It works through the problem in steps",
+    "why": "It is trained to produce step-by-step thinking first.",
+    "wrong": [
+     {
+      "note": "It does its own thinking steps.",
+      "text": "It passes the question to another company's model"
+     },
+     {
+      "note": "No person is involved.",
+      "text": "It searches for a person who knows"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Compared with a standard language model, a reasoning model is usually...",
+    "right": "slower and more expensive per answer",
+    "why": "Its thinking steps are tokens too, and they cost time and money.",
+    "wrong": [
+     {
+      "note": "The thinking steps add time.",
+      "text": "faster, because it plans its answer first"
+     },
+     {
+      "note": "It is still a language model.",
+      "text": "unable to write normal text"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Which task is worth a reasoning model?",
+    "right": "Working out why two sets of accounts disagree",
+    "why": "Conflicting records need several steps of logic, which is its strength.",
+    "wrong": [
+     {
+      "note": "This is simple; the extra thinking adds cost and delay.",
+      "text": "Copying names from a form into a table"
+     },
+     {
+      "note": "A small, fast model can do this.",
+      "text": "Tagging thousands of short emails as English or German"
+     }
+    ]
+   }
+  ]
+ },
+ "rpa": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does robotic process automation use?",
+    "right": "Software bots that repeat fixed steps",
+    "why": "Bots copy, click and fill in forms by following set steps.",
+    "wrong": [
+     {
+      "note": "The \"robots\" here are software.",
+      "text": "Physical robots in a warehouse"
+     },
+     {
+      "note": "These bots follow rules and do not learn.",
+      "text": "Models that learn a task by watching examples"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What is a typical weakness of these bots?",
+    "right": "They tend to break when a screen changes",
+    "why": "They rely on fixed steps, so a moved button can stop them.",
+    "wrong": [
+     {
+      "note": "Software does not tire.",
+      "text": "They get tired after a few hours"
+     },
+     {
+      "note": "They only do what they were set up to do.",
+      "text": "They slowly change their own rules over time"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "Which task suits a bot without any AI?",
+    "right": "Copying the same ten fields between two stable systems daily",
+    "why": "The work is stable, frequent and based on fixed rules.",
+    "wrong": [
+     {
+      "note": "This needs judgement.",
+      "text": "Judging whether a customer's complaint is justified or exaggerated"
+     },
+     {
+      "note": "This needs document-reading AI.",
+      "text": "Reading handwritten letters"
+     }
+    ]
+   }
+  ]
+ },
+ "safety-case": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is a safety case?",
+    "right": "An argument, with evidence, that a system is safe enough for one use",
+    "why": "It links a claim about safety to evidence.",
+    "wrong": [
+     {
+      "note": "Insurance covers the cost, but does not show safety.",
+      "text": "An insurance policy that pays when a system fails"
+     },
+     {
+      "note": "A record alone does not show that a system is safe.",
+      "text": "A full record of every accident and near miss a system has had so far"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does a safety case differ from a test result?",
+    "right": "It is the whole argument; a test result is one piece of evidence",
+    "why": "Tests support the argument, together with limits and ways to stop the system.",
+    "wrong": [
+     {
+      "note": "It uses test results, but it is more than that.",
+      "text": "It is a shorter name for a test result"
+     },
+     {
+      "note": "It depends on evidence such as tests.",
+      "text": "It replaces testing, because a good argument needs no measurements"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "What belongs in a one-page safety case for an automation?",
+    "right": "What could go wrong, what stops it and your evidence",
+    "why": "Those three parts let others check your reasoning.",
+    "wrong": [
+     {
+      "note": "This is useful, but says nothing about safety.",
+      "text": "What the system costs, who supplies it and when it starts"
+     },
+     {
+      "note": "No system can promise that.",
+      "text": "A promise that nothing can go wrong"
+     }
+    ]
+   }
+  ]
+ },
+ "tokens-context": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is a token?",
+    "right": "A short chunk of text that a model reads or writes",
+    "why": "Models split text into short chunks called tokens.",
+    "wrong": [
+     {
+      "note": "That meaning exists in IT security, but it is not this one.",
+      "text": "A password that gives a program access to an AI service"
+     },
+     {
+      "note": "A document is made of many tokens.",
+      "text": "One complete document"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What is the difference between a context window and training data?",
+    "right": "The window is what the model sees now; training data is what it learned from earlier",
+    "why": "The context window is working memory for one answer. Training shaped the model beforehand.",
+    "wrong": [
+     {
+      "note": "Training happens before you use the model.",
+      "text": "They are two names for the same thing"
+     },
+     {
+      "note": "This is the wrong way round.",
+      "text": "The window is what the model learned from earlier; training data is what it sees right now"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "An assistant gets worse when you paste in 300 pages for a question about one clause. What should you try first?",
+    "right": "Give it only the relevant pages",
+    "why": "Accuracy can drop as the window fills up, so send what matters.",
+    "wrong": [
+     {
+      "note": "More text can lower accuracy further.",
+      "text": "Add another 300 pages for balance"
+     },
+     {
+      "note": "The cluttered input stays the same.",
+      "text": "Ask the same question ten times"
+     }
+    ]
+   }
+  ]
+ },
+ "tool-use": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is tool use?",
+    "right": "A model asks your software to carry out an action",
+    "why": "The model makes the request and your software does the action.",
+    "wrong": [
+     {
+      "note": "Here it is the model that uses the tool.",
+      "text": "A person uses a special program to write better prompts"
+     },
+     {
+      "note": "Models do not normally learn from each chat, and it is not tool use.",
+      "text": "A model learns new facts from every chat it has"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "Who actually carries out the action?",
+    "right": "Your software",
+    "why": "This matters, because your software can check or refuse a request.",
+    "wrong": [
+     {
+      "note": "It only makes the request.",
+      "text": "The model itself"
+     },
+     {
+      "note": "In general the tools you connect run on your side.",
+      "text": "The company that made the model"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "An assistant should only tell customers where their order is. Which tool do you give it?",
+    "right": "One that looks up order status",
+    "why": "Each tool is a permission, so give only what the job needs.",
+    "wrong": [
+     {
+      "note": "It could change or delete orders.",
+      "text": "One with full access to the order system"
+     },
+     {
+      "note": "The task does not need it.",
+      "text": "One that issues refunds"
+     }
+    ]
+   }
+  ]
+ },
+ "transformer": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What is a transformer in AI?",
+    "right": "The network design behind today's language models",
+    "why": "It is the design most modern language models are built on, introduced in a 2017 paper.",
+    "wrong": [
+     {
+      "note": "That is an electrical transformer.",
+      "text": "A device that powers data centres"
+     },
+     {
+      "note": "Preparing data is a separate step.",
+      "text": "The program that turns a company's documents into training data"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "What is \"attention\" in a transformer?",
+    "right": "Weighing how much each word matters to the others",
+    "why": "Attention lets the model judge which words matter to each other.",
+    "wrong": [
+     {
+      "note": "That is monitoring.",
+      "text": "Alerting a person when something looks odd"
+     },
+     {
+      "note": "Attention works on the text in front of the model.",
+      "text": "Remembering every conversation the model has had with you"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A colleague asks why very long documents take more computing. What is a fair answer?",
+    "right": "There are more relationships between words to weigh",
+    "why": "More text means more connections for attention to weigh.",
+    "wrong": [
+     {
+      "note": "Reading a document does not retrain the model.",
+      "text": "The model has to be trained again for each document"
+     },
+     {
+      "note": "Nothing in the design requires that.",
+      "text": "Long documents are always sent to a person first"
+     }
+    ]
+   }
+  ]
+ },
+ "workflow-orchestration": {
+  "items": [
+   {
+    "id": "1",
+    "kind": "meaning",
+    "q": "What does AI orchestration do?",
+    "right": "Coordinates models, systems and people in a process",
+    "why": "It makes sure each step runs in the right order and nothing is lost.",
+    "wrong": [
+     {
+      "note": "It coordinates the steps instead of putting them in one model.",
+      "text": "Trains one large model to do every step of a process"
+     },
+     {
+      "note": "Reports may be a by-product, not its purpose.",
+      "text": "Shows managers a report on AI costs"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "kind": "difference",
+    "q": "How does orchestration differ from the AI model itself?",
+    "right": "The model does one step; orchestration runs the whole process",
+    "why": "Retries, approvals and logs sit around the model.",
+    "wrong": [
+     {
+      "note": "This is the wrong way round.",
+      "text": "The model runs the process; orchestration writes the text"
+     },
+     {
+      "note": "It is coordination, not a model.",
+      "text": "The model is the small version; orchestration is the large model"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "kind": "work",
+    "q": "A system is down when your process needs it. What should good orchestration do?",
+    "right": "Try again later and alert someone if it keeps failing",
+    "why": "Handling failures is a main reason people can rely on a process.",
+    "wrong": [
+     {
+      "note": "The case would be lost.",
+      "text": "Skip that step so the rest can finish, without telling anyone"
+     },
+     {
+      "note": "Work must not disappear.",
+      "text": "Delete the case"
+     }
+    ]
+   }
+  ]
+ }
+}

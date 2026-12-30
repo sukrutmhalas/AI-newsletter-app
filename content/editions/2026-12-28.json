@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-28",
+ "sample": true,
+ "headline": "A hospital group lets software sort its incoming letters",
+ "summary": "One story about paperwork, and the difference between a rule and a learned pattern.",
+ "opener": {
+  "today": "One story and the first concept on the learning path.",
+  "skip": "Yes, nothing is urgent. With five minutes, read only the concept."
+ },
+ "top": [
+  {
+   "title": "Letters reach the right ward in an hour instead of two days",
+   "what": "An invented hospital group receives 3,000 letters a week from doctors, patients and insurers. A new system reads each one and suggests the ward it belongs to. Staff confirm the suggestion with one click. In the first month they changed about one in twelve.",
+   "why": "The group kept a person at the end and counted the corrections. That count tells it when the system may handle a type of letter alone, and when it gets worse.",
+   "sources": [
+    {
+     "title": "Sample text, no real source"
+    }
+   ]
+  }
+ ],
+ "concept": {
+  "id": "machine-learning",
+  "name": "Machine learning",
+  "plain": [
+   "Machine learning is software that learns patterns from examples instead of following rules a person wrote.",
+   "Think of teaching a child to recognise dogs. You don’t hand over a rulebook about ears and tails. You point at many dogs, and some cats, until the child gets it right with a dog they have never seen. Doing well on new cases is the real test.",
+   "The hospital could have written rules such as “if the letter mentions X, send it to ward Y”. They break with every new form. Instead, the system saw thousands of past letters and where each one went."
+  ],
+  "why": "Ask two questions before choosing it. Can someone write the rule down in a sentence? Then use the rule, because it is cheaper and easier to check. If not, do you have enough good past examples?",
+  "source": {
+   "title": "IBM: What is machine learning?",
+   "url": "https://www.ibm.com/think/topics/machine-learning"
+  }
+ },
+ "talk": {
+  "title": "Who checks the checker?",
+  "turns": [
+   {
+    "who": "Sample person A",
+    "role": "runs a mail room",
+    "text": "Our system is right 97 times out of 100, so we stopped checking."
+   },
+   {
+    "who": "Sample person B",
+    "role": "auditor",
+    "text": "Which three did it get wrong? If they are all urgent letters, 97 is a bad score."
+   }
+  ],
+  "why": "An average hides where the mistakes are. Look at the costly cases separately.",
+  "sources": [
+   {
+    "title": "Sample text, no real source"
+   }
+  ]
+ },
+ "brief": [
+  {
+   "text": "An invented city published a list of every AI system it uses, with an owner for each.",
+   "sources": [
+    {
+     "title": "Sample text, no real source"
+    }
+   ]
+  },
+  {
+   "text": "An invented software firm now shows the cost of each AI answer to the team that asked for it.",
+   "sources": [
+    {
+     "title": "Sample text, no real source"
+    }
+   ]
+  }
+ ],
+ "note": "This is a sample edition. The news, people and numbers in it are invented. The concept and its source are real."
+}

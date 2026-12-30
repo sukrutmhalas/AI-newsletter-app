@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-29",
+ "sample": true,
+ "headline": "An insurer cuts its AI bill by sending fewer pages",
+ "summary": "Why a shorter question can be cheaper and better, and what a language model really does.",
+ "opener": {
+  "last": "Letters at a hospital group, and machine learning.",
+  "today": "One story and the second concept on the path.",
+  "skip": "Yes. The one idea to keep: send the model what it needs, not everything you have."
+ },
+ "top": [
+  {
+   "title": "Twelve pages instead of two hundred",
+   "what": "An invented insurer used to give its assistant the whole claim file for every question. Now a small search step picks the relevant pages first. The cost per claim fell by about two thirds, and answers got slightly more accurate.",
+   "why": "More information is not always better. Before you pay for a larger model, check what you are sending to the one you have.",
+   "sources": [
+    {
+     "title": "Sample text, no real source"
+    }
+   ]
+  }
+ ],
+ "concept": {
+  "id": "llm",
+  "name": "Large language model",
+  "plain": [
+   "A large language model has read a very large amount of text and learned what usually comes next. It writes its answer one small piece at a time.",
+   "Imagine finishing the sentence “Thank you for your…”. You would guess “letter”, “order” or “patience”, depending on what came before. The model does the same with far more context, again and again, until the answer is complete.",
+   "That is why it is good with emails, tickets and notes, where no two are worded alike. It is also why it can be wrong and sound sure: likely is not the same as true."
+  ],
+  "why": "It lets a process handle free text, which older automation had to leave to people. Give it the wording, and leave sums and fixed rules to ordinary software.",
+  "source": {
+   "title": "IBM: What are large language models?",
+   "url": "https://www.ibm.com/think/topics/large-language-models"
+  }
+ },
+ "talk": {
+  "title": "Is a longer answer a better one?",
+  "turns": [
+   {
+    "who": "Sample person C",
+    "role": "support lead",
+    "text": "Customers rated the short answers higher, even when the long ones were more complete."
+   },
+   {
+    "who": "Sample person D",
+    "role": "developer",
+    "text": "We now ask for three sentences and a link. It also halved the cost."
+   }
+  ],
+  "why": "Usage is commonly priced by length, so clear and short can also mean cheap.",
+  "sources": [
+   {
+    "title": "Sample text, no real source"
+   }
+  ]
+ },
+ "brief": [
+  {
+   "text": "An invented bank paused a chatbot after it promised a refund that its rules do not allow.",
+   "sources": [
+    {
+     "title": "Sample text, no real source"
+    }
+   ]
+  },
+  {
+   "text": "A reminder about open-weight models: you can download the finished model, but usually not the data it learned from.",
+   "sources": [
+    {
+     "title": "Open Source Initiative: Open weights",
+     "url": "https://opensource.org/ai/open-weights"
+    }
+   ]
+  }
+ ],
+ "note": "This is a sample edition. The news, people and numbers in it are invented. The concept and its source are real."
+}

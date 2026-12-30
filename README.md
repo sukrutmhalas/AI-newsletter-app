@@ -1,2 +1,92 @@
-# AI-newsletter-app
-An Android app that teaches AI a few minutes a day
+# Next Word
+
+**An Android app that teaches AI a few minutes a day.** Each weekday brings one story, one concept and one link to everyday work, instead of a flood of headlines.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/path.png" width="240" alt="Path tab with the next concept to learn"><br><b>Path</b><br>34 concepts in 7 stages, one next step</td>
+<td align="center" width="33%"><img src="docs/screenshots/today.png" width="240" alt="Today tab with a sample edition"><br><b>Today</b><br>A short edition, with “Can you skip it?”</td>
+<td align="center" width="33%"><img src="docs/screenshots/map.png" width="240" alt="Map tab with concepts joined by lines"><br><b>Map</b><br>How the concepts connect</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/quiz.png" width="240" alt="Quiz question with the answer explained"><br><b>Quiz</b><br>Missed questions come back sooner</td>
+<td align="center"><img src="docs/screenshots/models.png" width="240" alt="Models tab with a bar chart of sample scores"><br><b>Models</b><br>Open and closed models compared</td>
+<td align="center"><img src="docs/screenshots/shares.png" width="240" alt="Shares tab in dark mode with the biggest days numbered"><br><b>Shares</b><br>The biggest days, each with a reason</td>
+</tr>
+</table>
+
+> **This repository is a demo.** Its news, companies, model scores and share prices are invented. The concepts and the quiz are real. The full version runs on my own phone with real news. It stays private, because the articles, posts and price data belong to others.
+
+## Try it
+
+**On an Android phone (Android 13 or newer):** download [next-word-demo-1.0.apk](install/next-word-demo-1.0.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
+
+**In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
+
+## Why I built it
+
+I wanted to keep up with AI, mainly for process automation. Newsletters gave me more to read, but not more understanding. So I set these requirements:
+
+| Decision | What it led to |
+|---|---|
+| Guide me, don’t bombard me | One main story a day, a learning path with one next step, and a line that says when an edition can be skipped |
+| About two hours a week | 10 to 15 minutes each weekday and one longer session with the quiz |
+| Nothing I learn should get lost | Every concept has a place on a map. The map shows only the main lines, because showing all of them was too cluttered |
+| Test me | Three questions per concept: what it means, how it differs, and how to use it at work |
+| Show why a share price moved | The biggest days of any period are numbered, each with a likely reason and its source, or “no clear reason was reported” |
+| Everything inside the app | All screens work without a connection, and only sources open in the browser |
+| Works while my laptop is off | The daily run happens in the cloud |
+
+## How the full version works
+
+```mermaid
+flowchart LR
+  A[Weekday morning:<br>an AI agent runs] --> B[Reads news, papers<br>and closing prices]
+  B --> C[Writes the edition<br>for the next open concept]
+  C --> D[Checks and publishes<br>to a private repository]
+  D --> E[App fetches<br>what changed]
+  E --> F[Alert on the phone]
+  F --> G[Ticks and quiz answers]
+  G --> H[Private backup]
+  H -.->|what to teach next| C
+```
+
+A few parts I find worth a look:
+
+- **The agent’s output is checked by ordinary code.** The app shows an edition only when its checksum matches the published list. In the full version, a script refuses share prices with a gap, a missing company or a jump of more than 25%.
+- **Each key can do one thing.** The app has one key that can only read editions and another that can only save progress. It tests the first one and [refuses it if it can also write](app/src/connected/java/app/nextword/Sync.java). Both are [encrypted on the phone](app/src/connected/java/app/nextword/Keys.java).
+- **A late edition is not silent.** The app looks every ten minutes from 7:35. If nothing has arrived by 9:00, it says so. The [time rules](app/src/main/java/app/nextword/Schedule.java) are separate from Android and [tested](app/src/test/java/app/nextword/ScheduleTest.java), including clock changes and other time zones.
+- **Delivered content can’t touch progress.** The app [accepts only known file names](app/src/main/java/app/nextword/Store.java), and the reader’s own marks are not among them.
+
+## How AI was used
+
+I built this with Claude, an AI model made by Anthropic, and I want to be open about that.
+
+- **Claude** wrote the code, the concept texts, the quiz, the sample content and this README. In the full version it also writes the daily editions.
+- **I** decided what the app is for and how it should behave, chose between the options, used it on my own phone, and sent things back when they were cluttered, too much or not visible inside the app.
+
+Before you rely on a concept text, follow its source link. AI can be wrong.
+
+## What is in here
+
+| Place | What it is |
+|---|---|
+| `app/` | The Android app in Java, without outside libraries. `demo` holds sample content only. `connected` adds the GitHub code |
+| `web/` | The screens, in plain HTML, CSS and JavaScript |
+| `content/` | Concepts, quiz questions, learning path and sample editions |
+| `tools/` | Scripts that put the pages together, invent the sample prices, take the screenshots and prepare a repository for the connected build |
+| `install/` | The demo, ready to install |
+
+## Build it yourself
+
+You need Java 17 or newer, Gradle 8.14, Python 3 and the Android 36 tools.
+
+```
+gradle testDemoReleaseUnitTest installDemoDebug
+```
+
+For your own daily version, set your two repositories in `gradle.properties`, fill the first one with `node tools/publish.mjs <folder>`, push it and build `assembleConnectedRelease`. The app then asks for the two keys. The demo and the connected app can be installed side by side.
+
+## Licence
+
+Code and texts are under the [MIT licence](LICENSE). The font and the sources are listed in [CREDITS.md](CREDITS.md).

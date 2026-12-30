@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Next Word</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="shim.js"></script>
+<style>
+/*SHARED*/
+:root{--up:light-dark(#2068c8,#4a90e2);--down:light-dark(#c8452f,#e8705a)}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-padding-top:84px}
+nav{display:flex;gap:2px;width:fit-content;max-width:calc(100% - 24px);margin:12px auto 0;padding:4px;overflow-x:auto;scrollbar-width:none;position:sticky;top:12px;z-index:5;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--lift);border-radius:var(--pill)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;display:flex;align-items:center;border-radius:var(--pill);transition:background .2s,color .2s}
+nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}nav a[aria-current]{background:var(--link);color:var(--bg)}nav a:focus-visible{outline-offset:-3px}
+@media(max-width:820px){nav a{padding:0 8px;font-size:13.5px}}
+main{padding:clamp(24px,3.4vw,44px) max(5vw,16px) 72px;max-width:1240px;margin:auto}
+article{max-width:720px;margin:auto}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,44px);margin:6px 0 14px}h2{font-size:26px;margin:44px 0 8px}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:24px 0 6px}p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:15px}.src{font-size:14px;color:var(--soft)}a{color:var(--link)}
+.lead{font-size:19px;line-height:1.5}
+.why b{font-weight:600}
+.next,.concept,.group,.past,.two>div,.moves{background:var(--bg);border-radius:var(--r-xl);padding:26px 28px 18px;margin-inline:-28px}
+@media(max-width:780px){.next,.concept,.group,.past,.two,.moves{margin-inline:0!important}.next,.concept,.group,.past,.two>div,.moves{padding-inline:20px}}
+.concept{margin-top:44px}.concept h2{margin:0 0 10px}.next h1{margin:4px 0 12px}
+.r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;padding:4px 0}
+.t{position:relative;height:20px}.t::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--soft)}
+.t b{position:absolute;top:2px;height:16px}.t .up{left:50%;background:var(--up);border-radius:0 var(--r-xs) var(--r-xs) 0}.t .down{right:50%;background:var(--down);border-radius:var(--r-xs) 0 0 var(--r-xs)}
+.t span{position:absolute;top:0;line-height:20px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.moves{margin-block:18px;padding-block:20px}
+blockquote{margin:0 0 6px;font-weight:600;font-size:21px;line-height:1.35;letter-spacing:-.012em}
+.group,.past{padding-block:4px}
+.past>.soft{margin:14px 0}.past a{display:block;padding:16px 0;color:inherit;text-decoration:none}.past a+a,.group details+details{border-top:1px solid var(--rule)}.past a:hover b{color:var(--link)}.past b{display:block;font-weight:600;font-size:18px;line-height:1.35}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.go,.plain{min-height:44px;padding:0 20px;border-radius:var(--pill);font-size:16px;font-weight:500;transition:transform .2s,filter .2s,background .2s}.go{background:var(--link);color:var(--bg);font-weight:600}.plain{background:var(--fill)}.go:hover{filter:brightness(1.1)}.plain:hover{background:var(--rule)}.go:active,.plain:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:16px -28px 0}.two>div{margin:0;padding-block:20px}.two h3{margin-top:0}
+.bar{height:8px;border-radius:8px/50%;background:var(--rule);overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:var(--link);border-radius:8px/50%}
+.group{margin-top:18px}summary{cursor:pointer;padding:16px 0;display:flex;gap:4px 12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary b{font-weight:600;font-size:17px;flex:1}summary span{flex:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .25s}[open]>summary::after{transform:rotate(45deg)}
+.steps{list-style:none;margin:0 0 16px;padding:0}.steps li{display:flex;align-items:center;gap:4px}
+.tick{flex:none;width:44px;height:44px;display:grid;place-items:center;margin-left:-10px;border-radius:var(--r-m)}.tick i{width:24px;height:24px;border-radius:50%;corner-shape:round;border:2px solid var(--soft);display:grid;place-items:center;font:600 13px/1 var(--font);color:var(--bg);transition:background .2s}.tick[aria-pressed=true] i{background:var(--link);border-color:var(--link)}
+.steps .nm{min-height:44px;text-align:left;padding:0 10px;flex:1;border-radius:var(--r-s);transition:background .2s}.steps .nm:hover{background:var(--fill)}.steps .now{font-weight:600}
+.talk{list-style:none;margin:12px 0;padding:0}.talk li{background:var(--fill);border-radius:var(--r-m);padding:12px 16px;margin:0 0 8px}.talk li:nth-child(even){margin-left:28px}.talk p{margin:0 0 4px}.talk .who{font-size:15px}.talk .said{font-weight:600}
+.open{margin:0 0 8px}.open p{margin:0 0 6px}.brief{padding:0 0 0 20px;margin:12px 0}.brief li{margin-bottom:10px}
+#map .em{height:80vh;height:80svh}#map .em,#map .em iframe{border-radius:var(--r-xl)}#map .em{overflow:hidden}
+#mod,#mar{margin:-16px calc(-1*max(5vw,16px)) 0}
+</style><style>html{scroll-padding-top:16px}
+nav{position:fixed;top:auto;bottom:10px;left:12px;right:12px;margin:0 auto;width:auto;max-width:460px;padding:5px;gap:0;overflow:visible;border-radius:var(--r-xl)}
+nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:0!important;font-size:11.5px!important;font-weight:600;color:var(--soft);border-radius:var(--r-l)}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:color-mix(in srgb,var(--link) 14%,transparent);color:var(--link)}
+main{padding-top:20px;padding-bottom:104px}
+#map{margin:-20px calc(-1*max(5vw,16px)) -104px}#map .em{height:100vh;height:100dvh;border-radius:0}#map .em iframe{border-radius:0}
+#mod,#mar{margin-top:-20px}
+.card{background:var(--bg);border-radius:var(--r-xl);padding:20px;margin:18px auto 0;max-width:720px}.card:first-child{margin:0 auto 18px}.card h2{font-size:20px;margin:0 0 6px}.card p{margin:0 0 10px}
+.steps3{margin:0 0 4px;padding-left:22px}.steps3 li{margin-bottom:6px}
+.key{display:block;width:100%;height:48px;padding:0 16px;margin-top:14px;border:0;border-radius:var(--r-m);background:var(--fill);color:var(--ink);font:inherit}
+</style></head><body>
+<nav aria-label="Sections"><a href="#path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5m0 1h12l-2.500 3.500L17 13H5"/></svg>Path</a><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v16H7a2 2 0 0 1-2-2zM16 9h3v9a2 2 0 0 1-2 2M8.500 8h4M8.500 12h4M8.500 16h4"/></svg>Today</a><a href="#map-view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5.500" r="2"/><circle cx="19" cy="6.500" r="2"/><circle cx="6.500" cy="19" r="2"/><path d="m6.500 7 3.400 3M17.300 7.700l-3 2.300M7.700 17.400l2.400-3"/></svg>Map</a><a href="#models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V5M15 20v-10M20 20v-4"/></svg>Models</a><a href="#market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 5-5 4 3 7-8M15 6h5v5"/></svg>Shares</a></nav>
+<main>
+<section id="home" hidden><article><p class="soft">Loading your learning path…</p></article></section>
+<section id="ed" hidden><article aria-live="polite"><p class="soft">Loading the edition…</p></article></section>
+<section id="list" hidden><article><h1>Past editions</h1><div class="past"></div></article></section>
+<section id="map" hidden><div class="em" title="AI concept map"></div></section>
+<section id="mod" hidden><div class="em" title="Open and closed AI models"></div></section>
+<section id="mar" hidden><div class="em" title="AI market watch"></div></section>
+</main>
+<script>{
+// Editions are documents in the collection "editions", id = YYYY-MM-DD. A new edition needs no page edit. sample:true labels it as invented.
+// {date, headline, summary, top:[{title,what,why,sources:[{title,url}]}], research:[same], concept:{id,name,plain,why,source:{title,url}},
+//  market:{title,asOf,moves:[{name,pct}],text:[..],sources:[..]}, people:[{quote,text,sources}], note}
+// Short daily format adds: opener:{last,today,skip}, brief:[{text,sources}]; "top" then holds one main story.
+// talk:{title,turns:[{who,role,quote or text,url}],why,sources}: one online conversation. "quote" = exact words, "text" = retold.
+// Learning path: the file path-plan.json beside this page = {stages:[{name,about,steps:[{id,name,plain,why,source}]}]}; ids match the concept map.
+// "done/<concept id>" = {done,how:"read"|"knew",at}: the reader's own marks. Never overwrite them.
+const $=s=>document.querySelector(s),str=v=>typeof v==="string"?v:"",arr=v=>Array.isArray(v)?v:[];
+const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null&&x!==""));return e};
+const day=s=>{const[a,b,c]=str(s).split("-").map(Number);return new Date(a,b-1,c)},nice=s=>day(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const today=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")};
+const link=s=>{const u=str(s?.url);if(!u.startsWith("https://"))return document.createTextNode(str(s?.title));const a=el("a","",str(s.title)||u);a.href=u;return a};
+const src=l=>{l=arr(l);if(!l.length)return null;const p=el("p","src",l.length>1?"Sources: ":"Source: ");l.forEach((s,i)=>p.append(i?", ":"",link(s)));return p};
+const why=t=>str(t)?el("p","why",el("b","","Why it matters: "),str(t)):null;
+const item=i=>[el("h3","",str(i.title)),el("p","",str(i.what)),why(i.why),src(i.sources)];
+let E=null,fail="",PL=null,D=null,store=null,seen="",msg="",mapAt="";
+const steps=()=>PL?PL.flatMap(s=>s.steps):[],isDone=id=>D?.get(id)?.done===true,nextStep=()=>steps().find(s=>!isDone(s.id));
+const btn=(c,t,f)=>{const b=el("button",c,t);b.type="button";b.onclick=f;return b};
+const mark=async(id,on,how)=>{if(!store||!D)return;const was=D.get(id);D.set(id,{done:on,how:how||"read"});msg="";seen="";redraw();
+try{await store.doc("done/"+id).set({done:on,how:how||"read",at:today()})}catch(e){was?D.set(id,was):D.delete(id);msg="That could not be saved. Please try again.";redraw()}};
+const toMap=id=>{mapAt=id;if(location.hash==="#map-view")route();else location.hash="map-view"};
+const doneRow=id=>{if(!D||!steps().some(s=>s.id===id))return null;return isDone(id)?el("p","soft","✓ Done on your learning path"):el("div","row",btn("go","Mark as done",()=>mark(id,true)))};
+const homeView=()=>{if(!PL||!D)return[el("p","soft",fail||"Loading your learning path…")];
+const all=steps(),n=all.filter(s=>isDone(s.id)).length,nx=nextStep(),s=all.find(x=>x.id===seen)||nx,stage=s&&PL.find(g=>g.steps.includes(s)),out=[];
+if(s){const d=isDone(s.id),isNext=s===nx;
+out.push(el("section","next",el("p","soft",(d?"Done":isNext?"Your next step":"Further along")+" · "+stage.name),el("h1","",s.name),el("p","lead",s.plain),el("p","why",el("b","","For your work: "),s.why),src([s.source]),
+el("div","row",d?btn("plain","Not done after all",()=>mark(s.id,false)):btn("go","Mark as done",()=>mark(s.id,true)),d?null:btn("plain","I know this already",()=>mark(s.id,true,"knew")),btn("plain","See it on the map",()=>toMap(s.id)),isNext||!nx?null:btn("plain","Back to my next step",()=>{seen="";redraw()}))))}
+else out.push(el("section","next",el("p","soft","Learning path"),el("h1","","You have finished the path"),el("p","lead","All "+all.length+" concepts are done. A quiz round now and then will keep them fresh.")));
+if(msg){const p=el("p","soft",msg);p.setAttribute("role","status");out.push(p)}
+const e=E?.[0],a=e&&el("a","",str(e.headline));if(a)a.href="#today";
+out.push(el("div","two",el("div","",el("h3","",e&&e.date!==today()?"Latest edition":"Today’s edition"),el("p","",a||(E?"The first edition will appear here.":"Loading…")),e?el("p","soft",nice(e.date)):null),
+el("div","",el("h3","","Once a week, a longer session"),el("p","","Take a quiz round on what you have covered, and read again what you missed."),btn("plain","Open the quiz",()=>toMap("quiz")))));
+const bar=el("div","bar",el("i"));bar.firstChild.style.width=n/all.length*100+"%";
+out.push(el("h2","","Your learning path"),bar,el("p","soft",n+" of "+all.length+" done. One a weekday takes about seven weeks, and there is no deadline."));
+const grp=el("div","group");out.push(grp);
+PL.forEach(g=>{const k=g.steps.filter(x=>isDone(x.id)).length,dt=el("details","",el("summary","",el("b","",g.name),el("span","soft",k===g.steps.length?"✓ Done":k+" of "+g.steps.length)),el("p","soft",g.about),
+el("ul","steps",...g.steps.map(x=>{const t=btn("tick","",()=>mark(x.id,!isDone(x.id))),m=btn("nm"+(x===nx?" now":""),x.name+(x===nx?" (next)":""),()=>{seen=x.id;redraw();scrollTo(0,0)});t.append(el("i","",isDone(x.id)?"✓":""));t.id="t-"+x.id;t.setAttribute("aria-pressed",isDone(x.id));t.setAttribute("aria-label",x.name+": done");return el("li","",t,m)})));
+dt.dataset.g=g.name;dt.open=openSet.has(g.name)||(!touched&&g===(PL.find(q=>q.steps.includes(nx))||null));dt.addEventListener("toggle",()=>{if(!dt.isConnected)return;touched=true;dt.open?openSet.add(g.name):openSet.delete(g.name)});grp.append(dt)});
+return out};
+const openSet=new Set;let touched=false;
+const redraw=()=>{syncMap();const v=last,f=document.activeElement?.id,d=document.querySelectorAll("#home details");for(const x of d)x.open?openSet.add(x.dataset.g):openSet.delete(x.dataset.g);if(d.length)touched=true;route();last=v;if(f)document.getElementById(f)?.focus({preventScroll:true})};
+const bars=m=>{const mv=arr(m.moves).filter(x=>Number.isFinite(x.pct)),mx=Math.max(1,...mv.map(x=>Math.abs(x.pct)));
+return el("div","moves",...mv.map(x=>{const w=Math.abs(x.pct)/mx*32,b=el("b",x.pct<0?"down":"up"),s=el("span","",(x.pct<0?"\u2212":x.pct>0?"+":"")+Math.abs(x.pct).toFixed(1)+"%");b.style.width=w+"%";
+s.style[x.pct<0?"right":"left"]=`calc(${50+w}% + 8px)`;return el("div","r",el("div","",str(x.name)),el("div","t",b,s))}))};
+const edition=e=>{const old=e===E[0]&&e.date!==today();const c=e.concept,m=e.market;
+return[el("p","soft",(e.sample?"Sample edition, invented news · ":"")+nice(e.date)+(old?" (latest edition)":"")),el("h1","",str(e.headline)),el("p","lead",str(e.summary)),
+...(e.opener?[el("section","open",...[["Last time: ",e.opener.last],["Today: ",e.opener.today],["Can you skip it? ",e.opener.skip]].filter(x=>str(x[1])).map(x=>el("p","",el("b","",x[0]),x[1])))]:[]),
+...(arr(e.top).length?[el("h2","",arr(e.top).length>1?"Top developments":"The main story"),...arr(e.top).flatMap(item)]:[]),
+...(c?[(()=>{const a=btn("plain","See it on the map",()=>toMap(str(c.id))),dn=doneRow(str(c.id));return el("section","concept",el("p","soft","Concept of the day"),el("h2","",str(c.name)),...arr(c.plain).map(p=>el("p","",str(p))),why(c.why),src([c.source]),dn,el("p","",a))})()]:[]),
+...(e.talk&&arr(e.talk.turns).length?[el("h2","","Overheard online"),el("h3","",str(e.talk.title)),el("ol","talk",...arr(e.talk.turns).map(t=>el("li","",el("p","who",el("b","",str(t.who)),str(t.role)?" · "+t.role:""),str(t.quote)?el("p","said","\u201c"+t.quote+"\u201d"):null,str(t.text)?el("p","",t.text):null,str(t.url)?el("p","src",link({title:"Open the post",url:t.url})):null))),why(e.talk.why),src(e.talk.sources)]:[]),
+...(arr(e.brief).length?[el("h2","","In brief"),el("ul","brief",...arr(e.brief).map(b=>{const l=el("li","",str(b.text)+" ");arr(b.sources).forEach((s,i)=>l.append(i?", ":"",link(s)));return l}))]:[]),
+...(arr(e.research).length?[el("h2","","Research"),...arr(e.research).flatMap(item)]:[]),
+...(m?[el("h2","",str(m.title)||"Market watch"),el("p","soft",str(m.asOf)),bars(m),...arr(m.text).map(p=>el("p","",str(p))),src(m.sources),(()=>{const a=el("a","","See the year in charts");a.href="#market";return el("p","",a)})()]:[]),
+...(arr(e.people).length?[el("h2","","What people are saying"),...arr(e.people).flatMap(p=>[str(p.quote)?el("blockquote","","\u201c"+p.quote+"\u201d"):null,el("p","",str(p.text)),src(p.sources)])]:[]),
+str(e.note)?el("p","soft",e.note):null].filter(Boolean)};
+const LINKS={map:"map",mod:"models",mar:"market"};
+// The map also gets the ids ticked here (input.read), so its quiz can use them. Sent only once the ticks have loaded.
+const H={};let atNow="",sent="";
+const ticked=()=>[...D].filter(([,v])=>v?.done===true).map(([k])=>k).sort();
+const callFor=id=>({server:"Artifacts",tool:"render_artifact",input:{slug:LINKS[id]+(id==="map"?atNow:""),...(id==="map"&&D?{input:{read:ticked()}}:{})}});
+const syncMap=async()=>{if(!H.map||!D)return;const k=ticked().join();if(k===sent)return;sent=k;try{await(await H.map)?.update?.(callFor("map"))}catch(e){sent=""}};
+const embed=async id=>{const go=id==="map"&&mapAt;if(go){atNow="#"+mapAt;mapAt=""}
+if(H[id]){if(go){if(D)sent=ticked().join();try{await(await H[id])?.update?.(callFor(id))}catch(e){}}return}
+H[id]=(async()=>{const em=await claude.use("embed");if(id==="map"&&D)sent=ticked().join();return em?.render?.($("#"+id+" .em"),callFor(id))})();try{await H[id]}catch(e){H[id]=null}if(id==="map")syncMap()};
+let last=null;
+const route=()=>{const h=location.hash.slice(1)||"path",V={path:"home",today:"ed",past:"list","map-view":"map",models:"mod",market:"mar"},v=V[h]||(/^\d{4}-/.test(h)?"ed":"home");
+for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==v;
+const isDate=/^\d{4}-\d\d-\d\d$/.test(h);
+for(const a of document.querySelectorAll("nav a")){const k=a.hash.slice(1);k===(h==="past"?"today":V[h]?h:v==="home"?"path":"today")?(a.setAttribute("aria-current","page"),a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2})):a.removeAttribute("aria-current")}
+if(LINKS[v])embed(v);
+if(v==="home")$("#home article").replaceChildren(...homeView());
+if(v==="ed"){const box=$("#ed article"),e=E&&(isDate?E.find(x=>x.date===h):E[0]);box.replaceChildren(...(e?[...edition(e),el("div","row",btn("plain","Past editions",()=>{location.hash="past"}))]:[el("p","soft",!E?fail||"Loading the edition…":isDate?"There is no edition for this date.":"The first edition will appear here.")]))}
+if(v==="list")$(".past").replaceChildren(...(!E?[el("p","soft",fail||"Loading…")]:E.length<2?[el("p","soft","Older editions collect here from the second one on.")]:E.slice(1).map(e=>{const a=el("a","",el("span","soft",nice(e.date)),el("b","",str(e.headline)));a.href="#"+e.date;return a})));
+if(last!==null&&last!==h)scrollTo(0,0);last=h};
+addEventListener("hashchange",()=>{seen="";route()});route();
+const slow=setTimeout(()=>{if(!E||!PL||!D){fail="This could not be loaded. Reload the page to try again.";redraw()}},15000);
+(async()=>{try{const f=await fetch("path-plan.json");if(!f.ok)throw 0;const p=await f.json();PL=arr(p.stages).map(g=>({name:str(g.name),about:str(g.about),steps:arr(g.steps).filter(x=>str(x?.id)&&str(x.name)).map(x=>({id:x.id,name:x.name,plain:str(x.plain),why:str(x.why),source:x.source}))}));redraw()}catch(e){fail="Your learning path could not be loaded. Reload the page to try again.";redraw()}})();
+(async()=>{try{const db=await claude.use("db");if(!db)throw 0;store=db;const bad=()=>{fail="This could not be loaded. Reload the page to try again.";redraw()};
+db.collection("done").limit(1000).onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;D=new Map(s.docs.map(d=>[d.id,d.data()]));redraw()},bad);
+db.collection("editions").orderBy("date","desc").onSnapshot(s=>{const n=s.docs.map(d=>d.data()).filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.date));if(!n.length&&s.metadata?.fromCache)return;E=n;redraw()},()=>{if(!E){fail="The editions could not be loaded. Reload the page to try again.";route()}})
+}catch(e){fail="The editions could not be loaded. Reload the page to try again.";route()}})();
+}</script><script src="app.js"></script></body></html>

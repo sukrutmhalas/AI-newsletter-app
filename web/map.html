@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI concept map</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="shim.js"></script>
+<style>
+/*SHARED*/
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:16px 24px 12px}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.022em}
+h1{font-size:28px;margin:0}
+#find{position:relative;flex:1 1 260px;max-width:460px}
+#q{width:100%;height:44px;padding:0 18px;border:0;border-radius:var(--pill);background:light-dark(#e6e6ea,#1c1c1e)}
+#q::placeholder{color:var(--soft)}
+#hits{position:absolute;z-index:9;top:52px;left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-radius:calc(14px*var(--k));max-height:340px;overflow:auto;box-shadow:var(--lift)}
+#hits li{padding:9px 12px;border-radius:var(--r-s);cursor:pointer}
+#hits li[aria-selected=true]{background:var(--link);color:var(--bg)}
+#hits small{display:block;font-size:13px;color:var(--soft)}#hits li[aria-selected=true] small{color:inherit}
+#chips{display:flex;gap:2px 4px;flex-wrap:wrap}
+#chips button{min-height:44px;padding:0 13px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:7px;border-radius:var(--pill);transition:background .2s}
+#chips button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#chips button[aria-pressed=true]{background:var(--bg);box-shadow:var(--lift)}
+i.dot{width:10px;height:10px;background:var(--c);flex:none;display:inline-block}
+#map{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#world svg{position:absolute;overflow:visible;left:0;top:0;width:1px;height:1px;pointer-events:none}
+#world line{stroke:light-dark(#8e8e93,#8e8e93);stroke-width:1.2;opacity:0;transition:opacity .15s}
+#world line.tree{opacity:.7}
+#world line.dim{opacity:.15}
+#world line.on{stroke:var(--link);stroke-width:2;opacity:.9}
+.n{position:absolute;left:0;top:0;width:max-content;max-width:172px;padding:6px 10px;line-height:1.15;text-align:center;border-radius:var(--r-s);background:var(--page);font-size:16px;transition:color .2s,opacity .2s}
+.n .dot{margin-right:7px;vertical-align:0}
+.n.big{font-size:20px;font-weight:600;letter-spacing:-.012em}
+.n:hover{color:var(--link)}
+.n.mid{background:var(--link);color:var(--bg);font-weight:600;font-size:22px;letter-spacing:-.015em;padding:12px 20px;max-width:230px;border-radius:var(--r-l);z-index:2}
+.n.mid .dot{display:none}
+.n.off{opacity:.22}
+.n.new::after{content:"New";margin-left:7px;font-size:13px;font-weight:600;color:var(--link)}
+.n.mid.new::after{content:none}
+#ctl{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;z-index:3}
+#ctl button{height:44px;min-width:44px;padding:0 16px;border-radius:var(--pill);background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:var(--lift);font-weight:600}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--soft);pointer-events:none}
+.half-mark{display:inline-block;width:.72em;height:.72em;border:1.5px solid currentColor;border-radius:50%;corner-shape:round;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+#panel{background:var(--bg);overflow:auto;margin:0 16px 16px 0;padding:26px 26px 32px;border-radius:var(--r-xl);scrollbar-width:thin}
+#panel:focus{outline:none}
+#panel h2{font-size:30px;margin:4px 0 12px;overflow-wrap:break-word}
+#panel h3{font-size:16px;font-weight:600;margin:24px 0 4px}
+#panel p{margin:0 0 10px}
+#panel .meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:0}
+#panel .why{background:var(--fill);margin:20px -10px 0;padding:14px 16px;border-radius:calc(14px*var(--k))}
+#panel .why h3{margin-top:0}#panel .why p{margin:0}
+#panel ul{list-style:none;margin:0;padding:0}
+#panel li button{display:block;width:calc(100% + 20px);margin-inline:-10px;text-align:left;padding:10px;min-height:44px;border-radius:var(--r-s);transition:background .2s}
+#panel li button:hover{background:var(--fill)}
+#panel li b{font-weight:600}
+#panel li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+a{color:var(--link)}
+#mode{margin-left:auto;height:44px;padding:0 22px;border-radius:var(--pill);background:var(--link);color:var(--bg);font-weight:600}
+.n .st{margin-left:6px;color:var(--link);font-weight:600}.n.mid .st{color:inherit}
+#read{height:44px;padding:0 20px;border-radius:var(--pill);background:var(--link);color:var(--bg);font-weight:600;margin-top:20px}
+#read:disabled{cursor:default}
+#read[aria-pressed=true]{background:var(--fill);color:var(--ink)}
+#back{position:fixed;left:24px;bottom:16px;white-space:nowrap;z-index:20;min-height:48px;padding:8px 24px;border-radius:var(--pill);background:var(--link);color:var(--bg);font-weight:600;box-shadow:var(--lift);max-width:calc(100% - 32px)}
+[hidden]{display:none!important}
+#quiz{grid-column:1/-1;overflow:auto;padding:12px 24px 90px}
+#quiz>div{max-width:760px;margin:0 auto;background:var(--bg);border-radius:var(--r-xl);padding:clamp(20px,4vw,36px)}
+#quiz h2{font-size:clamp(24px,3.2vw,30px);line-height:1.15;margin:0 0 14px;overflow-wrap:break-word;text-wrap:pretty}
+#quiz h2:focus{outline:none}
+#quiz p{margin:0 0 14px}
+#quiz .soft{color:var(--soft);font-size:15px}
+#quiz .bar{height:8px;background:var(--rule);border-radius:8px/50%;margin:10px 0 28px;display:flex;overflow:hidden}
+#quiz .bar i{background:var(--link)}#quiz .bar .half{background:color-mix(in srgb,var(--link) 45%,var(--rule))}
+#quiz fieldset{border:0;margin:26px 0;padding:0}
+#quiz legend{font-weight:600;padding:0;margin-bottom:6px}
+#quiz label{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer}#quiz label+label{border-top:1px solid var(--rule)}
+#quiz label span:last-child{margin-left:auto;color:var(--soft);font-size:15px}
+#quiz input{width:20px;height:20px;accent-color:var(--link);flex:none}
+.go{min-height:48px;padding:0 26px;border-radius:var(--pill);background:var(--link);color:var(--bg);font-weight:600}
+.go,#mode,#read,#back,#ctl button{transition:transform .2s,filter .2s}:is(.go,#mode,#back,#ctl button):hover{filter:brightness(1.1)}:is(.go,#mode,#read,#ctl button):active:not(:disabled){transform:scale(.97)}
+.go:disabled{background:var(--fill);color:var(--soft);cursor:default}
+.plain{min-height:44px;padding:0 6px;font-weight:500;color:var(--link);text-align:left;border-radius:var(--r-s)}.plain:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:24px}
+#opts{display:grid;gap:10px;margin-top:22px}
+#opts button{text-align:left;min-height:56px;padding:12px 18px;border:2px solid transparent;border-radius:var(--r-m);background:var(--fill);transition:background .2s,border-color .2s}
+#opts button:not(:disabled):hover{background:var(--rule)}
+#opts button:disabled{cursor:default;color:var(--ink)}
+#opts .good{border-color:light-dark(#1d7a3e,#3fc06b);background:light-dark(#e8f5ec,#16301f)}#opts .bad{border-color:light-dark(#c8302b,#ff6961);background:light-dark(#fdecea,#3a1a19)}
+#opts small{display:block;font-size:14px;font-weight:600}
+#fb{margin-top:20px}#fb b{font-size:19px}
+#quiz ul{list-style:none;margin:0;padding:0}#quiz li{padding:12px 0}#quiz li+li{border-top:1px solid var(--rule)}
+@media(max-width:859px){
+#quiz{min-height:80vh;padding:8px 12px 90px}
+#panel{margin:12px 12px 90px;padding:22px 20px 26px}#back{left:50%;transform:translateX(-50%)}#find{order:3}#chips{order:4}#mode{padding:0 18px}
+html,body{height:auto}
+body{display:block}
+header{padding:14px 16px;gap:8px 16px}h1{font-size:26px}
+#find{flex-basis:100%;max-width:none}
+#chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 10px 4px;width:calc(100% + 32px);flex:none}#chips button{flex:none}
+#map{height:min(56vh,520px);height:min(56svh,520px)}
+.n{font-size:15px;max-width:138px;padding:5px 7px}.n.big{font-size:17px}.n.mid{font-size:18px;max-width:180px}
+}
+</style>
+<style>@media(max-width:859px){#panel{margin-bottom:104px}#quiz{padding-bottom:170px}#back{bottom:84px}}
+</style></head>
+<body>
+<header>
+<h1>AI concept map</h1>
+<div id="find"><input id="q" type="search" placeholder="Search concepts" aria-label="Search concepts" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off"><ul id="hits" role="listbox" aria-label="Search results" hidden></ul></div>
+<button id="mode" type="button">Quiz</button>
+<div id="chips" role="group" aria-label="Show one topic"></div>
+</header>
+<main id="map" aria-label="Concept map"><div id="world"><svg aria-hidden="true"></svg></div><p id="msg" role="status">Loading your concepts…</p>
+<div id="ctl"><button id="all" hidden>Whole map</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div></main>
+<aside id="panel" tabindex="-1" aria-label="Concept details"></aside>
+<section id="quiz" aria-label="Quiz" hidden></section>
+<button id="back" type="button" hidden></button>
+<script>
+{
+// Concepts are documents in the collection "concepts", one per concept.
+// {name, group, plain, why, links:[{to,how}], source:{title,url}, aliases:[], added:"YYYY-MM-DD"}
+const $=s=>document.querySelector(s), map=$('#map'), world=$('#world'), svg=$('#world svg'), panel=$('#panel'), q=$('#q'), hits=$('#hits');
+const ORDER=['Foundations','Building with AI','Agents','Process automation','Risk and rules','Money and chips'];
+const COLORS=[['#0a84d6','#64b5ff'],['#7d5bd6','#b79cff'],['#0f9a83','#5fdcc3'],['#c98a00','#ffcf5c'],['#d9512c','#ff9d7d'],['#6e6e73','#c7c7cc'],['#c2459f','#f59be0'],['#5f8f1f','#b4dc72']].map(p=>`light-dark(${p})`);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const str=v=>typeof v==='string'?v:'';
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let C=new Map, adj=new Map, groups=[], focus='', only='', pos=new Map, base=new Map, view={x:0,y:0,k:1}, nodes=new Map, lines=[], raf=0, moved=false, active=-1, found=[];
+const color=g=>COLORS[Math.max(0,groups.indexOf(g))%COLORS.length];
+const dot=g=>{const d=el('i',{className:'dot'});d.style.setProperty('--c',color(g));return d};
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(str(s));return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const nice=s=>{const d=day(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'date not recorded'};
+// new = added in the last week, but not on the day the map was started
+const isNew=c=>{const d=day(c.added);return d&&Date.now()-d<8*864e5&&[...C.values()].some(x=>x.added<c.added)};
+
+function load(docs){
+  C=new Map;
+  for(const s of docs){const d=s.data();if(!d||!str(d.name))continue;
+    C.set(s.id,{id:s.id,name:d.name,group:str(d.group)||'Other',plain:str(d.plain),why:str(d.why),added:str(d.added),
+      links:(Array.isArray(d.links)?d.links:[]).map(l=>typeof l==='string'?{to:l,how:''}:{to:str(l?.to),how:str(l?.how)}),
+      source:{title:str(d.source?.title),url:str(d.source?.url)},aliases:(Array.isArray(d.aliases)?d.aliases:[]).filter(a=>typeof a==='string')})}
+  adj=new Map([...C.keys()].map(k=>[k,new Map]));
+  for(const c of C.values())for(const l of c.links)if(C.has(l.to)&&l.to!==c.id){
+    if(!adj.get(c.id).get(l.to))adj.get(c.id).set(l.to,l.how);
+    if(!adj.get(l.to).get(c.id))adj.get(l.to).set(c.id,l.how)}
+  const g=new Set([...C.values()].map(c=>c.group));
+  groups=[...ORDER.filter(x=>g.has(x)),...[...g].filter(x=>!ORDER.includes(x)).sort()];
+  if(only&&!g.has(only))only='';
+  for(const [k,b] of nodes)if(!C.has(k)){b.remove();nodes.delete(k);pos.delete(k)}
+  for(const c of C.values()){let b=nodes.get(c.id);
+    if(!b){b=el('button',{type:'button'});b.dataset.id=c.id;nodes.set(c.id,b);world.append(b)}
+    label(b,c)}
+  svg.replaceChildren();lines=[];
+  for(const [a,m] of adj)for(const b of m.keys())if(a<b){const l=document.createElementNS('http://www.w3.org/2000/svg','line');svg.append(l);lines.push({a,b,l,tree:false})}
+  trunk();
+  $('#msg').textContent=C.size?'':'No concepts yet. New ones appear here as soon as they are added.';
+  chips();base=new Map;route();
+}
+// The whole map draws one main path between concepts (same topic first, then best connected); the other links show on hover, keyboard focus or click.
+function trunk(){
+  const up=new Map([...C.keys()].map(k=>[k,k])),top=k=>{while(up.get(k)!==k)k=up.get(k);return k};
+  const s=e=>(C.get(e.a).group===C.get(e.b).group?100:0)+Math.max(adj.get(e.a).size,adj.get(e.b).size);
+  for(const e of [...lines].sort((x,y)=>s(y)-s(x)||(x.a+x.b).localeCompare(y.a+y.b))){const a=top(e.a),b=top(e.b);if(a!==b){up.set(a,b);e.tree=true}}
+}
+// ---------- quiz ----------
+// questions/<concept id>: {items:[{id, kind:"meaning"|"difference"|"work", q, right, wrong:[{text,note},{text,note}], why}]}
+// progress/<concept id>: {read, q:{<question id>:{box, due, seen}}}   round/current: the round in play, so it survives a reload
+let Q=new Map,prog=new Map,round=null,ready=false,store=null,scope='read',trouble=false;
+const GAP=[1,3,7,14,30],DAY=864e5,quiz=$('#quiz'),LEVEL={meaning:0,difference:1,work:2};
+const today=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+// a page that embeds this one may pass {"read":["llm",…]}: those count as read here too. The list is kept in its own
+// document, given/learning-path, so it also counts when this page is opened directly; the reader's own marks in progress/ are never touched by it
+let given=new Set;const mine=id=>prog.get(id)?.read===true,isRead=id=>mine(id)||given.has(id);
+let live=false,kept=null;
+const ids=v=>Array.isArray(v?.read)?[...new Set(v.read.filter(x=>typeof x==='string'&&x.length<200))].slice(0,2000).sort():null;
+function take(v){const l=ids(v);if(!l)return;live=true;given=new Set(l);keepGiven();settle()}
+function keepGiven(){if(!live||!store||kept===null)return;const l=[...given],k=l.join();if(k===kept)return;kept=k;store.doc('given/learning-path').set({read:l}).catch(()=>{})}
+function recall(s){const l=ids(s.exists?s.data():null)||[];kept=l.join();if(live)keepGiven();else{given=new Set(l);settle()}}
+const rec=(id,k)=>prog.get(id)?.q?.[k];
+const right=id=>(Q.get(id)||[]).filter(i=>rec(id,i.id)?.box>0).length;
+const status=id=>{const i=Q.get(id)||[];return !i.some(x=>rec(id,x.id))?'':right(id)===i.length?'known':'learning'};
+function label(b,c){const s=status(c.id);b.replaceChildren(dot(c.group),c.name);
+  if(s){const m=el('span',{className:'st',textContent:s==='known'?'✓':'',title:s==='known'?'Known':'Still learning'});if(s!=='known')m.classList.add('half-mark');m.setAttribute('role','img');m.setAttribute('aria-label',m.title);b.append(m)}}
+function marks(){for(const[id,b]of nodes)label(b,C.get(id));base=new Map}
+// saving: one write at a time, newest version of each document wins, failed ones are kept and tried again
+const pend=new Map;let writing='';
+async function flush(){if(writing||!store)return;
+  while(pend.size){const[p,d]=pend.entries().next().value;pend.delete(p);writing=p;
+    try{await store.doc(p).set(d);trouble=false}catch{if(!pend.has(p))pend.set(p,d);trouble=true;break}}
+  writing='';note()}
+const save=(p,d)=>{pend.set(p,JSON.parse(JSON.stringify(d)));flush()};
+const note=()=>{const n=$('#saved');if(n)n.textContent=trouble?'Your progress could not be saved just now. It will be tried again with your next answer.':''};
+function readButton(id){const b=el('button',{id:'read',type:'button'}),t=()=>{const y=isRead(id),g=y&&!mine(id);b.textContent=g?'✓ Marked as done on your learning path':y?'✓ Read':'I’ve read this';b.setAttribute('aria-pressed',y);b.disabled=!ready||g};t();
+  b.onclick=()=>{const p={q:{},...prog.get(id),read:!mine(id)};prog.set(id,p);save('progress/'+id,p);t()};return b}
+
+const pool=s=>[...C.values()].filter(c=>Q.has(c.id)&&(s==='all'||(s==='read'?isRead(c.id):c.group===s))).flatMap(c=>Q.get(c.id).map(i=>({c:c.id,i})));
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+function choose(s){
+  const all=mix(pool(s)),t=today(),R=x=>rec(x.c,x.i.id);
+  const missed=all.filter(x=>R(x)?.box===0),due=all.filter(x=>R(x)?.box>0&&R(x).due<=t),later=all.filter(x=>R(x)?.box>0&&R(x).due>t).sort((a,b)=>R(a).due-R(b).due);
+  // harder questions open up once the easier ones about that concept were answered correctly
+  const open=x=>Q.get(x.c).every(i=>LEVEL[i.kind]>=LEVEL[x.i.kind]||rec(x.c,i.id)?.box>0),byLevel=(a,b)=>LEVEL[a.i.kind]-LEVEL[b.i.kind];
+  const fresh=all.filter(x=>!R(x)),easy=fresh.filter(open).sort(byLevel),hard=fresh.filter(x=>!open(x)).sort(byLevel);
+  const old=[...missed,...due],keep=old.slice(0,Math.max(7,10-easy.length));
+  return mix([...new Set([...keep,...easy,...old,...hard,...later])].slice(0,10));
+}
+function start(){const L=choose(scope);if(!L.length)return;
+  round={at:0,done:false,list:L.map(x=>({c:x.c,q:x.i.id,order:mix([0,1,2]),pick:-1}))};save('round/current',round);paint(true)}
+const item1=x=>(Q.get(x.c)||[]).find(i=>i.id===x.q);
+const choices=(x,i)=>x.order.map(n=>n===0?{n,text:i.right}:{n,text:i.wrong[n-1].text,note:i.wrong[n-1].note});
+function answer(n){const x=round.list[round.at];if(x.pick>=0)return;x.pick=n;
+  const p=JSON.parse(JSON.stringify({read:false,q:{},...prog.get(x.c)})),o=p.q[x.q],ok=n===0,box=ok?Math.min(5,(o?.box||0)+1):0;
+  // a correct answer given before it was due does not push the question further away
+  p.q[x.q]=ok&&o?.box>0&&o.due>today()?{...o,seen:o.seen+1}:{box,due:ok?new Date(today()+GAP[box-1]*DAY+DAY/2).setHours(0,0,0,0):today(),seen:(o?.seen||0)+1};
+  prog.set(x.c,p);save('progress/'+x.c,p);save('round/current',round);marks();paint();$('#next')?.focus({preventScroll:true});$('#fb')?.scrollIntoView({block:'nearest'})}
+function next(){round.at++;if(round.at>=round.list.length)round.done=true;save('round/current',round);paint(true)}
+const btn=(cls,text,fn)=>{const b=el('button',{type:'button',className:cls,textContent:text});b.onclick=fn;return b};
+const soft=t=>el('p',{className:'soft',textContent:t});
+function paint(top){
+  if(quiz.hidden)return;
+  const box=el('div'),h=t=>{const e=el('h2',{textContent:t});e.tabIndex=-1;return e};
+  if(!C.size||!ready||!Q.size)box.append(h('Quiz'),soft('Loading your questions…'));
+  else if(!round)home(box,h);else if(round.done)result(box,h);else ask(box,h);
+  const n=soft('');n.id='saved';n.setAttribute('role','status');box.append(n);quiz.replaceChildren(box);note();
+  if(top){quiz.scrollTop=0;if(innerWidth<860)scrollTo(0,0);box.querySelector('h2').focus({preventScroll:true})}
+}
+function home(box,h){
+  const ids=[...C.keys()].filter(k=>Q.has(k)),k=ids.filter(i=>status(i)==='known').length,l=ids.filter(i=>status(i)==='learning').length;
+  const b=el('div',{className:'bar'}),i1=el('i'),i2=el('i',{className:'half'});i1.style.width=k/ids.length*100+'%';i2.style.width=l/ids.length*100+'%';b.append(i1,i2);
+  const f=el('fieldset',{},el('legend',{textContent:'What do you want to be tested on?'}));
+  for(const[v,t]of[['read','Concepts I’ve read'],['all','All topics'],...groups.map(g=>[g,g])]){const n=new Set(pool(v).map(x=>x.c)).size;
+    const r=el('input',{type:'radio',name:'scope',value:v,checked:v===scope});r.onchange=()=>{scope=v;foot()};
+    f.append(el('label',{},r,el('span',{textContent:t}),el('span',{textContent:n+(n===1?' concept':' concepts')})))}
+  const out=el('div');const foot=()=>{const n=Math.min(10,pool(scope).length);
+    if(n)out.replaceChildren(btn('go',`Start ${n} questions`,start));
+    else out.replaceChildren(el('p',{textContent:'You have not marked any concepts as read yet. Open one on the map and press “I’ve read this”, or choose another option above.'}),btn('go','Go to the map',()=>go('')))};
+  box.append(h('Test what you know'),el('p',{textContent:`${k} known, ${l} still learning, ${ids.length-k-l} not tested yet.`}),b,
+    soft('Three options per question, with an explanation after each answer. Questions you miss come back sooner. A concept counts as known when you have got all of its questions right.'),f,out);foot();
+}
+function ask(box,h){
+  const x=round.list[round.at],i=item1(x),c=C.get(x.c),N=round.list.length,b=el('div',{className:'bar'}),fill=el('i');fill.style.width=(round.at+(x.pick>=0))/N*100+'%';b.append(fill);
+  const opts=el('div',{id:'opts'});
+  for(const o of choices(x,i)){const e=btn('',o.text,()=>answer(o.n));
+    if(x.pick>=0){e.disabled=true;if(o.n===0){e.className='good';e.append(el('small',{textContent:x.pick===0?'✓ Your answer, correct':'✓ Correct answer'}))}else if(o.n===x.pick){e.className='bad';e.append(el('small',{textContent:'✗ Your answer'}))}}
+    opts.append(e)}
+  box.append(soft(`Question ${round.at+1} of ${N}`),b,h(i.q),opts);
+  if(x.pick>=0){const f=el('div',{id:'fb'},el('p',{},el('b',{textContent:x.pick===0?'Correct':'Not quite'})));f.setAttribute('role','status');
+    if(x.pick>0)f.append(el('p',{textContent:i.wrong[x.pick-1].note}));
+    const n=btn('go',round.at+1<N?'Next question':'See your result',next);n.id='next';
+    f.append(el('p',{textContent:i.why}),el('div',{className:'row'},n,btn('plain',`Read about ${c.name} on the map`,()=>go(x.c))));box.append(f)}
+  else box.append(el('div',{className:'row'},btn('plain','End this round',()=>{round.list=round.list.filter(y=>y.pick>=0);if(round.list.length){round.done=true;round.at=round.list.length}else round=null;save('round/current',round||{done:true,at:0,list:[]});paint(true)})));
+}
+function result(box,h){
+  const ok=round.list.filter(x=>x.pick===0).length,miss=round.list.filter(x=>x.pick>0);
+  box.append(h(`${ok} of ${round.list.length} correct`));
+  if(miss.length)box.append(el('p',{textContent:'These will come back in your next rounds. Read the concept again first if you like.'}),
+    el('ul',{},...miss.map(x=>{const i=item1(x);return el('li',{},el('b',{textContent:i.q}),el('div',{textContent:'Correct answer: '+i.right}),btn('plain',`Read about ${C.get(x.c).name} on the map`,()=>go(x.c)))})));
+  else box.append(el('p',{textContent:'You got everything right. These questions will come back later to check that you still remember.'}));
+  box.append(el('div',{className:'row'},btn('go','New round',()=>{round=null;paint(true)}),btn('plain','Back to the map',()=>{round=null;go('')})));
+}
+function quizView(on){quiz.hidden=!on;map.hidden=panel.hidden=$('#find').hidden=$('#chips').hidden=on;$('#mode').textContent=on?'Map':'Quiz';$('#back').hidden=true}
+function bar(){const b=$('#back');b.hidden=!round;if(round)b.textContent=round.done?'← Back to your result':`← Back to quiz (${round.at+1} of ${round.list.length})`}
+$('#mode').onclick=()=>go(quiz.hidden?'quiz':'');$('#back').onclick=()=>go('quiz');
+addEventListener('keydown',e=>{if(quiz.hidden||e.ctrlKey||e.metaKey||e.altKey||!round||round.done||!/^[123]$/.test(e.key))return;$('#opts')?.children[e.key-1]?.click()});
+const str1=(v,n=1)=>typeof v==='string'&&v.length>=n;
+function loadQ(docs){Q=new Map;for(const s of docs){const L=(Array.isArray(s.data()?.items)?s.data().items:[]).filter(i=>i&&str1(i.id)&&str1(i.q)&&str1(i.right)&&i.kind in LEVEL&&Array.isArray(i.wrong)&&i.wrong.length===2&&i.wrong.every(w=>str1(w?.text)&&str1(w.note,0))&&str1(i.why,0));if(L.length)Q.set(s.id,L)}settle()}
+function loadP(s){for(const d of s.docs){const p='progress/'+d.id;if(!pend.has(p)&&writing!==p)prog.set(d.id,d.data())}settle()}
+let saved=null;
+function settle(){ // everything arrived: pick up an unfinished round, then refresh whichever view is open
+  if(saved&&ready&&Q.size&&C.size){const r=saved;saved=null;
+    if(!round&&r.done===false&&Array.isArray(r.list)&&r.list.length&&r.at<r.list.length&&r.list.every(x=>C.has(x.c)&&item1(x)&&Array.isArray(x.order)&&x.order.length===3))round=JSON.parse(JSON.stringify(r))}
+  if(!C.size)return;const m=[...nodes].map(([id])=>status(id)).join();
+  if(m!==settle.was){settle.was=m;marks();if(quiz.hidden)draw(true)}
+  if(quiz.hidden){show();bar()}else if(!$('#opts')&&!$('#quiz input:focus'))paint()}
+function chips(){
+  $('#chips').replaceChildren(...groups.map(g=>{const b=el('button',{type:'button'},dot(g),g);b.setAttribute('aria-pressed',g===only);
+    b.onclick=()=>{only=only===g?'':g;chips();if(focus)go('');else draw()};return b}));
+}
+const hop=()=>{const h=new Map;if(!focus)return h;h.set(focus,0);for(const n of adj.get(focus).keys())h.set(n,1);return h};
+
+function layout(h){
+  const W=map.clientWidth,H=map.clientHeight,ids=focus?[...h.keys()]:[...C.keys()],asp=Math.min(2,Math.max(.6,W/H));
+  const N=ids.map(id=>{const b=nodes.get(id);return{id,w:b.offsetWidth/2+(focus?8:12),h:b.offsetHeight/2+(focus?6:10),x:0,y:0}});
+  const ix=new Map(N.map((n,i)=>[n.id,i])),E=lines.filter(e=>e.tree&&ix.has(e.a)&&ix.has(e.b)).map(e=>[N[ix.get(e.a)],N[ix.get(e.b)]]);
+  const area=N.reduce((s,n)=>s+4*n.w*n.h,0),R=Math.sqrt(Math.max(area*2.6,1)/asp)/2;
+  if(!focus){
+    // spread the main path outwards from its middle, giving each branch its own slice, so the lines stay apart
+    const kin=new Map(N.map(n=>[n,[]]));for(const[a,b]of E){kin.get(a).push(b);kin.get(b).push(a)}
+    const deep=(n,from)=>Math.max(0,...kin.get(n).filter(m=>m!==from).map(m=>1+deep(m,n))),tips=(n,from)=>{const k=kin.get(n).filter(m=>m!==from);return k.length?k.reduce((t,m)=>t+tips(m,n),0):1};
+    const left=new Set(N),roots=[];
+    while(left.size){const part=[],go=(n,f)=>{part.push(n);left.delete(n);for(const m of kin.get(n))if(m!==f)go(m,n)};go([...left][0]);
+      roots.push(part.map(n=>[n,deep(n)]).sort((a,b)=>a[1]-b[1]||kin.get(b[0]).length-kin.get(a[0]).length)[0])}
+    const far=Math.max(1,...roots.map(r=>r[1]+(roots.length>1?1:0))),all=roots.reduce((t,[n])=>t+tips(n),0);
+    const place=(n,from,t0,t1,d)=>{const t=(t0+t1)/2,q=(d/far)**.85*R;n.ax=n.x=Math.cos(t)*q*asp;n.ay=n.y=Math.sin(t)*q;let a=t0;
+      for(const m of kin.get(n).filter(m=>m!==from).sort((x,y)=>groups.indexOf(C.get(x.id).group)-groups.indexOf(C.get(y.id).group)||(x.id<y.id?-1:1))){const w=(t1-t0)*tips(m,n)/tips(n,from);place(m,n,a,a+w,d+1);a+=w}};
+    let t=-2.4;for(const[n]of roots){const w=2*Math.PI*tips(n)/all;place(n,null,t,t+w,roots.length>1&&n!==roots[0][0]?1:0);t+=w}
+  }else{
+    const o=base.get(focus)||{x:0,y:0};
+    {const ring=N.filter(n=>h.get(n.id)===1).map(n=>{const p=base.get(n.id)||{x:0,y:0};return{n,t:Math.atan2((p.y-o.y)*asp,p.x-o.x)}}).sort((a,b)=>a.t-b.t);
+      ring.forEach((e,i)=>{const s=i/ring.length*2*Math.PI+(ring[0]?.t||0);e.n.t=s;e.n.ax=Math.cos(s)*W*.32;e.n.ay=Math.sin(s)*H*.34;e.n.x=e.n.ax;e.n.y=e.n.ay})}
+  }
+  const T=focus?160:300;
+  for(let s=0;s<T;s++){const heat=1-s/T;
+    if(focus){for(const n of N)if(h.get(n.id)){n.x+=(n.ax-n.x)*.08*heat;n.y+=(n.ay-n.y)*.08*heat}}
+    else{
+      for(const n of N){n.x+=(n.ax-n.x)*.05*heat;n.y+=(n.ay-n.y)*.05*heat}
+      for(const[a,b]of E){const dx=b.x-a.x,dy=(b.y-a.y)*asp,d=Math.hypot(dx,dy)||1,f=(d-150)/d*.012*heat;a.x+=dx*f;b.x-=dx*f;a.y+=dy*f/asp;b.y-=dy*f/asp}
+    }
+    for(let r=0;r<2;r++)for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],ox=a.w+b.w-Math.abs(b.x-a.x),oy=a.h+b.h-Math.abs(b.y-a.y);
+      if(ox>0&&oy>0){const fa=focus&&!h.get(a.id)?0:focus&&!h.get(b.id)?1:.5;
+        if(oy<=ox){const s=(b.y>=a.y?1:-1)*oy;a.y-=s*fa;b.y+=s*(1-fa)}else{const s=(b.x>=a.x?1:-1)*ox;a.x-=s*fa;b.x+=s*(1-fa)}}}
+  }
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of N){x0=Math.min(x0,n.x-n.w);x1=Math.max(x1,n.x+n.w);y0=Math.min(y0,n.y-n.h);y1=Math.max(y1,n.y+n.h)}
+  const pad=W<620?8:24,k=Math.max(W<620?.72:.5,Math.min(1.15,(W-2*pad)/(x1-x0),(H-pad-68)/(y1-y0)));
+  return{p:new Map(N.map(n=>[n.id,{x:n.x,y:n.y}])),v:{k,x:W/2-(x0+x1)/2*k,y:(H+pad-68)/2-(y0+y1)/2*k}};
+}
+function draw(jump){
+  if(!C.size||!map.clientWidth)return;
+  const h=hop();
+  for(const[id,b]of nodes){const c=C.get(id),r=h.get(id);
+    b.className='n'+(!focus&&adj.get(id).size>5?' big':'')+(r===0?' mid':'')+(isNew(c)?' new':'')+(!focus&&only&&c.group!==only?' off':'');
+    b.style.display=focus&&r===undefined?'none':'';b.setAttribute('aria-current',r===0)}
+  light('');
+  $('#all').hidden=!focus;
+  let L;
+  if(!focus){L=layout(h);base=L.p}else{if(!base.size){const f=focus;focus='';base=layout(h).p;focus=f}L=layout(h)}
+  move(L,jump||still.matches);
+}
+// which links and words stand out: id is the word being pointed at, if any
+function light(id){
+  if(focus)id='';
+  for(const e of lines){const mine=focus?e.a===focus||e.b===focus:id&&(e.a===id||e.b===id);
+    e.l.setAttribute('class',mine?'on':focus||!e.tree?'':id||only&&(C.get(e.a).group!==only||C.get(e.b).group!==only)?'tree dim':'tree')}
+  if(!focus)for(const[k,b]of nodes)b.classList.toggle('off',id?k!==id&&!adj.get(id).has(k):!!only&&C.get(k).group!==only);
+}
+function put(){
+  world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;
+  for(const[id,p]of pos){const b=nodes.get(id);if(b)b.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`}
+  for(const e of lines){const a=pos.get(e.a),b=pos.get(e.b);if(a&&b){e.l.setAttribute('x1',a.x);e.l.setAttribute('y1',a.y);e.l.setAttribute('x2',b.x);e.l.setAttribute('y2',b.y)}}
+}
+function move(L,jump){
+  cancelAnimationFrame(raf);
+  const p0=new Map(pos),v0={...view},t0=performance.now();
+  const step=t=>{const u=jump?1:Math.min(1,Math.max(0,(t-t0)/480)),e=1-(1-u)**3;
+    for(const[id,b]of L.p){const a=p0.get(id)||b;pos.set(id,{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e})}
+    for(const k of['x','y','k'])view[k]=v0[k]+(L.v[k]-v0[k])*e;
+    put();if(u<1)raf=requestAnimationFrame(step)};
+  step(t0);
+}
+function go(id){if(location.hash.slice(1)===id){route();return}location.hash=id}
+function route(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}quizView(id==='quiz');if(id==='quiz'){focus='';paint();return}
+  focus=C.has(id)?id:'';if(focus&&only){only='';chips()}draw(!pos.size);show();bar()}
+const item=(id,note)=>{const c=C.get(id),b=el('button',{type:'button'},dot(c.group),' ',el('b',{textContent:c.name}));if(note)b.append(el('small',{textContent:note}));b.onclick=()=>{go(id);panel.scrollTop=0};return el('li',{},b)};
+function show(){
+  const c=C.get(focus);panel.scrollTop=0;
+  if(!C.size){panel.replaceChildren();return}
+  if(!c){
+    const all=[...C.values()].sort((a,b)=>b.added.localeCompare(a.added)||adj.get(b.id).size-adj.get(a.id).size);
+    panel.replaceChildren(el('h2',{textContent:C.size+(C.size===1?' concept':' concepts')}),
+      el('p',{textContent:'The map shows only the main connections. Pick a word to bring it to the centre with everything it connects to. With a mouse, you can also just point at a word to see all its links. Drag the map to move around it.'}),
+      el('p',{textContent:`You have marked ${[...C.keys()].filter(isRead).length} of ${C.size} as read.`}),
+      ...([...C.keys()].some(k=>status(k))?[el('p',{},'On the map, ✓ means you got all of a concept’s quiz questions right, and ',el('span',{className:'half-mark'}),' means you are still learning it.')]:[]),
+      el('h3',{textContent:'Latest additions'}),el('ul',{},...all.slice(0,8).map(x=>item(x.id,'Added '+nice(x.added)))));
+    return}
+  const near=[...adj.get(c.id)].sort((a,b)=>C.get(a[0]).name.localeCompare(C.get(b[0]).name)),url=/^https:\/\//.test(c.source.url)?c.source.url:'';
+  panel.replaceChildren(el('p',{className:'meta'},el('span',{textContent:c.group})),
+    el('h2',{textContent:c.name}),el('p',{textContent:c.plain}),
+    el('div',{className:'why'},el('h3',{textContent:'Why it matters for process automation'}),el('p',{textContent:c.why})),
+    readButton(c.id),...(status(c.id)?[el('p',{className:'meta',textContent:`Quiz: ${right(c.id)} of ${Q.get(c.id).length} questions right`})]:[]),
+    el('h3',{textContent:'Connected to'}),near.length?el('ul',{},...near.map(([id,how])=>item(id,how))):el('p',{textContent:'Nothing yet.'}),
+    el('h3',{textContent:'Source'}),el('p',{},url?el('a',{href:url,target:'_blank',rel:'noopener',textContent:c.source.title||url}):(c.source.title||'No source recorded')),
+    el('p',{className:'meta',textContent:'Added '+nice(c.added)}));
+}
+// search
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+function search(){
+  const w=norm(q.value).trim().split(/\s+/).filter(Boolean);active=w.length?0:-1;
+  found=!w.length?[]:[...C.values()].map(c=>{const n=norm(c.name),a=norm(c.aliases.join(' ')),t=norm(c.group+' '+c.plain+' '+c.why);let s=0;
+    for(const x of w){const v=n.startsWith(x)?9:n.includes(x)?7:a.split(/\s+/).some(y=>y.startsWith(x))?6:a.includes(x)?4:x.length>2&&t.includes(x)?1:0;if(!v)return null;s+=v}return{c,s}}).filter(Boolean).sort((a,b)=>b.s-a.s||a.c.name.localeCompare(b.c.name)).slice(0,8).map(x=>x.c);
+  list(!!w.length);
+}
+function list(open){
+  hits.hidden=!open;q.setAttribute('aria-expanded',open);
+  hits.replaceChildren(...(found.length?found.map((c,i)=>{const l=el('li',{id:'hit-'+i,role:'option'},c.name,el('small',{textContent:c.group}));l.setAttribute('aria-selected',i===active);l.onpointerdown=e=>{e.preventDefault();pick(c.id)};return l}):[el('li',{textContent:'No concept matches that.'})]));
+  if(open&&found.length)q.setAttribute('aria-activedescendant','hit-'+active);else q.removeAttribute('aria-activedescendant');
+}
+function pick(id){q.value='';found=[];list(false);q.blur();go(id)}
+q.oninput=search;q.onfocus=()=>{if(q.value)search()};q.onblur=()=>list(false);
+q.onkeydown=e=>{if(e.key==='Escape'){q.value='';found=[];list(false)}else if(!found.length)return;
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+found.length)%found.length;list(true);$('#hit-'+active).scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();pick(found[active].id)}};
+// point at a word, or tab to it, to see all its links
+let hold=0;const aim=(id,wait)=>{clearTimeout(hold);hold=setTimeout(()=>light(C.has(id)?id:''),wait)};
+world.addEventListener('pointerover',e=>{const b=e.target.closest('.n');if(b&&e.pointerType==='mouse'&&!P.size)aim(b.dataset.id,90)});
+world.addEventListener('pointerout',e=>{if(e.target.closest('.n')&&e.pointerType==='mouse')aim('',120)});
+world.addEventListener('focusin',e=>{if(e.target.matches('.n:focus-visible'))aim(e.target.dataset.id,0)});
+world.addEventListener('focusout',()=>aim('',0));
+// pan, pinch and zoom
+const P=new Map;
+const zoom=(f,x=map.clientWidth/2,y=map.clientHeight/2)=>{cancelAnimationFrame(raf);const k=Math.min(2.5,Math.max(.3,view.k*f));view.x=x-(x-view.x)*k/view.k;view.y=y-(y-view.y)*k/view.k;view.k=k;put()};
+map.addEventListener('pointerdown',e=>{if(e.target.closest('#ctl')||e.button)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});if(P.size===1)moved=false});
+addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;
+  if(!moved&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6)return;
+  if(!moved){moved=true;map.classList.add('drag');cancelAnimationFrame(raf)}
+  const o=[...P].find(([k])=>k!==e.pointerId)?.[1],r=map.getBoundingClientRect();
+  if(o){const d0=Math.hypot(p.x-o.x,p.y-o.y)||1,d1=Math.hypot(e.clientX-o.x,e.clientY-o.y)||1;zoom(d1/d0,o.x-r.left,o.y-r.top)}else{view.x+=e.clientX-p.x;view.y+=e.clientY-p.y;put()}
+  p.x=e.clientX;p.y=e.clientY});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{P.delete(e.pointerId);if(!P.size)map.classList.remove('drag')});
+map.addEventListener('click',e=>{const b=e.target.closest('.n');if(b&&!(moved&&e.detail))go(b.dataset.id)});
+map.addEventListener('wheel',e=>{if(innerWidth<860&&!e.ctrlKey)return;e.preventDefault();const r=map.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('#in').onclick=()=>zoom(1.3);$('#out').onclick=()=>zoom(1/1.3);$('#all').onclick=()=>go('');
+addEventListener('hashchange',route);
+let size='';const ro=new ResizeObserver(()=>{const s=map.clientWidth+'x'+map.clientHeight;if(s!==size){size=s;base=new Map;draw(true)}});ro.observe(map);
+document.fonts?.ready.then(()=>{base=new Map;draw(true)});
+if(location.hash==='#quiz'){quizView(true);paint()}
+// read marks passed in by an embedding page
+(async()=>{const e=await window.claude?.use?.('embed');if(!e)return;try{e.onInput?.(take);const v=await e.input?.();if(v)take(v)}catch{}})();
+// data
+(async()=>{
+  const say=t=>{$('#msg').textContent=t};
+  const late=setTimeout(()=>{if(!C.size)say('Your concepts are taking a while to load. This page keeps trying.')},10000);
+  const db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(late);say('Your concepts can’t be reached from here. Open this page while signed in to Claude.');return}
+  let last='';
+  db.collection('concepts').limit(1000).onSnapshot(s=>{
+    if(s.empty&&s.metadata.fromCache)return;
+    clearTimeout(late);
+    const now=JSON.stringify(s.docs.map(d=>[d.id,d.data()]));if(now===last)return;last=now;load(s.docs);settle()
+  },()=>{clearTimeout(late);if(!C.size)say('Your concepts couldn’t be loaded. Reload the page to try again.')});
+  store=db;const lost=()=>{trouble=true;if(!ready||!Q.size)quiz.textContent='The quiz couldn’t be loaded. Reload the page to try again.'};
+  db.collection('questions').limit(1000).onSnapshot(s=>{if(!(s.empty&&s.metadata.fromCache))loadQ(s.docs)},lost);
+  db.collection('progress').limit(1000).onSnapshot(s=>{if(s.metadata.fromCache&&!ready)return;ready=true;loadP(s)},lost);
+  db.doc('given/learning-path').get().then(recall,()=>{});
+  db.doc('round/current').get().then(s=>{if(s.exists){saved=s.data();settle()}},()=>{});
+})();
+}
+</script>
+</body>
+</html>

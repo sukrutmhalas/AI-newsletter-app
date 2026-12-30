@@ -1,0 +1,894 @@
+{
+ "a2a": {
+  "added": "2026-12-29",
+  "aliases": [
+   "A2A",
+   "multi-agent"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "It is how separate agents talk to each other.",
+    "to": "ai-agent"
+   },
+   {
+    "how": "It lets one process hand work to agents on other platforms.",
+    "to": "workflow-orchestration"
+   }
+  ],
+  "name": "Agent2Agent protocol",
+  "plain": "An open standard that lets AI agents from different vendors find each other and work together. Google created it and the Linux Foundation hosts it. By April 2026 it had a stable version 1.0 and more than 150 supporting organisations.",
+  "source": {
+   "title": "Linux Foundation: A2A one-year update",
+   "url": "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year"
+  },
+  "why": "It matters when a process crosses company or vendor lines, for example your purchasing agent and a supplier's sales agent. If all your agents live in one platform, you may not need it yet."
+ },
+ "agent-skills": {
+  "added": "2026-12-29",
+  "aliases": [
+   "skills",
+   "SKILL.md"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "Skills give an agent know-how for a specific task.",
+    "to": "ai-agent"
+   },
+   {
+    "how": "Loading instructions only when needed keeps the context uncluttered.",
+    "to": "context-engineering"
+   },
+   {
+    "how": "A tool lets the agent act; a skill explains how to do the job well.",
+    "to": "tool-use"
+   }
+  ],
+  "name": "Agent skills",
+  "plain": "A folder of written instructions, sometimes with templates or scripts, that teaches an AI agent how to do one task. The agent sees only a short description at first and opens the full instructions when the task calls for them. Anthropic created the format and released it as an open standard.",
+  "source": {
+   "title": "Agent Skills: Overview",
+   "url": "https://agentskills.io/home"
+  },
+  "why": "It lets you write down how your team does a job once and have an agent follow it the same way each time. A clear written procedure is already most of a skill."
+ },
+ "ai-agent": {
+  "added": "2026-12-29",
+  "aliases": [
+   "agentic AI",
+   "autonomous agent"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "Tools are how an agent acts on the world.",
+    "to": "tool-use"
+   },
+   {
+    "how": "Fixed workflows are the predictable alternative, and the two are often combined.",
+    "to": "workflow-orchestration"
+   },
+   {
+    "how": "Checkpoints let a person approve or correct what the agent does.",
+    "to": "human-in-the-loop"
+   },
+   {
+    "how": "A language model does the deciding.",
+    "to": "llm"
+   }
+  ],
+  "name": "AI agent",
+  "plain": "An AI system that decides its own next steps and uses tools to reach a goal, checking results as it goes. In a workflow the steps are fixed in advance; an agent chooses them.",
+  "source": {
+   "title": "Anthropic: Building effective agents",
+   "url": "https://www.anthropic.com/research/building-effective-agents"
+  },
+  "why": "Agents suit work where you cannot list the steps beforehand. They cost more and small mistakes can build up, so use a fixed workflow when the steps are known."
+ },
+ "ai-benchmark": {
+  "added": "2026-12-29",
+  "aliases": [
+   "leaderboard",
+   "Intelligence Index",
+   "model ranking"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "A benchmark compares models in general; your own evals show if one works for your process.",
+    "to": "evals"
+   },
+   {
+    "how": "Benchmarks show how far downloadable models trail closed ones.",
+    "to": "open-weight-model"
+   },
+   {
+    "how": "Closed models held the top scores in December 2026.",
+    "to": "closed-model"
+   }
+  ],
+  "name": "AI benchmark",
+  "plain": "A fixed exam that many models take so their results can be compared. Some, like the Artificial Analysis Intelligence Index, combine several tests of office work, coding, science and general knowledge into one score.",
+  "source": {
+   "title": "Artificial Analysis: Intelligence benchmarking methodology",
+   "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+  },
+  "why": "Use benchmarks to make a shortlist, then test on your own cases. A single score hides strengths and weaknesses, and rankings go out of date within weeks."
+ },
+ "ai-capex": {
+  "added": "2026-12-29",
+  "aliases": [
+   "capex",
+   "hyperscaler",
+   "data centre",
+   "stock market"
+  ],
+  "group": "Money and chips",
+  "links": [
+   {
+    "how": "Building and running ever larger models drives much of the spending.",
+    "to": "llm"
+   }
+  ],
+  "name": "AI capital spending",
+  "plain": "The money big technology companies put into data centres and chips. In October 2026, company plans for Amazon, Alphabet, Meta, Microsoft and SpaceX added up to about 803 to 828 billion US dollars for 2026, covering all their capital spending.",
+  "source": {
+   "title": "Business Insider via Yahoo Finance, 30 Oct 2026",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-hyperscalers-expected-finish-spending-081101595.html"
+  },
+  "why": "Investors watch whether this spending pays off, so it can move share prices. For you it is a clue to how AI prices and supply may develop."
+ },
+ "ai-chips": {
+  "added": "2026-12-29",
+  "aliases": [
+   "GPU",
+   "Nvidia",
+   "TSMC",
+   "HBM",
+   "memory"
+  ],
+  "group": "Money and chips",
+  "links": [
+   {
+    "how": "A large part of AI spending goes to chips and the buildings that house them.",
+    "to": "ai-capex"
+   }
+  ],
+  "name": "AI chips and their supply chain",
+  "plain": "Specialised processors, mostly GPUs, that train and run AI models. Nvidia is the best-known designer. Research group Epoch AI found that in 2025 the main limits on supply were advanced packaging and high-bandwidth memory, not the processor itself.",
+  "source": {
+   "title": "Epoch AI: AI chip supply constraints",
+   "url": "https://epoch.ai/data-insights/ai-chip-supply-chain-constraints"
+  },
+  "why": "Chip supply affects the price and availability of the AI services you buy. It also shows which suppliers to follow in the market news: chip designers, chip makers and memory makers."
+ },
+ "ai-governance": {
+  "added": "2026-12-29",
+  "aliases": [
+   "NIST AI RMF",
+   "responsible AI",
+   "risk management"
+  ],
+  "group": "Risk and rules",
+  "links": [
+   {
+    "how": "The law sets the minimum; governance is how you meet it.",
+    "to": "eu-ai-act"
+   },
+   {
+    "how": "Security risks need an owner and a plan.",
+    "to": "prompt-injection"
+   }
+  ],
+  "name": "AI governance",
+  "plain": "The rules, roles and checks that decide how an organisation uses AI. A common guide is the voluntary AI Risk Management Framework from the US standards body NIST. A draft of its first revision was published in December 2026, open for comments until 8 February 2027.",
+  "source": {
+   "title": "NIST: AI Risk Management Framework",
+   "url": "https://nist.gov/itl/ai-risk-management-framework"
+  },
+  "why": "You will probably be asked who owns each AI system, what could go wrong and how you would know. A simple register of systems, owners and risks is a good start."
+ },
+ "chip-export-controls": {
+  "added": "2026-12-29",
+  "aliases": [
+   "export controls",
+   "China chip ban",
+   "Export Controls Modernization Act"
+  ],
+  "group": "Money and chips",
+  "links": [
+   {
+    "how": "The limits decide where the most advanced chips can be sold.",
+    "to": "ai-chips"
+   }
+  ],
+  "name": "Chip export controls",
+  "plain": "Government limits on which countries may buy advanced AI chips and the machines that make them. A US law passed in December 2026 writes these limits into law from 1 January 2027 and also covers using such chips through a cloud service.",
+  "source": {
+   "title": "Legal 500: Export Controls Modernization Act",
+   "url": "https://www.legal500.com/intelligence/global/government-public-sector/congress-codifies-ai-chip-export-controls-what-the-export-controls-modernization-act-of-2026-means-for-chip-exporters-data-centers-and-their-customers"
+  },
+  "why": "They can move the share prices of chip companies. They may also lead cloud providers to check more closely who uses their AI services, and from where."
+ },
+ "closed-model": {
+  "added": "2026-12-29",
+  "aliases": [
+   "proprietary model",
+   "API-only"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "The best-known language models, such as Claude, GPT and Gemini, are closed.",
+    "to": "llm"
+   },
+   {
+    "how": "The provider runs the model and charges you for use.",
+    "to": "inference"
+   }
+  ],
+  "name": "Closed model",
+  "plain": "A model you can only use through its maker's or a partner's service. The weights, the numbers it learned in training, are not published. Claude, GPT and Gemini are closed, and so is Alibaba's Qwen4-Max.",
+  "source": {
+   "title": "The New Stack: Qwen4-Max and open weights",
+   "url": "https://thenewstack.io/qwen4-max-alibaba-open-weights/"
+  },
+  "why": "In December 2026 the highest-scoring models were closed, and you do not have to run servers. In return you depend on the provider for price, availability and how your data is handled."
+ },
+ "computer-use": {
+  "added": "2026-12-29",
+  "aliases": [
+   "browser agent",
+   "screen control"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "Both work through the screen; RPA follows a script, computer use reacts to what it sees.",
+    "to": "rpa"
+   },
+   {
+    "how": "Screen, mouse and keyboard are given to the model as tools.",
+    "to": "tool-use"
+   },
+   {
+    "how": "Text on a web page can try to give the model new orders.",
+    "to": "prompt-injection"
+   }
+  ],
+  "name": "Computer use",
+  "plain": "An AI model operating a computer the way a person does: it looks at screenshots, then moves the mouse and types.",
+  "source": {
+   "title": "Claude docs: Computer use tool",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  },
+  "why": "It can reach old systems that have no other way in. It is slower and less precise than a direct connection, so keep it in a restricted environment and have a person confirm important steps."
+ },
+ "context-engineering": {
+  "added": "2026-12-29",
+  "aliases": [
+   "prompt engineering",
+   "prompting"
+  ],
+  "group": "Building with AI",
+  "links": [
+   {
+    "how": "RAG is one way to bring the right documents into the context.",
+    "to": "rag"
+   },
+   {
+    "how": "Agents need their context refreshed as they work through many steps.",
+    "to": "ai-agent"
+   }
+  ],
+  "name": "Prompt and context engineering",
+  "plain": "Prompt engineering is writing good instructions for a model. Context engineering is the wider job of choosing everything the model sees each time: instructions, documents, tools and message history.",
+  "source": {
+   "title": "Anthropic: Effective context engineering for AI agents",
+   "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  },
+  "why": "Poor results often come from missing or cluttered information. Improving what the model sees is usually quicker and cheaper to try than changing the model."
+ },
+ "embeddings": {
+  "added": "2026-12-29",
+  "aliases": [
+   "vector",
+   "vector database",
+   "semantic search"
+  ],
+  "group": "Building with AI",
+  "links": [
+   {
+    "how": "RAG often uses embeddings to find the passages that match a question.",
+    "to": "rag"
+   }
+  ],
+  "name": "Embeddings",
+  "plain": "A way of turning text, images or audio into lists of numbers so that things with similar meaning end up with similar numbers. A computer can then search by meaning instead of exact words.",
+  "source": {
+   "title": "IBM: What is vector embedding?",
+   "url": "https://www.ibm.com/think/topics/vector-embedding"
+  },
+  "why": "They power search that finds the refund policy when a customer writes \"I want my money back\". They also help group similar tickets and spot duplicates."
+ },
+ "eu-ai-act": {
+  "added": "2026-12-29",
+  "aliases": [
+   "AI Act",
+   "AI Omnibus",
+   "regulation",
+   "compliance"
+  ],
+  "group": "Risk and rules",
+  "links": [
+   {
+    "how": "High-risk systems have to show that they are accurate and robust.",
+    "to": "evals"
+   }
+  ],
+  "name": "EU AI Act",
+  "plain": "The European Union's AI law. It sorts uses of AI by risk: some are banned, high-risk ones have strict duties, others must tell people AI is involved. A July 2026 change delayed the high-risk rules to 2 December 2027 for uses such as hiring and credit scoring, and to 2 August 2028 for AI built into products like lifts and toys.",
+  "source": {
+   "title": "European Commission: AI Act",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+  },
+  "why": "Automating CV screening or credit decisions in the EU can fall under the high-risk rules. Check the risk level before you build, and get legal advice for real cases."
+ },
+ "evals": {
+  "added": "2026-12-29",
+  "aliases": [
+   "evaluation",
+   "testing",
+   "benchmark"
+  ],
+  "group": "Building with AI",
+  "links": [
+   {
+    "how": "Agents need tests of the end result as well as the steps they took.",
+    "to": "ai-agent"
+   },
+   {
+    "how": "Test results are evidence for risk and approval decisions.",
+    "to": "ai-governance"
+   },
+   {
+    "how": "Evals show how often a system makes things up.",
+    "to": "hallucination"
+   }
+  ],
+  "name": "Evals",
+  "plain": "Checks that show how well an AI system does its job. Each one hands it a case and scores what comes back. Code, another model or a person can do the scoring.",
+  "source": {
+   "title": "Anthropic: Demystifying evals for AI agents",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  "why": "This is how you show a process is good enough to go live, and check that it still works after a model update. Real past cases make good tests."
+ },
+ "fine-tuning": {
+  "added": "2026-12-29",
+  "aliases": [
+   "custom model"
+  ],
+  "group": "Building with AI",
+  "links": [
+   {
+    "how": "It continues the training of an existing model.",
+    "to": "machine-learning"
+   },
+   {
+    "how": "Fine-tuning shapes behaviour; RAG supplies facts at the moment of asking.",
+    "to": "rag"
+   },
+   {
+    "how": "You need a test set to know if the tuned model is better.",
+    "to": "evals"
+   }
+  ],
+  "name": "Fine-tuning",
+  "plain": "Giving an existing model extra training on a smaller set of your own examples, so it gets better at one task or keeps to a certain style.",
+  "source": {
+   "title": "IBM: What is fine-tuning?",
+   "url": "https://www.ibm.com/think/topics/fine-tuning"
+  },
+  "why": "Useful when you need the same format or tone thousands of times. It needs good example data and upkeep, so try better instructions and RAG first."
+ },
+ "hallucination": {
+  "added": "2026-12-29",
+  "aliases": [
+   "made-up answer",
+   "confabulation"
+  ],
+  "group": "Risk and rules",
+  "links": [
+   {
+    "how": "A reviewer is the last check before a false answer does damage.",
+    "to": "human-in-the-loop"
+   },
+   {
+    "how": "Known error rates belong in the risk assessment.",
+    "to": "ai-governance"
+   }
+  ],
+  "name": "Hallucination",
+  "plain": "An answer that sounds right but is false or made up, such as a study that does not exist. It can be reduced, not fully removed.",
+  "source": {
+   "title": "IBM: What are AI hallucinations?",
+   "url": "https://www.ibm.com/think/topics/ai-hallucinations"
+  },
+  "why": "Assume it will happen and design for it: ask for sources, check values against your systems, and keep a person on decisions that matter."
+ },
+ "human-in-the-loop": {
+  "added": "2026-12-29",
+  "aliases": [
+   "HITL",
+   "human oversight",
+   "approval step"
+  ],
+  "group": "Process automation",
+  "links": [
+   {
+    "how": "Oversight rules say who must check what.",
+    "to": "ai-governance"
+   },
+   {
+    "how": "Human oversight is one of the duties for high-risk systems.",
+    "to": "eu-ai-act"
+   }
+  ],
+  "name": "Human in the loop",
+  "plain": "A person takes an active part in an automated process, for example by approving, correcting or stopping what the system does.",
+  "source": {
+   "title": "IBM: What is human in the loop?",
+   "url": "https://www.ibm.com/think/topics/human-in-the-loop"
+  },
+  "why": "Decide which steps need a person by asking what a mistake would cost and whether it can be undone. Review is slow and people get tired, so do not send everything to them."
+ },
+ "inference": {
+  "added": "2026-12-29",
+  "aliases": [
+   "running cost",
+   "cost per task"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "Inference is the use phase that follows training.",
+    "to": "machine-learning"
+   },
+   {
+    "how": "Every answer needs computing time on specialised chips.",
+    "to": "ai-chips"
+   },
+   {
+    "how": "Rising use is one reason companies build more data centres.",
+    "to": "ai-capex"
+   }
+  ],
+  "name": "Inference",
+  "plain": "Running a trained model to get an answer. Training teaches the model once; inference happens every time somebody uses it.",
+  "source": {
+   "title": "IBM: What is AI inference?",
+   "url": "https://www.ibm.com/think/topics/ai-inference"
+  },
+  "why": "This is the running cost of an AI process. Multiply cost per case by cases per month before you promise savings. Work that can wait may be cheaper to run in batches."
+ },
+ "intelligent-document-processing": {
+  "added": "2026-12-29",
+  "aliases": [
+   "IDP",
+   "OCR",
+   "invoice processing"
+  ],
+  "group": "Process automation",
+  "links": [
+   {
+    "how": "Language models help with layouts and wording the system has not seen before.",
+    "to": "llm"
+   },
+   {
+    "how": "People check the fields the system is unsure about.",
+    "to": "human-in-the-loop"
+   }
+  ],
+  "name": "Intelligent document processing",
+  "plain": "Software that reads documents such as invoices, forms and contracts, pulls out the useful data and passes it to other systems.",
+  "source": {
+   "title": "AWS: What is intelligent document processing?",
+   "url": "https://aws.amazon.com/what-is/intelligent-document-processing/"
+  },
+  "why": "Often a good first project: the work is common, the volume is high and results are easy to check. Send low-confidence cases to a person."
+ },
+ "llm": {
+  "added": "2026-12-29",
+  "aliases": [
+   "LLM",
+   "foundation model",
+   "ChatGPT",
+   "Claude",
+   "Gemini"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "Most large language models are built on the transformer design.",
+    "to": "transformer"
+   },
+   {
+    "how": "Because it predicts likely text, it can state something false with confidence.",
+    "to": "hallucination"
+   },
+   {
+    "how": "It reads and writes in tokens, within a fixed context window.",
+    "to": "tokens-context"
+   }
+  ],
+  "name": "Large language model",
+  "plain": "A model trained on very large amounts of text that writes its answer one small piece at a time, each time predicting what should come next. ChatGPT, Claude and Gemini are all built on them.",
+  "source": {
+   "title": "IBM: What are large language models?",
+   "url": "https://www.ibm.com/think/topics/large-language-models"
+  },
+  "why": "It lets a process handle free text: emails, tickets, contracts, notes. That opens up work that older automation had to leave to people."
+ },
+ "machine-learning": {
+  "added": "2026-12-29",
+  "aliases": [
+   "ML"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "A large language model is machine learning applied to huge amounts of text.",
+    "to": "llm"
+   }
+  ],
+  "name": "Machine learning",
+  "plain": "Software that learns patterns from example data and uses them to make predictions about new data, instead of following rules someone wrote by hand.",
+  "source": {
+   "title": "IBM: What is machine learning?",
+   "url": "https://www.ibm.com/think/topics/machine-learning"
+  },
+  "why": "It handles the steps that are hard to write rules for, such as spotting an odd invoice or predicting which orders will be late. If a clear rule would do the job, the rule is cheaper and easier to check."
+ },
+ "mcp": {
+  "added": "2026-12-29",
+  "aliases": [
+   "MCP",
+   "connector"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "MCP links an agent to tools; A2A links agents to each other.",
+    "to": "a2a"
+   },
+   {
+    "how": "Agents use it to reach company systems.",
+    "to": "ai-agent"
+   }
+  ],
+  "name": "Model Context Protocol",
+  "plain": "An open standard for connecting AI applications to tools and data, introduced by Anthropic in 2024 and now under the Linux Foundation's Agentic AI Foundation. A July 2026 version made it simpler to run at large scale.",
+  "source": {
+   "title": "Model Context Protocol: Introduction",
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+  },
+  "why": "Connect a system once and different AI products can use it, instead of building a new link for each one. Ask vendors whether they support it."
+ },
+ "open-source-ai": {
+  "added": "2026-12-29",
+  "aliases": [
+   "OSAID",
+   "Olmo",
+   "fully open model"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "Open weight gives you the finished model; open source also gives you the recipe.",
+    "to": "open-weight-model"
+   },
+   {
+    "how": "Knowing the training data and method makes a model easier to audit.",
+    "to": "ai-governance"
+   }
+  ],
+  "name": "Open source AI",
+  "plain": "AI you may use, study, change and share, released with its weights, training code and full information about the training data. Olmo 3 from the institute Ai2 publishes all of these. Many models called open source are really only open weight.",
+  "source": {
+   "title": "Open Source Initiative: Open Source AI FAQ",
+   "url": "https://opensource.org/ai/faq"
+  },
+  "why": "It matters when you must be able to inspect how a model was made. When a vendor says open, ask exactly what is published and under which licence."
+ },
+ "open-weight-model": {
+  "added": "2026-12-29",
+  "aliases": [
+   "open weights",
+   "DeepSeek",
+   "Kimi",
+   "Mistral",
+   "Qwen"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "The opposite choice: you can download one and only rent the other.",
+    "to": "closed-model"
+   },
+   {
+    "how": "It is a language model that you can download.",
+    "to": "llm"
+   },
+   {
+    "how": "Having the weights lets you train the model further yourself.",
+    "to": "fine-tuning"
+   },
+   {
+    "how": "If you host it, the running cost and the hardware are yours.",
+    "to": "inference"
+   }
+  ],
+  "name": "Open-weight model",
+  "plain": "A model whose weights, the numbers it learned in training, can be downloaded and run on computers you control. The training data and training code usually stay private. Kimi K3.1 Pro, DeepSeek V4.1 Flash and Mistral 5 Flash are examples.",
+  "source": {
+   "title": "Open Source Initiative: Open weights",
+   "url": "https://opensource.org/ai/open-weights"
+  },
+  "why": "It lets you keep data on your own systems and stay on one version. Read the licence first, because some limit large companies or firms that sell access. The biggest ones need data-centre hardware."
+ },
+ "process-mining": {
+  "added": "2026-12-29",
+  "aliases": [
+   "event log",
+   "process discovery",
+   "Celonis"
+  ],
+  "group": "Process automation",
+  "links": [
+   {
+    "how": "The real process map shows what a new workflow should handle.",
+    "to": "workflow-orchestration"
+   }
+  ],
+  "name": "Process mining",
+  "plain": "Using the event logs that business systems already keep to draw a picture of how a process really runs, including delays, loops and shortcuts.",
+  "source": {
+   "title": "IBM: What is process mining?",
+   "url": "https://www.ibm.com/think/topics/process-mining"
+  },
+  "why": "Do this before automating. It shows where time is lost and gives you a baseline to prove the improvement. Automating a broken process only makes it fail faster."
+ },
+ "prompt-injection": {
+  "added": "2026-12-29",
+  "aliases": [
+   "jailbreak",
+   "AI security",
+   "OWASP"
+  ],
+  "group": "Risk and rules",
+  "links": [
+   {
+    "how": "An agent can act on the planted instruction, not just repeat it.",
+    "to": "ai-agent"
+   },
+   {
+    "how": "Approval for high-risk actions limits the damage.",
+    "to": "human-in-the-loop"
+   }
+  ],
+  "name": "Prompt injection",
+  "plain": "Text that makes a model behave in ways its owner did not intend. It can be typed in directly or hidden in a web page, file or email that the model reads.",
+  "source": {
+   "title": "OWASP: LLM01 Prompt injection",
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  "why": "Any process that reads outside emails or documents is exposed. No fix is complete, so limit what the AI may do and require approval for risky actions."
+ },
+ "rag": {
+  "added": "2026-12-29",
+  "aliases": [
+   "RAG",
+   "grounding"
+  ],
+  "group": "Building with AI",
+  "links": [
+   {
+    "how": "Grounding answers in real documents reduces made-up ones, but does not end them.",
+    "to": "hallucination"
+   },
+   {
+    "how": "The language model writes the answer from the passages found.",
+    "to": "llm"
+   }
+  ],
+  "name": "Retrieval-augmented generation",
+  "plain": "The system first looks up relevant passages in a trusted set of documents, then gives them to the model to write an answer from. The name comes from a 2020 research paper.",
+  "source": {
+   "title": "Paper: Retrieval-Augmented Generation (arXiv)",
+   "url": "https://arxiv.org/abs/2005.11401"
+  },
+  "why": "It lets an assistant answer from your own policies and manuals, and show where the answer came from. When a policy changes you update the document, not the model."
+ },
+ "reasoning-model": {
+  "added": "2026-12-29",
+  "aliases": [
+   "thinking model",
+   "chain of thought"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "It is a language model with extra training in step-by-step work.",
+    "to": "llm"
+   },
+   {
+    "how": "The thinking steps are tokens too, so each answer costs more to run.",
+    "to": "inference"
+   }
+  ],
+  "name": "Reasoning model",
+  "plain": "A language model trained to work through a problem in steps before it answers. It tends to do better on maths, code and other logic-heavy tasks, but it is slower and uses more tokens.",
+  "source": {
+   "title": "IBM: What is a reasoning model?",
+   "url": "https://www.ibm.com/think/topics/reasoning-model"
+  },
+  "why": "Save it for hard decisions, such as reconciling conflicting records. For simple sorting or data entry it adds cost and delay, and can even do worse."
+ },
+ "rpa": {
+  "added": "2026-12-29",
+  "aliases": [
+   "RPA",
+   "bots",
+   "UiPath"
+  ],
+  "group": "Process automation",
+  "links": [
+   {
+    "how": "AI reads the document, then a bot enters the data.",
+    "to": "intelligent-document-processing"
+   },
+   {
+    "how": "Process mining helps find which tasks are worth giving to a bot.",
+    "to": "process-mining"
+   },
+   {
+    "how": "Bots are often one step in a larger workflow.",
+    "to": "workflow-orchestration"
+   }
+  ],
+  "name": "Robotic process automation",
+  "plain": "Software bots that repeat fixed steps on screen, such as copying data between systems or filling in forms. They follow rules and do not learn.",
+  "source": {
+   "title": "IBM: What is robotic process automation?",
+   "url": "https://www.ibm.com/think/topics/rpa"
+  },
+  "why": "Still a good choice for stable, high-volume, rule-based work. Bots tend to break when a screen changes, and they cannot judge unclear cases. That is where AI can help."
+ },
+ "safety-case": {
+  "added": "2026-12-29",
+  "aliases": [
+   "safety argument",
+   "assurance case"
+  ],
+  "group": "Risk and rules",
+  "links": [
+   {
+    "how": "It is a practical way to show that an AI system's risks are under control.",
+    "to": "ai-governance"
+   },
+   {
+    "how": "Test results are part of the evidence in the argument.",
+    "to": "evals"
+   },
+   {
+    "how": "It sets out what an agent may reach and how it can be stopped.",
+    "to": "ai-agent"
+   }
+  ],
+  "name": "Safety case",
+  "plain": "A written case for why a system is safe enough for one specific job, together with the evidence for it. In December 2026 OpenAI said its research jobs that run a model need an approved one first.",
+  "source": {
+   "title": "UK AI Security Institute: Safety cases",
+   "url": "https://www.aisi.gov.uk/work/safety-cases-at-aisi"
+  },
+  "why": "You can write a one-page version for any automation: what could go wrong, what stops it, and what evidence you have."
+ },
+ "tokens-context": {
+  "added": "2026-12-29",
+  "aliases": [
+   "token",
+   "context window",
+   "working memory"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "Context engineering decides what earns a place in the window.",
+    "to": "context-engineering"
+   },
+   {
+    "how": "Usage is commonly priced per token.",
+    "to": "inference"
+   }
+  ],
+  "name": "Tokens and context window",
+  "plain": "Models read and write in tokens, which are short chunks of text. The context window is everything the model can look at for one answer: your instructions, documents, the conversation so far and the answer itself.",
+  "source": {
+   "title": "Claude docs: Context windows",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  "why": "Tokens are usually what you pay for, and the window limits how much of a case file fits. More is not always better, because accuracy can drop as the window fills up."
+ },
+ "tool-use": {
+  "added": "2026-12-29",
+  "aliases": [
+   "function calling"
+  ],
+  "group": "Agents",
+  "links": [
+   {
+    "how": "MCP is a standard way to offer tools to a model.",
+    "to": "mcp"
+   },
+   {
+    "how": "The more tools a model has, the more harm a hidden instruction can do.",
+    "to": "prompt-injection"
+   }
+  ],
+  "name": "Tool use",
+  "plain": "Letting a model ask for an action outside itself, such as looking up an order or sending a form. The model makes the request and your software carries it out. Also called function calling.",
+  "source": {
+   "title": "Claude docs: Tool use",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  "why": "This turns a chatbot into something that can finish a task. Each tool is also a permission, so give only the ones the job needs."
+ },
+ "transformer": {
+  "added": "2026-12-29",
+  "aliases": [
+   "attention"
+  ],
+  "group": "Foundations",
+  "links": [
+   {
+    "how": "Transformers run many calculations side by side, which suits GPUs.",
+    "to": "ai-chips"
+   }
+  ],
+  "name": "Transformer",
+  "plain": "The network design behind today's language models. Its key idea, attention, lets the model weigh how much every word matters to every other word. Google researchers introduced it in the 2017 paper Attention Is All You Need.",
+  "source": {
+   "title": "Paper: Attention Is All You Need (arXiv)",
+   "url": "https://arxiv.org/abs/1706.03762"
+  },
+  "why": "You will not build one, but the name appears in most AI news. It also helps explain why long inputs take more computing: more text means more relationships to weigh."
+ },
+ "workflow-orchestration": {
+  "added": "2026-12-29",
+  "aliases": [
+   "workflow",
+   "workflow automation",
+   "orchestration"
+  ],
+  "group": "Process automation",
+  "links": [
+   {
+    "how": "Approval steps are built into the flow.",
+    "to": "human-in-the-loop"
+   },
+   {
+    "how": "Standard connections make it easier to plug systems into the flow.",
+    "to": "mcp"
+   }
+  ],
+  "name": "AI orchestration",
+  "plain": "Coordinating the models, systems and people in a process so that each step runs in the right order and hand-offs are not lost.",
+  "source": {
+   "title": "IBM: What is AI orchestration?",
+   "url": "https://www.ibm.com/think/topics/ai-orchestration"
+  },
+  "why": "This is close to the heart of automation work. The model is one step; retries, approvals, logs and exceptions around it decide whether people can rely on the process."
+ }
+}

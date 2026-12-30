@@ -1,0 +1,60 @@
+import javax.inject.Inject
+import org.gradle.process.ExecOperations
+
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.nextword'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.nextword'
+        minSdk 33
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    // demo: sample content only, no network code. connected: reads editions from GitHub and backs up progress there.
+    flavorDimensions = ['source']
+    productFlavors {
+        demo { dimension 'source'; applicationIdSuffix '.demo' }
+        connected {
+            dimension 'source'
+            buildConfigField 'String', 'NEWS_REPO', "\"${newsRepo}\""
+            buildConfigField 'String', 'PROGRESS_REPO', "\"${progressRepo}\""
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility 17; targetCompatibility 17 }
+    signingConfigs {
+        // Your own key, from the environment. Without one the release build is left unsigned.
+        release {
+            if (System.getenv('NW_KEYSTORE')) {
+                storeFile file(System.getenv('NW_KEYSTORE'))
+                storePassword System.getenv('NW_PASS')
+                keyAlias System.getenv('NW_ALIAS')
+                keyPassword System.getenv('NW_PASS')
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (System.getenv('NW_KEYSTORE')) signingConfig signingConfigs.release } }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }
+
+/** Runs tools/build.py, so the pages are never stored twice. */
+abstract class BuildPages extends DefaultTask {
+    @InputFiles abstract ConfigurableFileCollection getSources()
+    @Input abstract Property<String> getScript()
+    @OutputDirectory abstract DirectoryProperty getOut()
+    @Inject abstract ExecOperations getExec()
+    @TaskAction void run() { exec.exec { it.commandLine 'python3', script.get(), out.get().asFile.path } }
+}
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def task = tasks.register("pagesFor${variant.name.capitalize()}", BuildPages) {
+            sources.from(rootProject.fileTree('web'), rootProject.fileTree('content'), rootProject.file('tools/build.py'), rootProject.fileTree('licenses'))
+            script = rootProject.file('tools/build.py').path
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(task) { it.out }
+    }
+}

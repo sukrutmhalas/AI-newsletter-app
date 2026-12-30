@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI market watch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="shim.js"></script>
+<script src="market-data.js"></script>
+<style>
+/*SHARED*/
+:root{--up:light-dark(#2068c8,#4a90e2);--down:light-dark(#c8452f,#e8705a)}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;padding:clamp(12px,2.4vw,28px) max(2.4vw,12px)}
+.band{max-width:1160px;margin:0 auto 16px;padding:clamp(22px,3.4vw,44px);background:var(--bg);border-radius:var(--r-xl)}.src.band{background:none;margin-bottom:0}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);margin-block:0 14px}h2{font-size:clamp(24px,3.2vw,32px);margin-block:0 10px}
+h3{font-size:17px;margin:0}p{margin:0 0 12px}p>span{display:block;max-width:70ch}
+.soft,.tag{color:var(--soft);font-size:14px}.tag{font-weight:600}a{color:var(--link)}
+.r{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:center;margin-inline:-10px;padding:5px 10px;line-height:1.25;border-radius:var(--r-s);transition:background .2s}
+.r small{display:block;color:var(--soft);font-size:13px}.r[data-h]:hover{background:var(--fill)}
+.t{position:relative;height:22px}.t::before{content:"";position:absolute;left:var(--z);top:-6px;bottom:-6px;width:1px;background:var(--soft)}
+.t b{position:absolute;top:1px;height:20px}.t b.up{background:var(--up);border-radius:0 var(--r-xs) var(--r-xs) 0}.t b.down{background:var(--down);border-radius:var(--r-xs) 0 0 var(--r-xs)}
+.t span{position:absolute;top:0;line-height:22px;font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}svg text{fill:var(--soft);font:13px var(--font)}svg text.n{fill:var(--ink);font-weight:600}
+ol{padding:0;margin:20px auto 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 34px}
+ol li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}ol i{font-style:normal;font-weight:600;font-size:13px;width:24px;height:24px;border-radius:50%;corner-shape:round;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px 40px;margin-top:24px}
+.g p{margin:0}.c svg{height:120px;margin:10px 0 8px}.c .m{font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+h3.s{font-size:20px;margin-top:30px}
+.pick,.per{display:flex;gap:6px}.pick{overflow-x:auto;scrollbar-width:none;margin:18px calc(-1*clamp(22px,3.4vw,44px)) 0;padding:4px clamp(22px,3.4vw,44px)}.pick::-webkit-scrollbar{display:none}
+.pick button,.per button{font:600 15px var(--font);color:var(--ink);border:0;min-height:44px;border-radius:var(--pill);cursor:pointer;white-space:nowrap}
+.pick button{flex:none;padding:0 16px;background:var(--fill)}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.per{background:var(--fill);border-radius:var(--pill);padding:4px;max-width:520px;margin-top:16px;gap:0}.per button{flex:1;padding:0;background:none;transition:background .2s}.per button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.now{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 22px;margin-top:20px;font-variant-numeric:tabular-nums}.now>b{font-size:44px;line-height:1;letter-spacing:-.03em}
+.now div{line-height:1.35}.now span{display:block;color:var(--soft);font-size:14px}.now strong{font-size:18px}.now strong.up{color:var(--up)}.now strong.down{color:var(--down)}
+.mv{display:block;margin-top:14px}.mv li{margin-bottom:14px}.mv p{margin:2px 0 0;max-width:70ch}.mv b.up{color:var(--up)}.mv b.down{color:var(--down)}
+#px{height:300px;margin-top:18px}@media(max-width:600px){.now>b{width:100%}#px{height:250px;margin-top:14px}}#co{margin:24px 0 0;font-size:24px}#wh{margin:18px 0 0;max-width:70ch}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:var(--lift);color:var(--ink);padding:10px 14px;border-radius:var(--r-m);font-size:14px;line-height:1.4;max-width:260px}#tip b{display:block}
+summary{cursor:pointer;min-height:44px;width:fit-content;padding:0 18px;background:var(--fill);border-radius:var(--pill);display:flex;align-items:center;color:var(--link);font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.src li{font-size:14px;margin-bottom:5px}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,112px) minmax(0,1fr);font-size:14px}}
+</style><style>html{overflow-x:clip}
+</style></head><body>
+<section class="band">
+<p class="tag">Sample data: invented companies and prices</p>
+<h1>How AI companies and their suppliers move</h1>
+<p><span>Pick a company, then a period. Slide along the chart to see any day’s price.</span></p>
+<div class="pick" id="pick" role="group" aria-label="Company"></div>
+<h2 id="co"></h2><div class="soft" id="wt"></div>
+<div class="now" aria-live="polite"><b id="pr"></b><div><span id="pl"></span><strong id="ch"></strong></div><div><span id="dl"></span><strong id="dc"></strong></div></div>
+<svg id="px" role="img"></svg>
+<div class="per" role="group" aria-label="Period"></div>
+<h3 style="margin-top:26px" id="mh"></h3>
+<ol class="mv" id="mv"></ol>
+<p class="soft"><span>The reasons are invented too. With real data they come from news reports, and nobody can prove why a price moved.</span></p>
+<h3 style="margin-top:22px">The bigger picture</h3>
+<p id="wh" style="margin-top:4px"></p>
+</section>
+<section class="band">
+<h2>How the companies compare</h2>
+<p><span id="bi"></span></p>
+<div class="per" role="group" aria-label="Period" style="margin-bottom:18px"></div>
+<div id="bars" role="list" aria-label="Share price change"></div>
+<p class="soft" style="margin-top:14px"><span id="bn"></span></p>
+</section>
+<section class="band">
+<h2>What is moving each company</h2>
+<p><span>These charts show the past year. Each has its own dollar scale, so compare the percentages, not the heights. </span></p>
+<h3 class="s">They build and sell AI</h3><div class="g" id="g0"></div>
+<h3 class="s">They supply the chips and machines</h3><div class="g" id="g1"></div>
+<details style="margin-top:28px"><summary>Show month-end prices as a table</summary><div class="scroll"><table id="tb"></table></div></details>
+</section>
+<section class="band wash">
+<h2>What a share price tells you</h2>
+<div class="g">
+<div><h3>It is a vote on the future</h3><p>A price reflects what buyers think a company will earn later. That is why a company can report record sales and still fall.</p></div>
+<div><h3>It is only partly public opinion</h3><p>It shows how a company is seen, but the voters are investors. Interest rates move it too.</p></div>
+<div><h3>Suppliers depend on their customers</h3><p>When one large buyer spends less, its suppliers often fall together. One buyer’s trouble spreads down the chain.</p></div>
+</div>
+<p class="soft" style="margin-top:24px"><span>This page helps you follow an industry. It is not advice to buy or sell.</span></p>
+</section>
+<div id="tip" hidden></div>
+<script>{
+// market-data.js holds {days, prices:{id:"close close …"}, companies, reasons}: one close per company per day, all ending on the last day.
+// A reason belongs to one company, or to a day the chip group (CHIP+ CHIP-) or everyone (ALL+ ALL-) moved that way.
+const DAYS=MARKET.days.split(" "),PX=Object.fromEntries(Object.entries(MARKET.prices).map(([k,v])=>[k,v.split(" ").map(Number)])),WHY=MARKET.reasons,C=MARKET.companies;
+const LAST=DAYS.at(-1),dx=t=>DAYS.slice(-PX[t].length);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),src=e=>String(e.url||"").startsWith("https://")?` <a href="${esc(e.url)}">${esc(e.source||"Source")}</a>`:"";
+const $=i=>document.getElementById(i),T=d=>{const[a,b,c]=d.split("-");return Date.UTC(a,b-1,c)},D=d=>new Date(T(d)).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),P=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),pct=(a,b)=>(b/a-1)*100,S=v=>(v<0?"\u2212":"+")+Math.abs(v).toFixed(Math.abs(v)<10?1:0)+"%",cl=v=>v<0?"down":"up",S2=v=>(v<0?"\u2212":"+")+Math.abs(v).toFixed(2)+"%",DM=(d,o)=>new Date(T(d)).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC",...o}),dy=d=>DM(d,d.slice(0,4)===LAST.slice(0,4)?{}:{year:"numeric"});
+// periods: the change is measured from the last close on or before the start date
+const back=(m,n)=>{const[y,a,b]=LAST.split("-").map(Number),e=new Date(Date.UTC(y,a-m,0)).getUTCDate();return new Date(m?Date.UTC(y,a-1-m,Math.min(b,e)):T(LAST)-n*864e5).toISOString().slice(0,10)};
+const PER=[["1W","1 week",back(0,7)],["1M","1 month",back(1)],["3M","3 months",back(3)],["6M","6 months",back(6)],["YTD","This year so far",+LAST.slice(0,4)-1+"-12-31"],["1Y","1 year",back(12)]];
+const cutp=(t,k)=>{const d=dx(t),y=PX[t],f=PER[k][2];let i=d.findLastIndex(v=>v<=f);const all=i<0;if(all)i=0;return{xs:d.slice(i),ys:y.slice(i),all,v:pct(y[i],y.at(-1))}};
+const tip=$("tip"),show=(h,t,x,y)=>{const b=document.createElement("b");b.textContent=h;tip.replaceChildren(b,t);tip.hidden=false;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(y+16,innerHeight-tip.offsetHeight-8))+"px"},hide=()=>tip.hidden=true;
+const M=Object.fromEntries(C.map(c=>[c.id,c]));let co=C[0].id,pe=5;
+const bars=()=>{const a=C.map(c=>({c,...cutp(c.id,pe)})),out=a.filter(r=>r.all).map(r=>r.c),r=a.filter(r=>!r.all).sort((a,b)=>b.v-a.v),lo=Math.max(0,...r.map(r=>-r.v)),hi=Math.max(0,...r.map(r=>r.v)),k=74/(lo+hi||1),z=2+lo*k;$("bars").style.setProperty("--z",z+"%");
+$("bi").textContent=`Each bar shows how far a share price moved between ${dy(r[0].xs[0])} and ${dy(LAST)}. A bar to the right means the shares gained value. To the left means they lost it.`;
+$("bn").textContent=out.map(c=>c.name+" is left out of this period because its shares only began trading on "+dy(dx(c.id)[0])+".").join(" ");
+$("bars").innerHTML=r.map(({c,v,ys})=>{const w=Math.abs(v)*k;return `<div class="r" role="listitem" tabindex="0" data-h="${S(v)}" data-t="${esc(c.name)}: ${P(ys[0])} to ${P(ys.at(-1))}"><div>${esc(c.name)}<small>${esc(c.what)}</small></div><div class="t"><b class="${cl(v)}" style="${v<0?`right:${100-z}%`:`left:${z}%`};width:${w}%"></b><span style="left:calc(${v<0?z:z+w}% + 8px)">${S(v)}</span></div></div>`}).join("");hov()};
+const hov=()=>{for(const e of document.querySelectorAll("[data-h]")){e.addEventListener("pointermove",v=>show(e.dataset.h,e.dataset.t,v.clientX,v.clientY));e.addEventListener("pointerleave",hide);e.addEventListener("focus",()=>{if(!e.matches(":focus-visible"))return;const r=e.getBoundingClientRect();show(e.dataset.h,e.dataset.t,r.left+r.width/2,r.bottom)});e.addEventListener("blur",hide)}};
+// date labels: single days for short periods, month names for long ones
+const lab=(xs,W)=>{const n=Math.max(2,Math.floor(W/62)),m=(T(xs.at(-1))-T(xs[0]))/864e5;let a=m<75?xs.map(d=>[d,DM(d,{month:"short"})]):xs.filter((d,i)=>i&&d.slice(0,7)!==xs[i-1].slice(0,7)).map(d=>[d,DM(d,{day:undefined,month:"short"})]);const st=Math.ceil(a.length/n);a=a.filter((_,i)=>(a.length-1-i)%st===0);
+const f=d=>(T(d)-T(xs[0]))/(m*864e5)*W;return a.map(([d,t])=>[d,t,f(d)<22?"start":W-f(d)<22?"end":"middle"])};
+// the biggest days of a period (2% or more), oldest first, each with a reason: the company's own, else the chip group's, else everyone's
+const big=(t,q,k)=>q.ys.map((y,i)=>[q.xs[i],i?pct(q.ys[i-1],y):0,y]).filter(m=>Math.abs(m[1])>=2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,k?4:3).sort((a,b)=>a[0]<b[0]?-1:1).map(m=>{const s=m[1]<0?"-":"+",f=w=>WHY.find(e=>e.who===w&&e.day===m[0]);return[...m,f(t)||M[t].group&&f("CHIP"+s)||f("ALL"+s)]});
+const line=(svg,xs,ys,o)=>{const W=svg.clientWidth,H=svg.clientHeight,l=o.l,r=o.r,t=o.t,b=22,t0=T(xs[0]),t1=T(xs.at(-1)),x=d=>l+(T(d)-t0)/(t1-t0)*(W-l-r),y=v=>t+(1-(v-o.lo)/(o.hi-o.lo))*(H-t-b);
+let s=o.ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="0" y="${y(v)+4}">$${v.toLocaleString("en-US",{minimumFractionDigits:o.fd||0})}</text>`).join("");
+if(o.base)s+=`<line x1="${l}" x2="${W-r}" y1="${y(ys[0])}" y2="${y(ys[0])}" stroke="var(--soft)" stroke-dasharray="2 4"/>`;s+=lab(xs,W-l-r).map(([d,n,a])=>`<text x="${x(d)}" y="${H-3}" text-anchor="${a||"middle"}">${n}</text>`).join("");
+s+=`<polyline fill="none" stroke="${o.col}" stroke-width="2" stroke-linejoin="round" points="${xs.map((d,i)=>x(d)+","+y(ys[i])).join(" ")}"/><circle cx="${x(xs.at(-1))}" cy="${y(ys.at(-1))}" r="4" fill="${o.col}"/>`;
+if(o.mv){let p=-99;const a=o.mv.map(m=>p=Math.max(x(m[0]),p+25));for(let i=a.length-1,z=W-11;i>=0;i--,z-=25)a[i]=Math.min(a[i],z);
+s+=o.mv.map((m,i)=>`<line x1="${a[i]}" y1="22" x2="${x(m[0])}" y2="${y(m[2])}" stroke="var(--soft)"/><circle cx="${x(m[0])}" cy="${y(m[2])}" r="3.5" fill="var(--ink)"/><circle cx="${a[i]}" cy="11" r="11" fill="var(--ink)"/><text x="${a[i]}" y="15.5" text-anchor="middle" style="fill:var(--bg);font-weight:600">${i+1}</text>`).join("")}
+s+=`<line class="h" y1="${t}" y2="${H-b}" stroke="var(--soft)" visibility="hidden"/>`;svg.innerHTML=s;const h=svg.querySelector(".h");
+svg.onpointerdown=svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;let k=0;xs.forEach((d,i)=>{if(Math.abs(x(d)-px)<Math.abs(x(xs[k])-px))k=i});h.setAttribute("x1",x(xs[k]));h.setAttribute("x2",x(xs[k]));h.setAttribute("visibility","visible");show(P(ys[k]),D(xs[k]),e.clientX,e.clientY)};
+svg.onpointerleave=()=>{h.setAttribute("visibility","hidden");hide()}};
+const jobs=[];
+const nice=(ys,n=3.2)=>{const lo=Math.min(...ys),hi=Math.max(...ys),st=[.5,1,2,5,10,20,25,50,100,200,250,500].find(s=>(hi-lo)/s<=n)||500,a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,k=[];for(let v=a;v<=b;v+=st)k.push(v);return{lo:a,hi:b,fd:st<1?2:0,ticks:k.length>3&&n<4?k.filter((_,i)=>i%2==0):k}};
+const card=c=>{const q=cutp(c.id,5),{xs,ys}=q,m=cutp(c.id,1).v,d=document.createElement("div");d.className="c";
+d.innerHTML=`<h3>${esc(c.name)}</h3><div class="soft">${esc(c.what)}</div><svg role="img" aria-label="${esc(c.name)} share price"></svg><p class="m"><b>${P(ys.at(-1))}</b>, <b>${S(q.v)}</b> ${q.all?"since listing":"over 1 year"}, <b>${S(m)}</b> over 1 month</p><p>${esc(c.why)}${src(c)}</p>`;
+$("g"+c.group).append(d);jobs.push([d.querySelector("svg"),xs,ys,{l:50,r:8,t:8,...nice(ys),col:`var(--${cl(q.v)})`}])};
+const R=C.map(c=>({c,...cutp(c.id,5)})).sort((a,b)=>a.all-b.all||b.v-a.v);for(const{c}of R)card(c);
+const main=()=>{const c=M[co],q=cutp(co,pe),{xs,ys}=q,y=PX[co],a=y.at(-1)-ys[0],g=(e,v,m)=>{e.className=cl(v);e.textContent=S2(v)+"  |  "+(m<0?"\u2212":"+")+P(Math.abs(m))};
+$("co").textContent=c.name;$("wt").textContent=c.what;$("pr").textContent=P(y.at(-1));$("pl").textContent=(q.all?"Since listing, "+dy(xs[0]):PER[pe][1]);g($("ch"),q.v,a);
+$("dl").textContent="Last day, "+DM(LAST,{month:"short"});g($("dc"),pct(y.at(-2),y.at(-1)),y.at(-1)-y.at(-2));$("wh").innerHTML=esc(c.why)+src(c);
+$("px").setAttribute("aria-label",`${c.name} closing price, ${dy(xs[0])} to ${dy(LAST)}: ${P(ys[0])} to ${P(ys.at(-1))}`);const mv=big(co,q,pe);$("mh").textContent=mv.length?(mv.length>1?"The biggest days":"The biggest day")+" in this period":"No day in this period moved by 2% or more";
+$("mv").innerHTML=mv.map((m,i)=>`<li><i>${i+1}</i><div><b>${dy(m[0])}</b> <b class="${cl(m[1])}">${S(m[1])}</b><p>${m[3]?esc(m[3].text)+src(m[3]):"No reason looked up yet."}</p></div></li>`).join("");
+line($("px"),xs,ys,{l:58,r:10,t:34,mv,...nice(ys,5),col:`var(--${cl(q.v)})`,base:1});
+for(const b of $("pick").children)b.setAttribute("aria-pressed",b.value===co);for(const b of document.querySelectorAll(".per button"))b.setAttribute("aria-pressed",+b.value===pe)};
+const bt=(v,t,l,f)=>{const b=document.createElement("button");b.type="button";b.value=v;b.textContent=t;if(l)b.setAttribute("aria-label",l);b.onclick=f;return b};
+$("pick").append(...C.map(c=>c.id).map(t=>bt(t,M[t].name,"",()=>{co=t;hide();main()})));
+for(const g of document.querySelectorAll(".per"))g.append(...PER.map((p,i)=>bt(i,p[0],p[1],()=>{pe=i;hide();main();bars()})));
+bars();const draw=()=>{main();jobs.forEach(j=>line(...j))},ro=new ResizeObserver(draw);ro.observe($("px"));draw();
+const X=DAYS.filter((d,i)=>d.slice(0,7)!==(DAYS[i+1]||"").slice(0,7)).slice(-13);
+$("tb").innerHTML=`<tr><th>Close, US$</th>${X.map(d=>`<th>${D(d)}</th>`).join("")}</tr>`+R.map(({c})=>`<tr><td>${esc(c.name)}</td>${X.map(d=>`<td>${PX[c.id][DAYS.indexOf(d)-DAYS.length+PX[c.id].length]?.toFixed(2)??"–"}</td>`).join("")}</tr>`).join("");
+}</script></body></html>
