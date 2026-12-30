@@ -1,10 +1,15 @@
 # Next Word
 
-**An Android app that teaches AI a few minutes a day.** Each weekday brings one story, one concept and one link to everyday work, instead of a flood of headlines.
+**An Android app for staying up to date with AI in a few minutes a day.** It covers:
+
+- **What is happening:** one main story each weekday and why it matters at work, instead of a flood of headlines
+- **Which AI models lead:** the top models, how they score on benchmarks, and which ones you can download
+- **How the AI companies are doing:** their share prices, and the likely reasons behind the big moves
+- **What it all means:** AI concepts in plain language, on a learning path, a map and a quiz
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/screenshots/path.png" width="240" alt="Path tab with the next concept to learn"><br><b>Path</b><br>34 concepts in 7 stages, one next step</td>
+<td align="center" width="33%"><img src="docs/screenshots/path.png" width="240" alt="Path tab with the next concept to learn"><br><b>Path</b><br>The first 34 concepts, one next step</td>
 <td align="center" width="33%"><img src="docs/screenshots/today.png" width="240" alt="Today tab with a sample edition"><br><b>Today</b><br>A short edition, with “Can you skip it?”</td>
 <td align="center" width="33%"><img src="docs/screenshots/map.png" width="240" alt="Map tab with concepts joined by lines"><br><b>Map</b><br>How the concepts connect</td>
 </tr>
@@ -23,9 +28,15 @@
 
 **In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
 
+## From the first 34 concepts to one new one a day
+
+The 34 concepts are only the start. They give anyone who isn't well versed in AI a place to begin their learning journey, from “What is machine learning?” to agents and AI law.
+
+**Planned next:** once a reader has caught up with those, the app adds one new concept every day, so their knowledge keeps growing. This isn't built yet. The demo stays at the first 34.
+
 ## Why I built it
 
-I wanted to keep up with AI, mainly for process automation. Newsletters gave me more to read, but not more understanding. So I set these requirements:
+I wanted to stay up to date with what happens in AI, mainly for process automation. Newsletters gave me more to read, but not more understanding. So I set these requirements:
 
 | Decision | What it led to |
 |---|---|
