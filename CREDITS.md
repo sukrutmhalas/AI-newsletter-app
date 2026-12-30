@@ -2,7 +2,7 @@
 
 **Font.** [Inter](https://github.com/rsms/inter), copyright 2016 The Inter Project Authors, under the [SIL Open Font License 1.1](licenses/Inter-OFL.txt). The app contains a reduced copy of it, and the licence text.
 
-**Concept texts and quiz.** Written for this project in its own words. Each concept links to the page it was checked against, such as IBM, the European Commission, NIST, OWASP or the original research paper. Those pages belong to their owners. The texts were checked in December 2026, and facts about laws, standards and spending will go out of date.
+**Concept texts and quiz.** Written for this project in its own words. Each concept links to the page it was checked against, such as IBM, Georgetown’s CSET, the European Commission, NIST, OWASP or the original research paper. Those pages belong to their owners. The texts were checked in December 2026, and facts about laws, standards and spending will go out of date.
 
 **Sample content.** The news, conversations, people, companies, model names, scores and share prices in the demo are invented. Any likeness to real ones is accidental. The prices come from a small random generator, [tools/sample-prices.mjs](tools/sample-prices.mjs).
 

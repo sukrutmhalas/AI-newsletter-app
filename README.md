@@ -24,7 +24,7 @@
 
 ## Try it
 
-**On an Android phone (Android 13 or newer):** download [next-word-demo-1.0.apk](install/next-word-demo-1.0.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
+**On an Android phone (Android 13 or newer):** download [next-word-demo-1.1.apk](install/next-word-demo-1.1.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
 
 **In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
 
@@ -32,9 +32,11 @@
 
 The 34 concepts are only the start. They give anyone who isn't well versed in AI a place to begin their learning journey, from “What is machine learning?” to agents and AI law.
 
-Once a reader has caught up with those, the app adds one new concept every day, weekends included, so their knowledge keeps growing. If five new ones are waiting unread, it pauses until the reader catches up.
+Once a reader has caught up with those, the app adds one new concept every day, weekends included, so their knowledge keeps growing. Each one comes with a place on the map and three quiz questions. If five new ones are waiting unread, it pauses until the reader catches up.
 
-**Where this stands:** it is built into my own version and was tested with made-up concepts. It starts the morning after I finish the first 34, so no real one has been added yet. The demo doesn’t have it and stays at the first 34.
+**In the demo:** seven concepts are prepared and come out one a day by the [same rule](web/daily.js). You don’t have to finish the first 34 to see it. Tap “Skip ahead and see it” at the bottom of the Path tab, and “Back to where I was” returns you to your own progress.
+
+**In my own version:** an AI agent picks each new concept from the news or from what is useful at work, and a script checks it before it is added. It starts the morning after I finish the first 34, so no real one has been added yet.
 
 ## Why I built it
 
@@ -66,7 +68,7 @@ flowchart LR
 
 A few parts I find worth a look:
 
-- **The agent’s output is checked by ordinary code.** The app shows an edition only when its checksum matches the published list. In the full version, a script refuses share prices with a gap, a missing company or a jump of more than 25%.
+- **The agent’s output is checked by ordinary code.** The app shows an edition only when its checksum matches the published list. In the full version, a script refuses share prices with a gap, a missing company or a jump of more than 25%. A new concept needs a source, a link to one the reader knows and [three complete questions](tools/add-concept.mjs).
 - **Each key can do one thing.** The app has one key that can only read editions and another that can only save progress. It tests the first one and [refuses it if it can also write](app/src/connected/java/app/nextword/Sync.java). Both are [encrypted on the phone](app/src/connected/java/app/nextword/Keys.java).
 - **A late edition is not silent.** The app looks every ten minutes from 7:35. If nothing has arrived by 9:00, it says so. The [time rules](app/src/main/java/app/nextword/Schedule.java) are separate from Android and [tested](app/src/test/java/app/nextword/ScheduleTest.java), including clock changes and other time zones.
 - **Delivered content can’t touch progress.** The app [accepts only known file names](app/src/main/java/app/nextword/Store.java), and the reader’s own marks are not among them.
@@ -86,8 +88,8 @@ Before you rely on a concept text, follow its source link. AI can be wrong.
 |---|---|
 | `app/` | The Android app in Java, without outside libraries. `demo` holds sample content only. `connected` adds the GitHub code |
 | `web/` | The screens, in plain HTML, CSS and JavaScript |
-| `content/` | Concepts, quiz questions, learning path and sample editions |
-| `tools/` | Scripts that put the pages together, invent the sample prices, take the screenshots and prepare a repository for the connected build |
+| `content/` | Concepts, quiz questions, learning path, sample editions and the demo’s seven daily concepts |
+| `tools/` | Scripts that put the pages together, invent the sample prices, take the screenshots, check new concepts and prepare a repository for the connected build |
 | `install/` | The demo, ready to install |
 
 ## Build it yourself
@@ -98,7 +100,7 @@ You need Java 17 or newer, Gradle 8.14, Python 3 and the Android 36 tools.
 gradle testDemoReleaseUnitTest installDemoDebug
 ```
 
-For your own daily version, set your two repositories in `gradle.properties`, fill the first one with `node tools/publish.mjs <folder>`, push it and build `assembleConnectedRelease`. The app then asks for the two keys. The demo and the connected app can be installed side by side.
+For your own daily version, set your two repositories in `gradle.properties`, fill the first one with `node tools/publish.mjs <folder>`, push it and build `assembleConnectedRelease`. The app then asks for the two keys. For a new concept a day, `tools/add-concept.mjs` says when one is due and adds it. The demo and the connected app can be installed side by side.
 
 ## Licence
 

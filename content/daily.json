@@ -1,0 +1,586 @@
+[
+ {
+  "id": "shadow-ai",
+  "concept": {
+   "name": "Shadow AI",
+   "group": "Risk and rules",
+   "plain": "Staff use AI tools for work that the company has not approved and may not know about. It is the AI version of shadow IT, where people bring in their own software.",
+   "why": "It shows where people need help and have no approved tool. Offering a good approved one, with clear rules on data, usually works better than trying to stop all use.",
+   "links": [
+    {
+     "to": "ai-governance",
+     "how": "Clear rules and approved tools are how governance brings hidden use into the open."
+    }
+   ],
+   "source": {
+    "title": "IBM: What is shadow AI?",
+    "url": "https://www.ibm.com/topics/shadow-ai"
+   },
+   "aliases": [
+    "unapproved AI",
+    "shadow IT"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What is shadow AI?",
+     "right": "AI used at work without approval",
+     "wrong": [
+      {
+       "text": "AI that works in the background of an approved program",
+       "note": "If the program is approved, its AI is not hidden use."
+      },
+      {
+       "text": "An AI model whose maker keeps the weights secret",
+       "note": "That is a closed model."
+      }
+     ],
+     "why": "The company has not approved it and often does not know about it."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "How does shadow AI differ from shadow IT?",
+     "right": "Shadow AI is only about AI tools, shadow IT covers any unapproved technology",
+     "wrong": [
+      {
+       "text": "Shadow AI is always done on purpose, shadow IT by accident",
+       "note": "Both can happen either way."
+      },
+      {
+       "text": "There is no difference",
+       "note": "AI tools bring extra risks, so it has its own name."
+      }
+     ],
+     "why": "Shadow IT is the wider term. AI adds questions about data and wrong output."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "You learn that a team pastes customer emails into a private chatbot account. What is a good first step?",
+     "right": "Ask what they need it for, and offer an approved way with data rules",
+     "wrong": [
+      {
+       "text": "Say nothing, because the work gets done faster",
+       "note": "Customer data may be leaving the company."
+      },
+      {
+       "text": "Block every AI tool in the whole company, without telling anyone the reason for it",
+       "note": "People tend to find another way, and the need stays."
+      }
+     ],
+     "why": "You stop the leak and learn which work needs a tool."
+    }
+   ]
+  }
+ },
+ {
+  "id": "distillation",
+  "concept": {
+   "name": "Distillation",
+   "group": "Foundations",
+   "plain": "A small model, the student, learns to copy the answers of a large one, the teacher. The student keeps part of the teacher’s ability but runs faster and needs less computing power.",
+   "why": "Many routine steps, such as sorting emails, do not need the largest model. A distilled model can do them faster and at a lower cost, but test it on your own examples first.",
+   "links": [
+    {
+     "to": "inference",
+     "how": "A smaller student model makes each answer cheaper to run."
+    },
+    {
+     "to": "fine-tuning",
+     "how": "Both continue training a model, but here the training material comes from a larger model."
+    }
+   ],
+   "source": {
+    "title": "IBM: What is knowledge distillation?",
+    "url": "https://www.ibm.com/think/topics/knowledge-distillation"
+   },
+   "aliases": [
+    "knowledge distillation",
+    "teacher model",
+    "student model"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What happens in distillation?",
+     "right": "A small model learns to copy a large one",
+     "wrong": [
+      {
+       "text": "A large model is cut into parts that run on several computers",
+       "note": "That spreads the same model out. Nothing new is trained."
+      },
+      {
+       "text": "A model is cleaned of wrong facts before it is released",
+       "note": "Distillation passes on ability. It does not check facts."
+      }
+     ],
+     "why": "The large model is the teacher, the small one the student."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "What does the student learn from that ordinary training does not offer?",
+     "right": "The teacher’s predictions",
+     "wrong": [
+      {
+       "text": "Live questions from users",
+       "note": "Those are not part of the method."
+      },
+      {
+       "text": "The teacher’s source code",
+       "note": "It learns from output, not from code."
+      }
+     ],
+     "why": "Ordinary training uses the labels in the data. The student also learns from how the teacher answers."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "You sort 50,000 short emails a day into five groups. When is a distilled model a good choice?",
+     "right": "When it does well enough on a test with your own emails",
+     "wrong": [
+      {
+       "text": "Always, because it knows as much as its teacher",
+       "note": "A smaller model can lose ability."
+      },
+      {
+       "text": "Never, because small models can only be used on phones and not in a company",
+       "note": "They run on phones, and just as well on servers."
+      }
+     ],
+     "why": "Speed and cost only help if the quality is good enough for the task."
+    }
+   ]
+  }
+ },
+ {
+  "id": "automation-bias",
+  "concept": {
+   "name": "Automation bias",
+   "group": "Risk and rules",
+   "plain": "People tend to trust an automated system too much, even when other information says it is wrong. The more it is right, the less closely they look.",
+   "why": "An approval step only helps if the person really checks. Show the reasons and the doubtful cases, train people on what the system can’t do, and measure how often they correct it.",
+   "links": [
+    {
+     "to": "human-in-the-loop",
+     "how": "It is the main reason why a person in the loop is not enough by itself."
+    },
+    {
+     "to": "hallucination",
+     "how": "A fluent wrong answer slips through when nobody questions it."
+    }
+   ],
+   "source": {
+    "title": "CSET, Georgetown: AI Safety and Automation Bias",
+    "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Summary-AI-Safety-and-Autmation-Bias.pdf"
+   },
+   "aliases": [
+    "overreliance",
+    "rubber-stamping"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What is automation bias?",
+     "right": "People trusting an automated system too much",
+     "wrong": [
+      {
+       "text": "A system that treats some groups of people unfairly",
+       "note": "That is bias in the system’s output, not in how people use it."
+      },
+      {
+       "text": "A company’s wish to automate every process",
+       "note": "That is a strategy, not a habit of trust."
+      }
+     ],
+     "why": "They follow it even when other information speaks against it."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "A process has a person who approves each AI result. Is automation bias solved?",
+     "right": "No, the person may approve without really checking",
+     "wrong": [
+      {
+       "text": "Yes, because a person is responsible",
+       "note": "Responsibility does not make someone look closely."
+      },
+      {
+       "text": "Yes, as long as the person who approves has worked there for many years already",
+       "note": "Experience matters, but experienced people can also trust a system too much."
+      }
+     ],
+     "why": "A person in the loop lowers the risk, but can’t prevent all errors."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "Reviewers approve 100% of the AI’s suggestions in seconds. What do you do?",
+     "right": "Slip in known errors and see if they are caught",
+     "wrong": [
+      {
+       "text": "Celebrate, because the AI makes no mistakes",
+       "note": "Perfect approval can also mean that nobody looks."
+      },
+      {
+       "text": "Remove the reviewers right away to save time",
+       "note": "First find out whether the results are really right."
+      }
+     ],
+     "why": "It shows whether the check works, instead of assuming that the AI is always right."
+    }
+   ]
+  }
+ },
+ {
+  "id": "guardrails",
+  "concept": {
+   "name": "AI guardrails",
+   "group": "Risk and rules",
+   "plain": "Safeguards around an AI system that keep it within set limits. For example, a filter can hide account numbers, block harmful text or stop an agent from using certain tools.",
+   "why": "They let you give an assistant to staff or customers without relying on the model alone. Strict filters also stop harmless requests, so you have to tune them, and they need regular updates.",
+   "links": [
+    {
+     "to": "prompt-injection",
+     "how": "Guardrails are one layer of defence against hidden instructions, but not a complete one."
+    },
+    {
+     "to": "tool-use",
+     "how": "They can limit which tools a model may use."
+    },
+    {
+     "to": "ai-governance",
+     "how": "Governance sets the rules, guardrails apply them."
+    }
+   ],
+   "source": {
+    "title": "IBM: What are AI guardrails?",
+    "url": "https://www.ibm.com/think/topics/ai-guardrails"
+   },
+   "aliases": [
+    "safety filter",
+    "PII filter"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What do AI guardrails do?",
+     "right": "Keep an AI system within set limits",
+     "wrong": [
+      {
+       "text": "Make a model answer faster",
+       "note": "Filters can even make it a little slower."
+      },
+      {
+       "text": "Explain to users how a model reached its answer",
+       "note": "That is explainability, a different goal."
+      }
+     ],
+     "why": "They check or block what goes in, what comes out and what the system may do."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "How do guardrails differ from AI governance?",
+     "right": "Governance sets the rules, guardrails help apply them",
+     "wrong": [
+      {
+       "text": "Guardrails are for small companies, governance is for large ones",
+       "note": "Size does not decide this. You need both."
+      },
+      {
+       "text": "Guardrails are required by law everywhere, governance is a free choice for each company",
+       "note": "That is not how they differ, and the law depends on the country."
+      }
+     ],
+     "why": "Governance is about responsibility and rules. Guardrails are the safeguards in the system."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "Your customer chatbot now blocks many harmless questions. What is the best next step?",
+     "right": "Adjust the filter and test it with real questions",
+     "wrong": [
+      {
+       "text": "Switch off all filters",
+       "note": "Then nothing stops the harmful cases."
+      },
+      {
+       "text": "Tell customers to word their questions differently from now on",
+       "note": "The problem is in your settings, not in their questions."
+      }
+     ],
+     "why": "Strict filters stop more harm but also more harmless text. You have to find the balance."
+    }
+   ]
+  }
+ },
+ {
+  "id": "multimodal-ai",
+  "concept": {
+   "name": "Multimodal AI",
+   "group": "Foundations",
+   "plain": "AI that works with more than one kind of information, such as text, images, sound and video. You can show it a photo and ask a question about it in words.",
+   "why": "Much work does not arrive as clean text. One system can deal with a photo of a damaged parcel, a scanned form and a voice message, but check how well it reads your own material.",
+   "links": [
+    {
+     "to": "llm",
+     "how": "Many language models can now also take in images or sound."
+    },
+    {
+     "to": "intelligent-document-processing",
+     "how": "Reading scans and layouts needs more than text alone."
+    },
+    {
+     "to": "computer-use",
+     "how": "An agent has to understand a picture of the screen before it can click."
+    }
+   ],
+   "source": {
+    "title": "IBM: What is multimodal AI?",
+    "url": "https://www.ibm.com/think/topics/multimodal-ai"
+   },
+   "aliases": [
+    "multimodal",
+    "vision model",
+    "image input"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What makes an AI system multimodal?",
+     "right": "It handles several kinds of input, such as text and images",
+     "wrong": [
+      {
+       "text": "It can be used in several languages",
+       "note": "Different languages are still all text."
+      },
+      {
+       "text": "It was trained by several companies together",
+       "note": "Who trained it does not matter here."
+      }
+     ],
+     "why": "“Mode” here means a kind of information."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "Which one is multimodal?",
+     "right": "A model that answers questions about a photo",
+     "wrong": [
+      {
+       "text": "A model that turns long texts into short ones",
+       "note": "That is text in and text out."
+      },
+      {
+       "text": "Two chatbots that send each other written messages and share one long list of tasks",
+       "note": "That is several agents, but only one kind of information."
+      }
+     ],
+     "why": "It combines an image with words."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "Customers send photos of damaged goods with a short text. Where does multimodal AI help?",
+     "right": "It can compare the photo with the text and prepare the case",
+     "wrong": [
+      {
+       "text": "Nowhere, because AI can only read the text",
+       "note": "Multimodal models can also take in images."
+      },
+      {
+       "text": "It can pay every claim without any check, because a photo is always proof",
+       "note": "Photos can mislead, and the system can read them wrongly."
+      }
+     ],
+     "why": "It can use both together, and a person can decide on the doubtful ones."
+    }
+   ]
+  }
+ },
+ {
+  "id": "synthetic-data",
+  "concept": {
+   "name": "Synthetic data",
+   "group": "Building with AI",
+   "plain": "Artificial data made to look and behave like real data. It copies the patterns of the original without having to show real people or real cases.",
+   "why": "You can test an automation before you may use customer data, and add rare cases on purpose. It can still carry over errors or bias from the original, so do a final check with real data.",
+   "links": [
+    {
+     "to": "evals",
+     "how": "Made-up cases can fill gaps in a test set, such as rare errors."
+    },
+    {
+     "to": "machine-learning",
+     "how": "It can add training examples where real ones are scarce."
+    }
+   ],
+   "source": {
+    "title": "IBM: What is synthetic data?",
+    "url": "https://www.ibm.com/think/topics/synthetic-data"
+   },
+   "aliases": [
+    "artificial data",
+    "test data"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What is synthetic data?",
+     "right": "Artificial data that mimics real data",
+     "wrong": [
+      {
+       "text": "Real data that was collected by a machine",
+       "note": "Data from a sensor is still real."
+      },
+      {
+       "text": "Data that was found to be wrong and then removed",
+       "note": "That is rejected data."
+      }
+     ],
+     "why": "It is made to have the same patterns as the original."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "Is synthetic data always free of bias and privacy risk?",
+     "right": "No, it can carry over bias and sometimes private details",
+     "wrong": [
+      {
+       "text": "Yes, because no real person is in it",
+       "note": "Data that stays very close to the original can still give something away."
+      },
+      {
+       "text": "Yes, as long as it was made by a computer program and not typed in by hand",
+       "note": "How it was made does not remove what it learned from the original."
+      }
+     ],
+     "why": "It is based on real data, so it needs its own checks."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "You want to test an invoice bot, but may not use customer data yet. What helps?",
+     "right": "Made-up invoices, with a later check on real ones",
+     "wrong": [
+      {
+       "text": "Real invoices with only the customer’s first name removed",
+       "note": "Other details can still show who it is."
+      },
+      {
+       "text": "Skipping the test until the bot is live",
+       "note": "Then your customers find the errors."
+      }
+     ],
+     "why": "You can start safely, and the last check shows whether it holds in real life."
+    }
+   ]
+  }
+ },
+ {
+  "id": "mixture-of-experts",
+  "concept": {
+   "name": "Mixture of experts",
+   "group": "Foundations",
+   "plain": "A model built from many smaller parts, called experts. For each piece of text, a router picks only a few of them, so most of the model rests while it works.",
+   "why": "It explains why a very large model can still be fast. For running one yourself, look at the total size too, because the whole model has to fit in memory.",
+   "links": [
+    {
+     "to": "inference",
+     "how": "Only part of the model works on each token, which saves computing."
+    },
+    {
+     "to": "tokens-context",
+     "how": "The router chooses again for every token."
+    },
+    {
+     "to": "open-weight-model",
+     "how": "The total size decides which hardware you need to run one yourself."
+    }
+   ],
+   "source": {
+    "title": "IBM: What is mixture of experts?",
+    "url": "https://www.ibm.com/think/topics/mixture-of-experts"
+   },
+   "aliases": [
+    "MoE",
+    "active parameters"
+   ]
+  },
+  "questions": {
+   "items": [
+    {
+     "id": "1",
+     "kind": "meaning",
+     "q": "What is special about a mixture of experts model?",
+     "right": "Only a few of its parts work at a time",
+     "wrong": [
+      {
+       "text": "Human experts check each answer",
+       "note": "The “experts” are parts of the model, not people."
+      },
+      {
+       "text": "Several companies have each trained a part of it",
+       "note": "It is about how the model is built, not who builds it."
+      }
+     ],
+     "why": "A router picks the parts, and the others rest."
+    },
+    {
+     "id": "2",
+     "kind": "difference",
+     "q": "How does it differ from several agents that work together?",
+     "right": "It is one model with parts inside",
+     "wrong": [
+      {
+       "text": "It is the same thing under another name",
+       "note": "Agents each do their own task. Experts are parts of one model."
+      },
+      {
+       "text": "The experts are agents that each have their own job, such as law or accounting",
+       "note": "They are not set up as specialists with a job title."
+      }
+     ],
+     "why": "The router works inside the model, for every token. Agents are separate systems that pass on tasks."
+    },
+    {
+     "id": "3",
+     "kind": "work",
+     "q": "You want to run such a model on your own server. What must you plan for?",
+     "right": "Memory for the whole model, not just the active parts",
+     "wrong": [
+      {
+       "text": "Memory for the active parts only",
+       "note": "The router can pick any part, so all must be ready."
+      },
+      {
+       "text": "One server for each expert, so that they do not slow each other down",
+       "note": "The parts belong to one model and can share a server."
+      }
+     ],
+     "why": "All parts have to be loaded, even though only a few work at a time."
+    }
+   ]
+  }
+ }
+]

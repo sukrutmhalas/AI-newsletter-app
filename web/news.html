@@ -72,7 +72,7 @@ main{padding-top:20px;padding-bottom:104px}
 //  market:{title,asOf,moves:[{name,pct}],text:[..],sources:[..]}, people:[{quote,text,sources}], note}
 // Short daily format adds: opener:{last,today,skip}, brief:[{text,sources}]; "top" then holds one main story.
 // talk:{title,turns:[{who,role,quote or text,url}],why,sources}: one online conversation. "quote" = exact words, "text" = retold.
-// Learning path: the file path-plan.json beside this page = {stages:[{name,about,steps:[{id,name,plain,why,source}]}]}; ids match the concept map.
+// Learning path: the file path-plan.json beside this page = {stages:[{name,about,daily?,steps:[{id,name,plain,why,source}]}]}; ids match the concept map.
 // "done/<concept id>" = {done,how:"read"|"knew",at}: the reader's own marks. Never overwrite them.
 const $=s=>document.querySelector(s),str=v=>typeof v==="string"?v:"",arr=v=>Array.isArray(v)?v:[];
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null&&x!==""));return e};
@@ -94,13 +94,13 @@ const all=steps(),n=all.filter(s=>isDone(s.id)).length,nx=nextStep(),s=all.find(
 if(s){const d=isDone(s.id),isNext=s===nx;
 out.push(el("section","next",el("p","soft",(d?"Done":isNext?"Your next step":"Further along")+" · "+stage.name),el("h1","",s.name),el("p","lead",s.plain),el("p","why",el("b","","For your work: "),s.why),src([s.source]),
 el("div","row",d?btn("plain","Not done after all",()=>mark(s.id,false)):btn("go","Mark as done",()=>mark(s.id,true)),d?null:btn("plain","I know this already",()=>mark(s.id,true,"knew")),btn("plain","See it on the map",()=>toMap(s.id)),isNext||!nx?null:btn("plain","Back to my next step",()=>{seen="";redraw()}))))}
-else out.push(el("section","next",el("p","soft","Learning path"),el("h1","","You have finished the path"),el("p","lead","All "+all.length+" concepts are done. A quiz round now and then will keep them fresh.")));
+else out.push(el("section","next",el("p","soft","Learning path"),el("h1","","You’re up to date"),el("p","lead","All "+all.length+" concepts are done. One new concept arrives each morning, weekends included. Until then, a quiz round keeps the others fresh.")));
 if(msg){const p=el("p","soft",msg);p.setAttribute("role","status");out.push(p)}
 const e=E?.[0],a=e&&el("a","",str(e.headline));if(a)a.href="#today";
 out.push(el("div","two",el("div","",el("h3","",e&&e.date!==today()?"Latest edition":"Today’s edition"),el("p","",a||(E?"The first edition will appear here.":"Loading…")),e?el("p","soft",nice(e.date)):null),
 el("div","",el("h3","","Once a week, a longer session"),el("p","","Take a quiz round on what you have covered, and read again what you missed."),btn("plain","Open the quiz",()=>toMap("quiz")))));
 const bar=el("div","bar",el("i"));bar.firstChild.style.width=n/all.length*100+"%";
-out.push(el("h2","","Your learning path"),bar,el("p","soft",n+" of "+all.length+" done. One a weekday takes about seven weeks, and there is no deadline."));
+out.push(el("h2","","Your learning path"),bar,el("p","soft",n+" of "+all.length+" done. "+(PL.some(g=>g.daily)?"One new concept arrives each day. If five are waiting, no more come until you’ve read some.":n===all.length?"":"There is no deadline. Once you’ve finished these, one new concept arrives each day.")));
 const grp=el("div","group");out.push(grp);
 PL.forEach(g=>{const k=g.steps.filter(x=>isDone(x.id)).length,dt=el("details","",el("summary","",el("b","",g.name),el("span","soft",k===g.steps.length?"✓ Done":k+" of "+g.steps.length)),el("p","soft",g.about),
 el("ul","steps",...g.steps.map(x=>{const t=btn("tick","",()=>mark(x.id,!isDone(x.id))),m=btn("nm"+(x===nx?" now":""),x.name+(x===nx?" (next)":""),()=>{seen=x.id;redraw();scrollTo(0,0)});t.append(el("i","",isDone(x.id)?"✓":""));t.id="t-"+x.id;t.setAttribute("aria-pressed",isDone(x.id));t.setAttribute("aria-label",x.name+": done");return el("li","",t,m)})));
@@ -143,9 +143,9 @@ if(v==="list")$(".past").replaceChildren(...(!E?[el("p","soft",fail||"Loading…
 if(last!==null&&last!==h)scrollTo(0,0);last=h};
 addEventListener("hashchange",()=>{seen="";route()});route();
 const slow=setTimeout(()=>{if(!E||!PL||!D){fail="This could not be loaded. Reload the page to try again.";redraw()}},15000);
-(async()=>{try{const f=await fetch("path-plan.json");if(!f.ok)throw 0;const p=await f.json();PL=arr(p.stages).map(g=>({name:str(g.name),about:str(g.about),steps:arr(g.steps).filter(x=>str(x?.id)&&str(x.name)).map(x=>({id:x.id,name:x.name,plain:str(x.plain),why:str(x.why),source:x.source}))}));redraw()}catch(e){fail="Your learning path could not be loaded. Reload the page to try again.";redraw()}})();
+let planAt="";const loadPlan=async()=>{try{const f=await fetch("path-plan.json");if(!f.ok)throw 0;const p=await f.json(),st=[...arr(p.stages),...(window.__daily?.()||[])],t=JSON.stringify(st);if(t===planAt)return;planAt=t;PL=st.map(g=>({name:str(g.name),about:str(g.about),daily:g.daily===true,steps:arr(g.steps).filter(x=>str(x?.id)&&str(x.name)).map(x=>({id:x.id,name:x.name,plain:str(x.plain),why:str(x.why),source:x.source}))}));redraw()}catch(e){if(PL)return;fail="Your learning path could not be loaded. Reload the page to try again.";redraw()}};loadPlan();addEventListener("plan",loadPlan);
 (async()=>{try{const db=await claude.use("db");if(!db)throw 0;store=db;const bad=()=>{fail="This could not be loaded. Reload the page to try again.";redraw()};
 db.collection("done").limit(1000).onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;D=new Map(s.docs.map(d=>[d.id,d.data()]));redraw()},bad);
 db.collection("editions").orderBy("date","desc").onSnapshot(s=>{const n=s.docs.map(d=>d.data()).filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.date));if(!n.length&&s.metadata?.fromCache)return;E=n;redraw()},()=>{if(!E){fail="The editions could not be loaded. Reload the page to try again.";route()}})
 }catch(e){fail="The editions could not be loaded. Reload the page to try again.";route()}})();
-}</script><script src="app.js"></script></body></html>
+}</script><script src="app.js"></script><script src="daily.js"></script></body></html>

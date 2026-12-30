@@ -10,7 +10,7 @@ import org.json.*;
 /** Everything the pages show, kept on the phone. Content comes from the app and from new editions; marks only ever come from the reader. */
 final class Store {
     private static final String CONTENT = "(editions|concepts|questions)/[A-Za-z0-9-]+", MARKS = "(done|progress|round|given)/[A-Za-z0-9-]+";
-    private static final String[] PAGES = {"news.html", "map.html", "models.html", "market.html", "market-data.js", "path-plan.json", "shim.js", "app.js"};
+    private static final String[] PAGES = {"news.html", "map.html", "models.html", "market.html", "market-data.js", "path-plan.json", "shim.js", "app.js", "daily.js"};
     private static JSONObject docs;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("store", Context.MODE_PRIVATE); }

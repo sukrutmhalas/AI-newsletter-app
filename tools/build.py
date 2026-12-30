@@ -13,7 +13,7 @@ for page in ("news", "map", "models", "market"):
     if html.count("/*SHARED*/") != 1:
         sys.exit(f"{page}.html needs exactly one /*SHARED*/ marker")
     (out / f"{page}.html").write_text(html.replace("/*SHARED*/", shared), encoding="utf8")
-for name in ("shim.js", "app.js", "market-data.js", "inter.woff2"):
+for name in ("shim.js", "app.js", "daily.js", "market-data.js", "inter.woff2"):
     (out / name).write_bytes((web / name).read_bytes())
 (out / "inter-licence.txt").write_bytes((root / "licenses/Inter-OFL.txt").read_bytes())  # the font licence has to travel with the font
 (out / "path-plan.json").write_bytes((content / "path-plan.json").read_bytes())
@@ -29,8 +29,10 @@ for f in sorted((content / "editions").glob("*.json")):
     docs[f"editions/{f.stem}"] = edition
 
 # Broken references would only show up as a missing line on the map or a dead button, so stop here instead
+daily = load(content / "daily.json")  # prepared concepts that the demo brings out one a day; the connected app gets its own from the repository
+(out / "daily.json").write_text(json.dumps(daily, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 steps = [s["id"] for g in load(content / "path-plan.json")["stages"] for s in g["steps"]]
-used = steps + list(questions) + [l["to"] for c in concepts.values() for l in c["links"]] + [d["concept"]["id"] for k, d in docs.items() if k.startswith("editions/") and d.get("concept")]
+used = steps + list(questions) + [l["to"] for c in [*concepts.values(), *(d["concept"] for d in daily)] for l in c["links"]] + [d["concept"]["id"] for k, d in docs.items() if k.startswith("editions/") and d.get("concept")]
 missing = sorted(set(used) - set(concepts))
 if missing:
     sys.exit("Not in concepts.json: " + ", ".join(missing))

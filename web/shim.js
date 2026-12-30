@@ -5,7 +5,7 @@
 const N=window.Native||(()=>{const k="me-docs";return{all:()=>localStorage[k]||"{}",put:(p,j)=>{const d=JSON.parse(localStorage[k]||"{}");d[p]=JSON.parse(j);localStorage[k]=JSON.stringify(d)}}})();
 const top_=window.top===window;
 const S=top_?{docs:JSON.parse(N.all()),subs:new Set}:window.top.__S;
-if(top_){window.__S=S;window.__reload=()=>{S.docs=JSON.parse(N.all());for(const f of S.subs)f()}}
+if(top_){window.__S=S;window.__reload=()=>{S.docs=JSON.parse(N.all());window.__dailyShow?.();for(const f of S.subs)f();dispatchEvent(new Event("plan"))}}
 const copy=v=>JSON.parse(JSON.stringify(v)),meta={fromCache:false};
 const snap=(id,v)=>({id,exists:v!==undefined,data:()=>v===undefined?undefined:copy(v),metadata:meta});
 const query=(c,o)=>({limit:n=>query(c,{...o,n}),orderBy:(f,d)=>query(c,{...o,f,d}),

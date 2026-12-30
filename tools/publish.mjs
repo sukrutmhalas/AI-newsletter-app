@@ -8,7 +8,7 @@ import{fileURLToPath}from"node:url";import{dirname,join,resolve}from"node:path";
 const root=join(dirname(fileURLToPath(import.meta.url)),".."),target=process.argv[2]&&resolve(process.argv[2]);
 if(!target||!existsSync(target)){console.error("Use: publish.mjs <folder of your newsletter repository>");process.exit(1)}
 const built=mkdtempSync(join(tmpdir(),"next-word-"));execFileSync("python3",[join(root,"tools/build.py"),built]);
-const PAGES=["news.html","map.html","models.html","market.html","market-data.js","path-plan.json","shim.js","app.js"],files={};
+const PAGES=["news.html","map.html","models.html","market.html","market-data.js","path-plan.json","shim.js","app.js","daily.js"],files={};
 const put=(path,bytes)=>{
   if(/github_pat_\w{20}|gh[pousr]_\w{30}|-----BEGIN [A-Z ]*PRIVATE KEY/.test(bytes.toString("latin1"))){console.error("Stopped: "+path+" holds a key.");process.exit(1)}
   mkdirSync(dirname(join(target,path)),{recursive:true});writeFileSync(join(target,path),bytes);files[path]=createHash("sha256").update(bytes).digest("hex")};
