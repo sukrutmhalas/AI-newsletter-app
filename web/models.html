@@ -35,11 +35,13 @@ td.n{font-variant-numeric:tabular-nums}
 .src{font-size:14px}.src li{margin-bottom:5px}
 @media(max-width:600px){.r{grid-template-columns:minmax(0,128px) minmax(0,1fr);font-size:14px}table{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--soft)}}
+.upd{color:var(--soft);font-size:15px;margin:0 0 14px}.upd b{color:var(--ink);font-weight:600}
 </style><style>html{overflow-x:clip}
 </style></head><body>
 <section class="band">
 <p class="tag">Sample data: invented models and scores</p>
-<h1>Closed models lead, and downloadable ones follow at some distance</h1>
+<p class="upd" id="upd"></p>
+<h1>Closed models lead, and downloadable ones are about <span id="gap"></span> points behind</h1>
 <p><span>Each bar is one model’s score on an invented exam that combines tests of office work, coding, science and general knowledge. Higher is better.</span></p>
 <div class="key" id="k1"><span><i class="c"></i>Closed: use it through the maker’s service</span><span><i class="o"></i>Open weight: you can download it</span><span><i class="s"></i>Download promised, not released yet</span></div>
 <div id="bars" role="list" aria-label="Intelligence Index by model"></div>
@@ -87,11 +89,15 @@ td.n{font-variant-numeric:tabular-nums}
 </section>
 <div id="tip" hidden></div>
 <script>{
+// CHECKED = the day the scores in M were last compared with their source. Change it only after really checking.
+const CHECKED="2026-12-30";
 // name, maker, score, cost per task, c = closed, o = open weight, s = promised, download
 const M=[["Closed model 1","Sample lab A",64,9.8,"c","No"],["Closed model 2","Sample lab B",60,7.5,"c","No"],["Closed model 3","Sample lab C",57,10.2,"c","No"],["Coming model","Sample lab D",48,2.1,"s","Promised, not out yet"],["Open model 1","Sample lab D",45,4.1,"o","Yes, own licence with limits for large sellers"],["Closed model 4","Sample lab E",43,null,"c","No"],["Open model 2","Sample lab F",41,1.3,"o","Yes, permissive licence"],["Open model 3","Sample lab G",36,.9,"o","Yes, commercial licence for large firms"],["Closed model 5","Sample lab H",33,6.4,"c","No"],["Open model 4","Sample lab E",28,.3,"o","Yes, permissive licence. Runs on one good computer"]];
 // skill, example, open model, best closed model, which one
 const D=[["Long documents","Answers from business files",54,49,"Closed model 2"],["Command-line work","Tasks on a computer",66,71,"Closed model 1"],["Office automation","Steps across several apps",70,88,"Closed model 1"],["Avoiding made-up answers","Says so when it does not know",59,83,"Closed model 3"],["Changing real code","Fixes in existing software",28,52,"Closed model 1"],["Recalling facts","Questions without sources",47,73,"Closed model 1"],["Science problems","Questions for experts",31,77,"Closed model 2"]];
 const $=i=>document.getElementById(i),cost=v=>v==null?"not listed":"$"+v.toFixed(2),st={c:"Closed",o:"Open weight",s:"Download promised, not out yet"};
+$("upd").innerHTML=`<b>Last updated ${new Date(CHECKED+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</b><br>The full app checks real scores every weekday morning.`;
+const top=k=>Math.max(...M.filter(m=>m[4]===k).map(m=>m[2]));$("gap").textContent=top("c")-top("o");
 $("bars").innerHTML=M.map(m=>`<div class="r" role="listitem" tabindex="0" data-h="Score ${m[2]}" data-t="${m[0]}, ${m[1]}. ${st[m[4]]}. Cost per test task: ${cost(m[3])}."><div>${m[0]}<small>${m[1]}</small></div><div class="t"><b class="${m[4]}" style="width:${m[2]/70*100}%"></b><span>${m[2]}</span></div></div>`).join("");
 $("tb").innerHTML=M.map(m=>`<tr><td data-l="Model">${m[0]}</td><td data-l="Maker">${m[1]}</td><td class="n" data-l="Score">${m[2]}</td><td class="n" data-l="Cost">${cost(m[3])}</td><td data-l="Download">${m[5]}</td></tr>`).join("");
 $("dots").innerHTML=D.map(d=>{const[a,b]=[d[2],d[3]],lo=Math.min(a,b),hi=Math.max(a,b),L=v=>v===lo?`right:calc(${100-v}% + 12px)`:`left:calc(${v}% + 12px)`;

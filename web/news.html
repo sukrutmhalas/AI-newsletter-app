@@ -72,6 +72,7 @@ main{padding-top:20px;padding-bottom:104px}
 //  market:{title,asOf,moves:[{name,pct}],text:[..],sources:[..]}, people:[{quote,text,sources}], note}
 // Short daily format adds: opener:{last,today,skip}, brief:[{text,sources}]; "top" then holds one main story.
 // talk:{title,turns:[{who,role,quote or text,url}],why,sources}: one online conversation. "quote" = exact words, "text" = retold.
+// practice:{title,text,try,uses:[concept ids],sources}: the best practice of the day. It uses only concepts the reader has finished.
 // Learning path: the file path-plan.json beside this page = {stages:[{name,about,daily?,steps:[{id,name,plain,why,source}]}]}; ids match the concept map.
 // "done/<concept id>" = {done,how:"read"|"knew",at}: the reader's own marks. Never overwrite them.
 const $=s=>document.querySelector(s),str=v=>typeof v==="string"?v:"",arr=v=>Array.isArray(v)?v:[];
@@ -111,11 +112,13 @@ const redraw=()=>{syncMap();const v=last,f=document.activeElement?.id,d=document
 const bars=m=>{const mv=arr(m.moves).filter(x=>Number.isFinite(x.pct)),mx=Math.max(1,...mv.map(x=>Math.abs(x.pct)));
 return el("div","moves",...mv.map(x=>{const w=Math.abs(x.pct)/mx*32,b=el("b",x.pct<0?"down":"up"),s=el("span","",(x.pct<0?"\u2212":x.pct>0?"+":"")+Math.abs(x.pct).toFixed(1)+"%");b.style.width=w+"%";
 s.style[x.pct<0?"right":"left"]=`calc(${50+w}% + 8px)`;return el("div","r",el("div","",str(x.name)),el("div","t",b,s))}))};
+const practice=p=>{const n=arr(p.uses).map(id=>steps().find(s=>s.id===id)?.name).filter(Boolean);return el("section","concept",el("p","soft","Best practice of the day"),el("h2","",str(p.title)),el("p","",str(p.text)),str(p.try)?el("p","why",el("b","","Try it: "),p.try):null,n.length?el("p","soft","Builds on: "+n.join(", ")):null,src(p.sources))};
 const edition=e=>{const old=e===E[0]&&e.date!==today();const c=e.concept,m=e.market;
 return[el("p","soft",(e.sample?"Sample edition, invented news · ":"")+nice(e.date)+(old?" (latest edition)":"")),el("h1","",str(e.headline)),el("p","lead",str(e.summary)),
 ...(e.opener?[el("section","open",...[["Last time: ",e.opener.last],["Today: ",e.opener.today],["Can you skip it? ",e.opener.skip]].filter(x=>str(x[1])).map(x=>el("p","",el("b","",x[0]),x[1])))]:[]),
 ...(arr(e.top).length?[el("h2","",arr(e.top).length>1?"Top developments":"The main story"),...arr(e.top).flatMap(item)]:[]),
 ...(c?[(()=>{const a=btn("plain","See it on the map",()=>toMap(str(c.id))),dn=doneRow(str(c.id));return el("section","concept",el("p","soft","Concept of the day"),el("h2","",str(c.name)),...arr(c.plain).map(p=>el("p","",str(p))),why(c.why),src([c.source]),dn,el("p","",a))})()]:[]),
+...(e.practice&&str(e.practice.title)?[practice(e.practice)]:[]),
 ...(e.talk&&arr(e.talk.turns).length?[el("h2","","Overheard online"),el("h3","",str(e.talk.title)),el("ol","talk",...arr(e.talk.turns).map(t=>el("li","",el("p","who",el("b","",str(t.who)),str(t.role)?" · "+t.role:""),str(t.quote)?el("p","said","\u201c"+t.quote+"\u201d"):null,str(t.text)?el("p","",t.text):null,str(t.url)?el("p","src",link({title:"Open the post",url:t.url})):null))),why(e.talk.why),src(e.talk.sources)]:[]),
 ...(arr(e.brief).length?[el("h2","","In brief"),el("ul","brief",...arr(e.brief).map(b=>{const l=el("li","",str(b.text)+" ");arr(b.sources).forEach((s,i)=>l.append(i?", ":"",link(s)));return l}))]:[]),
 ...(arr(e.research).length?[el("h2","","Research"),...arr(e.research).flatMap(item)]:[]),

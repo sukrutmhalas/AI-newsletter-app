@@ -5,7 +5,7 @@
  "summary": "Why a shorter question can be cheaper and better, and what a language model really does.",
  "opener": {
   "last": "Letters at a hospital group, and machine learning.",
-  "today": "One story and the second concept on the path.",
+  "today": "One story, the second concept on the path and the first best practice.",
   "skip": "Yes. The one idea to keep: send the model what it needs, not everything you have."
  },
  "top": [
@@ -33,6 +33,20 @@
    "title": "IBM: What are large language models?",
    "url": "https://www.ibm.com/think/topics/large-language-models"
   }
+ },
+ "practice": {
+  "title": "Keep some examples back for the test",
+  "text": "Before you teach a system with past cases, put some of them aside. Test it only on those. A system that has seen a case before can look better on it than it really is. Google’s machine learning course calls new examples, without duplicates, the only fair test. Choose cases that look like your real work, not only the easy ones.",
+  "try": "Write down ten made-up emails and the folder each belongs in. Give an AI assistant seven of them with the answer, then let it sort the other three.",
+  "uses": [
+   "machine-learning"
+  ],
+  "sources": [
+   {
+    "title": "Google: Dividing the original dataset",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+   }
+  ]
  },
  "talk": {
   "title": "Is a longer answer a better one?",
@@ -74,5 +88,5 @@
    ]
   }
  ],
- "note": "This is a sample edition. The news, people and numbers in it are invented. The concept and its source are real."
+ "note": "This is a sample edition. The news, people and numbers in it are invented. The concept, the best practice and their sources are real."
 }

@@ -26,13 +26,15 @@ for f in sorted((content / "editions").glob("*.json")):
     edition = load(f)
     if edition.get("date") != f.stem or not edition.get("headline"):
         sys.exit(f"{f.name} needs a headline and the date in its name")
+    if (p := edition.get("practice")) and not (p.get("title") and p.get("text") and p.get("sources")):
+        sys.exit(f"{f.name}: the best practice needs a title, a text and a source")
     docs[f"editions/{f.stem}"] = edition
 
 # Broken references would only show up as a missing line on the map or a dead button, so stop here instead
 daily = load(content / "daily.json")  # prepared concepts that the demo brings out one a day; the connected app gets its own from the repository
 (out / "daily.json").write_text(json.dumps(daily, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 steps = [s["id"] for g in load(content / "path-plan.json")["stages"] for s in g["steps"]]
-used = steps + list(questions) + [l["to"] for c in [*concepts.values(), *(d["concept"] for d in daily)] for l in c["links"]] + [d["concept"]["id"] for k, d in docs.items() if k.startswith("editions/") and d.get("concept")]
+used = steps + list(questions) + [l["to"] for c in [*concepts.values(), *(d["concept"] for d in daily)] for l in c["links"]] + [d["concept"]["id"] for k, d in docs.items() if k.startswith("editions/") and d.get("concept")] + [i for k, d in docs.items() if k.startswith("editions/") for i in d.get("practice", {}).get("uses", [])]
 missing = sorted(set(used) - set(concepts))
 if missing:
     sys.exit("Not in concepts.json: " + ", ".join(missing))

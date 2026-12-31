@@ -5,7 +5,7 @@
  "summary": "Once a week the edition is longer: one story, one concept, research and the week’s share prices.",
  "opener": {
   "last": "A smaller AI bill at an insurer, and large language models.",
-  "today": "One story, tokens, one piece of research and the week in share prices.",
+  "today": "One story, tokens, a best practice, one piece of research and the week in share prices.",
   "skip": "The share prices, yes. The story is worth five minutes if you ever let software spend money."
  },
  "top": [
@@ -33,6 +33,20 @@
    "title": "Claude docs: Context windows",
    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
   }
+ },
+ "practice": {
+  "title": "Allow the model to say “I don’t know”",
+  "text": "A language model writes what is likely, so it can fill a gap with something that only sounds right. Tell it what to do when the text doesn’t hold the answer. Anthropic, which makes the Claude models, says this can greatly reduce false information. It doesn’t remove it, so still check what matters.",
+  "try": "Give an assistant a short made-up notice and ask for something it doesn’t mention. Ask again with this line: “If the text doesn’t say, answer: not in the text.” Compare the two answers.",
+  "uses": [
+   "llm"
+  ],
+  "sources": [
+   {
+    "title": "Claude docs: Reduce hallucinations",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+   }
+  ]
  },
  "talk": {
   "title": "What should an agent do when it is unsure?",
@@ -124,5 +138,5 @@
    ]
   }
  ],
- "note": "This is a sample edition. The news, people and numbers in it are invented. The concept and its source are real."
+ "note": "This is a sample edition. The news, people and numbers in it are invented. The concept, the best practice and their sources are real."
 }

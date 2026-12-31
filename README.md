@@ -6,6 +6,7 @@
 - **Which AI models lead:** the top models, how they score on benchmarks, and which ones you can download
 - **How the AI companies are doing:** their share prices, and the likely reasons behind the big moves
 - **What it all means:** AI concepts in plain language, on a learning path, a map and a quiz
+- **How to use it well:** one best practice a day that builds only on concepts the reader already knows
 
 <table>
 <tr>
@@ -20,11 +21,11 @@
 </tr>
 </table>
 
-> **This repository is a demo.** Its news, companies, model scores and share prices are invented. The concepts and the quiz are real. The full version runs on my own phone with real news. It stays private, because the articles, posts and price data belong to others.
+> **This repository is a demo.** Its news, companies, model scores and share prices are invented. The concepts, the quiz and the best practices are real. The full version runs on my own phone with real news. It stays private, because the articles, posts and price data belong to others.
 
 ## Try it
 
-**On an Android phone (Android 13 or newer):** download [next-word-demo-1.1.apk](install/next-word-demo-1.1.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
+**On an Android phone (Android 13 or newer):** download [next-word-demo-1.2.apk](install/next-word-demo-1.2.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
 
 **In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
 
@@ -48,6 +49,8 @@ I wanted to stay up to date with what happens in AI, mainly for process automati
 | About two hours a week | 10 to 15 minutes each weekday and one longer session with the quiz |
 | Nothing I learn should get lost | Every concept has a place on a map. The map shows only the main lines, because showing all of them was too cluttered |
 | Test me | Three questions per concept: what it means, how it differs, and how to use it at work |
+| Give me advice I can follow | The best practice of the day names the concepts it builds on. An edition leaves it out when there is nothing to build on yet |
+| Tell me how fresh the numbers are | The Models and Shares tabs start with the day they were last updated |
 | Show why a share price moved | The biggest days of any period are numbered, each with a likely reason and its source, or “no clear reason was reported” |
 | Everything inside the app | All screens work without a connection, and only sources open in the browser |
 | Works while my laptop is off | The daily run happens in the cloud |

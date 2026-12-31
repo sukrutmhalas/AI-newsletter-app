@@ -16,7 +16,7 @@ const shot=async(name,tab,act,extra={})=>{const c=await b.newContext({viewport:{
 p.on('pageerror',e=>{console.error(name,e.message);process.exitCode=1});p.on('console',m=>{if(m.type()==='error'){console.error(name,m.text());process.exitCode=1}});
 await p.addInitScript(d=>{localStorage['me-docs']||=d},JSON.stringify({...JSON.parse(docs),...extra}));await p.goto(url+tab);await p.waitForTimeout(2500);if(act)await act(p);await p.waitForTimeout(700);await p.screenshot({path:path.join(out,name+'.png')});await c.close()};
 const frame=(p,s)=>p.frames().filter(f=>f!==p.mainFrame()&&!f.isDetached()&&f.url().includes(s)).at(-1);
-const month=async p=>{await frame(p,'market').getByRole('button',{name:'Chip designer'}).tap();await frame(p,'market').locator('.per button').nth(2).tap()};
+const month=async p=>{await frame(p,'market').getByRole('button',{name:'Chip designer'}).tap();await frame(p,'market').locator('.per button').nth(2).tap();await p.evaluate(()=>scrollTo(0,0))};
 // A round that is already open, so the picture always shows the same question: why use process mining first?
 const round={at:0,done:false,list:[['process-mining','3'],...['rpa','rag','evals','mcp','ai-agent','llm','inference','hallucination','human-in-the-loop'].map(c=>[c,'1'])].map(([c,q])=>({c,q,order:[1,0,2],pick:-1}))};
 const quiz=async p=>{const f=frame(p,'map');await f.locator('#mode').tap();await f.getByRole('button',{name:'To find where time is lost'}).tap()};

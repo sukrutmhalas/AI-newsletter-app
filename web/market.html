@@ -37,10 +37,12 @@ summary{cursor:pointer;min-height:44px;width:fit-content;padding:0 18px;backgrou
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left}
 .src li{font-size:14px;margin-bottom:5px}
 @media(max-width:600px){.r{grid-template-columns:minmax(0,112px) minmax(0,1fr);font-size:14px}}
+.upd{color:var(--soft);font-size:15px;margin:0 0 14px}.upd b{color:var(--ink);font-weight:600}
 </style><style>html{overflow-x:clip}
 </style></head><body>
 <section class="band">
 <p class="tag">Sample data: invented companies and prices</p>
+<p class="upd" id="upd"></p>
 <h1>How AI companies and their suppliers move</h1>
 <p><span>Pick a company, then a period. Slide along the chart to see any day’s price.</span></p>
 <div class="pick" id="pick" role="group" aria-label="Company"></div>
@@ -92,6 +94,7 @@ const cutp=(t,k)=>{const d=dx(t),y=PX[t],f=PER[k][2];let i=d.findLastIndex(v=>v<
 const tip=$("tip"),show=(h,t,x,y)=>{const b=document.createElement("b");b.textContent=h;tip.replaceChildren(b,t);tip.hidden=false;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(y+16,innerHeight-tip.offsetHeight-8))+"px"},hide=()=>tip.hidden=true;
 const M=Object.fromEntries(C.map(c=>[c.id,c]));let co=C[0].id,pe=5;
 const bars=()=>{const a=C.map(c=>({c,...cutp(c.id,pe)})),out=a.filter(r=>r.all).map(r=>r.c),r=a.filter(r=>!r.all).sort((a,b)=>b.v-a.v),lo=Math.max(0,...r.map(r=>-r.v)),hi=Math.max(0,...r.map(r=>r.v)),k=74/(lo+hi||1),z=2+lo*k;$("bars").style.setProperty("--z",z+"%");
+$("upd").innerHTML=`<b>Last updated ${DM(MARKET.updated,{year:"numeric"})}</b><br>Closing prices up to ${DM(LAST,{weekday:"long"})}`;
 $("bi").textContent=`Each bar shows how far a share price moved between ${dy(r[0].xs[0])} and ${dy(LAST)}. A bar to the right means the shares gained value. To the left means they lost it.`;
 $("bn").textContent=out.map(c=>c.name+" is left out of this period because its shares only began trading on "+dy(dx(c.id)[0])+".").join(" ");
 $("bars").innerHTML=r.map(({c,v,ys})=>{const w=Math.abs(v)*k;return `<div class="r" role="listitem" tabindex="0" data-h="${S(v)}" data-t="${esc(c.name)}: ${P(ys[0])} to ${P(ys.at(-1))}"><div>${esc(c.name)}<small>${esc(c.what)}</small></div><div class="t"><b class="${cl(v)}" style="${v<0?`right:${100-z}%`:`left:${z}%`};width:${w}%"></b><span style="left:calc(${v<0?z:z+w}% + 8px)">${S(v)}</span></div></div>`}).join("");hov()};
