@@ -17,6 +17,9 @@ final class Alerts {
 
     static void done(Context c, LocalDate day) { prefs(c).edit().putString("done", day.toString()).commit(); }
 
+    static boolean lateSaid(Context c, LocalDate day) { return day.toString().equals(prefs(c).getString("late", "")); }
+    static void sayLate(Context c, LocalDate day) { prefs(c).edit().putString("late", day.toString()).commit(); }
+
     private static PendingIntent alarm(Context c, int kind) {
         Intent i = new Intent(c, AlarmReceiver.class).putExtra(KIND, kind);
         return PendingIntent.getBroadcast(c, kind, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

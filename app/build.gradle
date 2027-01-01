@@ -10,8 +10,8 @@ android {
         applicationId 'app.nextword'
         minSdk 33
         targetSdk 36
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
     }
     // demo: sample content only, no network code. connected: reads editions from GitHub and backs up progress there.
     flavorDimensions = ['source']

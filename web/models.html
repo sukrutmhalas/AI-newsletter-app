@@ -28,6 +28,7 @@ h3{font-size:17px;margin:0 0 4px}p{max-width:68ch;margin:0 0 12px}.band>p{max-wi
 .d i{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;corner-shape:round;box-shadow:0 0 0 2px var(--bg)}
 .d em{position:absolute;top:3px;font-style:normal;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
 .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+#more{font:inherit;cursor:pointer;min-height:44px;margin-top:12px;padding:0 18px;border:0;background:var(--fill);border-radius:var(--pill);color:var(--link);font-weight:600}[hidden]{display:none!important}
 summary{cursor:pointer;min-height:44px;width:fit-content;padding:0 18px;background:var(--fill);border-radius:var(--pill);display:flex;align-items:center;color:var(--link);font-weight:600}
 summary::before{content:"+";margin-right:8px}details[open] summary::before{content:"\2212"}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -45,11 +46,22 @@ td.n{font-variant-numeric:tabular-nums}
 <p><span>Each bar is one model’s score on an invented exam that combines tests of office work, coding, science and general knowledge. Higher is better.</span></p>
 <div class="key" id="k1"><span><i class="c"></i>Closed: use it through the maker’s service</span><span><i class="o"></i>Open weight: you can download it</span><span><i class="s"></i>Download promised, not released yet</span></div>
 <div id="bars" role="list" aria-label="Intelligence Index by model"></div>
+<button id="more" type="button" hidden></button>
 <p class="soft" style="margin-top:14px"><span>Differences of a point or two mean little, on real rankings too.</span></p>
 <details><summary>Show the numbers, running cost and licences</summary><div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Maker</th><th>Score</th><th>Cost per test task</th><th>Can you download it?</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="soft" style="margin-top:10px"><span>Cost is what one task of the exam costs to run, in US dollars. Use it to compare models, not to budget.</span></p></details>
 </section>
 <section class="band wash">
+<h2>Which one to try first for which job</h2>
+<p><span>A starting point, not a verdict. In the full app these are real test scores with the day they were read.</span></p>
+<div class="g">
+<div><h3>Work across office apps</h3><p>Closed model 1 finishes 88% of the automation test (<span data-cost="Closed model 1"></span> a task). Open model 1 reaches 70% for <span data-cost="Open model 1"></span> and can be downloaded.</p></div>
+<div><h3>Questions about long documents</h3><p>Open model 1 leads with 54%. Even the best miss about half of the hard questions, so keep a person checking.</p></div>
+<div><h3>Large volumes at low cost</h3><p>Open model 2 scores <span data-score="Open model 2"></span> for <span data-cost="Open model 2"></span> a task. Compare it with a small closed model too: open does not always mean cheaper.</p></div>
+<div><h3>Data that must stay in your company</h3><p>Only downloadable models can run fully on your own computers. Read the licence first.</p></div>
+</div>
+</section>
+<section class="band">
 <h2>What the three labels mean</h2>
 <p><span>A model’s weights are the billions of numbers it learned in training. They are the model. The labels tell you how much of it you get. Think of a restaurant dish.</span></p>
 <div class="g">
@@ -98,10 +110,14 @@ const D=[["Long documents","Answers from business files",54,49,"Closed model 2"]
 const $=i=>document.getElementById(i),cost=v=>v==null?"not listed":"$"+v.toFixed(2),st={c:"Closed",o:"Open weight",s:"Download promised, not out yet"};
 $("upd").innerHTML=`<b>Last updated ${new Date(CHECKED+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</b><br>The full app checks real scores every weekday morning.`;
 const top=k=>Math.max(...M.filter(m=>m[4]===k).map(m=>m[2]));$("gap").textContent=top("c")-top("o");
-$("bars").innerHTML=M.map(m=>`<div class="r" role="listitem" tabindex="0" data-h="Score ${m[2]}" data-t="${m[0]}, ${m[1]}. ${st[m[4]]}. Cost per test task: ${cost(m[3])}."><div>${m[0]}<small>${m[1]}</small></div><div class="t"><b class="${m[4]}" style="width:${m[2]/70*100}%"></b><span>${m[2]}</span></div></div>`).join("");
+for(const k of["score","cost"])for(const e of document.querySelectorAll(`[data-${k}]`)){const m=M.find(m=>m[0]===e.dataset[k]);e.textContent=k==="cost"?cost(m?.[3]):m?.[2]??"?"}
+// Shown at first: every model scoring 47 or more and the five best downloadable ones
+const best=M.filter(m=>m[4]==="o").slice(0,5),rest=M.filter(m=>m[2]<47&&!best.includes(m));
+$("bars").innerHTML=M.map(m=>`<div class="r"${rest.includes(m)?" hidden":""} role="listitem" tabindex="0" data-h="Score ${m[2]}" data-t="${m[0]}, ${m[1]}. ${st[m[4]]}. Cost per test task: ${cost(m[3])}."><div>${m[0]}<small>${m[1]}</small></div><div class="t"><b class="${m[4]}" style="width:${m[2]/70*100}%"></b><span>${m[2]}</span></div></div>`).join("");
 $("tb").innerHTML=M.map(m=>`<tr><td data-l="Model">${m[0]}</td><td data-l="Maker">${m[1]}</td><td class="n" data-l="Score">${m[2]}</td><td class="n" data-l="Cost">${cost(m[3])}</td><td data-l="Download">${m[5]}</td></tr>`).join("");
 $("dots").innerHTML=D.map(d=>{const[a,b]=[d[2],d[3]],lo=Math.min(a,b),hi=Math.max(a,b),L=v=>v===lo?`right:calc(${100-v}% + 12px)`:`left:calc(${v}% + 12px)`;
 return `<div class="r" role="listitem" tabindex="0" data-h="${Math.round(a)}% against ${Math.round(b)}%" data-t="${d[0]}: Open model 1 against ${d[4]}."><div>${d[0]}<small>${d[1]}</small></div><div class="d"><u style="left:${lo}%;width:${hi-lo}%"></u><i class="c" style="left:${b}%"></i><i class="o" style="left:${a}%"></i>${[a,b].map(v=>`<em style="${v<8?`left:calc(${v}% + 12px)`:L(v)}">${Math.round(v)}</em>`).join("")}</div></div>`}).join("");
+$("more").hidden=!rest.length;$("more").textContent=`Show all ${M.length} models`;$("more").onclick=e=>{for(const x of $("bars").children)x.hidden=false;e.target.hidden=true};
 const tip=$("tip"),show=(e,x,y)=>{const h=document.createElement("b");h.textContent=e.dataset.h;tip.replaceChildren(h,e.dataset.t);tip.hidden=false;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(y+16,innerHeight-tip.offsetHeight-8))+"px"};
 for(const e of document.querySelectorAll("[data-h]")){e.addEventListener("pointermove",v=>show(e,v.clientX,v.clientY));e.addEventListener("pointerleave",()=>tip.hidden=true);e.addEventListener("focus",()=>{if(!e.matches(":focus-visible"))return;const r=e.getBoundingClientRect();show(e,r.left+r.width/2,r.bottom)});e.addEventListener("blur",()=>tip.hidden=true)}
 }</script></body></html>

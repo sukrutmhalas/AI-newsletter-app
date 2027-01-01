@@ -26,6 +26,14 @@ for f in sorted((content / "editions").glob("*.json")):
     edition = load(f)
     if edition.get("date") != f.stem or not edition.get("headline"):
         sys.exit(f"{f.name} needs a headline and the date in its name")
+    # A half-written edition must not reach a phone: the connected app announces it as soon as it is published
+    story, idea = (edition.get("top") or [{}])[0], edition.get("concept") or {}
+    gaps = [n for n, ok in {
+        "summary": edition.get("summary"), "main story with title, what and why": all(story.get(k) for k in ("title", "what", "why")),
+        "a source for every story": all(i.get("sources") for k in ("top", "brief", "research") for i in edition.get(k) or []),
+        "concept with id, name, plain and why": all(idea.get(k) for k in ("id", "name", "plain", "why"))}.items() if not ok]
+    if gaps:
+        sys.exit(f"{f.name} is missing: " + "; ".join(gaps))
     if (p := edition.get("practice")) and not (p.get("title") and p.get("text") and p.get("sources")):
         sys.exit(f"{f.name}: the best practice needs a title, a text and a source")
     docs[f"editions/{f.stem}"] = edition

@@ -41,9 +41,11 @@ final class Store {
     private static void copy(JSONObject from, JSONObject to) throws JSONException {
         for (Iterator<String> i = from.keys(); i.hasNext(); ) { String k = i.next(); to.put(k, from.get(k)); }
     }
-    private static void write(Context c, JSONObject d) throws IOException {
-        AtomicFile f = file(c); FileOutputStream o = f.startWrite();
-        try { o.write(d.toString().getBytes(StandardCharsets.UTF_8)); f.finishWrite(o); } catch (IOException e) { f.failWrite(o); throw e; }
+    private static void write(Context c, JSONObject d) throws IOException { write(file(c), d.toString().getBytes(StandardCharsets.UTF_8)); }
+    /** All or nothing: an interrupted write leaves the old file as it was. */
+    private static void write(AtomicFile f, byte[] b) throws IOException {
+        FileOutputStream o = f.startWrite();
+        try { o.write(b); f.finishWrite(o); } catch (IOException e) { f.failWrite(o); throw e; }
     }
 
     static synchronized String all(Context c) { return docs(c).toString(); }
@@ -71,10 +73,24 @@ final class Store {
 
     static synchronized void save(Context c, String path, byte[] b) throws Exception {
         JSONObject d = docs(c);
-        if (path.startsWith("pages/")) { try (FileOutputStream o = new FileOutputStream(new File(pages(c), path.substring(6)))) { o.write(b); } return; }
+        if (path.startsWith("pages/")) { write(new AtomicFile(new File(pages(c), path.substring(6))), b); return; }
         d.put(path.substring(0, path.length() - 5), new JSONObject(new String(b, StandardCharsets.UTF_8)));
         write(c, d);
         prefs(c).edit().putString("sha:" + path, sha(b)).commit();
+    }
+
+    /** Takes out editions that were delivered earlier and have been withdrawn since. */
+    static synchronized void prune(Context c, Collection<String> listed) throws Exception {
+        List<String> delivered = new ArrayList<>();
+        for (String k : prefs(c).getAll().keySet()) if (k.startsWith("sha:")) delivered.add(k.substring(4));
+        List<String> gone = Schedule.withdrawn(delivered, listed);
+        if (gone.isEmpty()) return;
+        JSONObject d = docs(c);
+        for (String p : gone) d.remove(p.substring(0, p.length() - 5));
+        write(c, d);
+        SharedPreferences.Editor e = prefs(c).edit();
+        for (String p : gone) e.remove("sha:" + p);
+        e.commit();
     }
 
     /** A file for the pages: the delivered version if there is one, else the one inside the app. */

@@ -35,6 +35,7 @@ i.dot{width:10px;height:10px;background:var(--c);flex:none;display:inline-block}
 #world line.dim{opacity:.15}
 #world line.on{stroke:var(--link);stroke-width:2;opacity:.9}
 .n{position:absolute;left:0;top:0;width:max-content;max-width:172px;padding:6px 10px;line-height:1.15;text-align:center;border-radius:var(--r-s);background:var(--page);font-size:16px;transition:color .2s,opacity .2s}
+.n::before{content:"";position:absolute;inset:-10px -6px}
 .n .dot{margin-right:7px;vertical-align:0}
 .n.big{font-size:20px;font-weight:600;letter-spacing:-.012em}
 .n:hover{color:var(--link)}
@@ -89,10 +90,13 @@ a{color:var(--link)}
 #opts{display:grid;gap:10px;margin-top:22px}
 #opts button{text-align:left;min-height:56px;padding:12px 18px;border:2px solid transparent;border-radius:var(--r-m);background:var(--fill);transition:background .2s,border-color .2s}
 #opts button:not(:disabled):hover{background:var(--rule)}
+#opts button[aria-pressed=true]{border-color:var(--link)}
+#sure{margin-top:22px}#sure p{margin:0 0 10px;font-weight:600}#sure div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#sure button{min-height:52px;padding:0 12px;border-radius:var(--r-m);background:var(--fill);font-weight:600;transition:background .2s}#sure button:hover{background:var(--rule)}
 #opts button:disabled{cursor:default;color:var(--ink)}
 #opts .good{border-color:light-dark(#1d7a3e,#3fc06b);background:light-dark(#e8f5ec,#16301f)}#opts .bad{border-color:light-dark(#c8302b,#ff6961);background:light-dark(#fdecea,#3a1a19)}
 #opts small{display:block;font-size:14px;font-weight:600}
 #fb{margin-top:20px}#fb b{font-size:19px}
+#quiz h3{font-size:18px;margin:30px 0 0}#quiz .tally li{display:flex;gap:16px;align-items:center}#quiz .tally li>b{font-size:24px;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}#quiz .tally small{display:block;font-size:15px;color:var(--soft)}
 #quiz ul{list-style:none;margin:0;padding:0}#quiz li{padding:12px 0}#quiz li+li{border-top:1px solid var(--rule)}
 @media(max-width:859px){
 #quiz{min-height:80vh;padding:8px 12px 90px}
@@ -107,6 +111,7 @@ header{padding:14px 16px;gap:8px 16px}h1{font-size:26px}
 }
 </style>
 <style>@media(max-width:859px){#panel{margin-bottom:104px}#quiz{padding-bottom:170px}#back{bottom:84px}}
+@media(orientation:landscape) and (max-height:500px){#panel{margin-bottom:16px}#quiz{padding-bottom:90px}#back{bottom:16px}#map{height:84vh;height:84dvh}}
 </style></head>
 <body>
 <header>
@@ -169,23 +174,26 @@ function trunk(){
 }
 // ---------- quiz ----------
 // questions/<concept id>: {items:[{id, kind:"meaning"|"difference"|"work", q, right, wrong:[{text,note},{text,note}], why}]}
-// progress/<concept id>: {read, q:{<question id>:{box, due, seen}}}   round/current: the round in play, so it survives a reload
-let Q=new Map,prog=new Map,round=null,ready=false,store=null,scope='read',trouble=false;
+// progress/<concept id>: {read, q:{<question id>:{box, due, seen, sure}}}   round/current: the round in play, so it survives a reload
+let Q=new Map,prog=new Map,round=null,ready=false,store=null,scope='',trouble=false;
 const GAP=[1,3,7,14,30],DAY=864e5,quiz=$('#quiz'),LEVEL={meaning:0,difference:1,work:2};
 const today=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
 // a page that embeds this one may pass {"read":["llm",…]}: those count as read here too. The list is kept in its own
 // document, given/learning-path, so it also counts when this page is opened directly; the reader's own marks in progress/ are never touched by it
-let given=new Set;const mine=id=>prog.get(id)?.read===true,isRead=id=>mine(id)||given.has(id);
+let given=new Set,told=false,review=false;const mine=id=>prog.get(id)?.read===true,isRead=id=>mine(id)||given.has(id);
 let live=false,kept=null;
 const ids=v=>Array.isArray(v?.read)?[...new Set(v.read.filter(x=>typeof x==='string'&&x.length<200))].slice(0,2000).sort():null;
-function take(v){const l=ids(v);if(!l)return;live=true;given=new Set(l);keepGiven();settle()}
+function take(v){const l=ids(v);if(!l)return;live=told=true;given=new Set(l);keepGiven();settle()}
 function keepGiven(){if(!live||!store||kept===null)return;const l=[...given],k=l.join();if(k===kept)return;kept=k;store.doc('given/learning-path').set({read:l}).catch(()=>{})}
-function recall(s){const l=ids(s.exists?s.data():null)||[];kept=l.join();if(live)keepGiven();else{given=new Set(l);settle()}}
-const rec=(id,k)=>prog.get(id)?.q?.[k];
+function recall(s){const l=ids(s.exists?s.data():null)||[];kept=l.join();told=true;if(live)keepGiven();else{given=new Set(l);settle()}}
+// box = how many days in a row, each time on or after its due day, the question was answered right with confidence. 0 = missed last time.
+const rec=(id,k)=>prog.get(id)?.q?.[k],isDue=o=>!!o&&(o.box===0||o.due<=today());
+const dueOf=id=>(Q.get(id)||[]).filter(i=>isDue(rec(id,i.id))).length,dueAll=()=>[...C.keys()].reduce((n,id)=>n+dueOf(id),0);
 const right=id=>(Q.get(id)||[]).filter(i=>rec(id,i.id)?.box>0).length;
-const status=id=>{const i=Q.get(id)||[];return !i.some(x=>rec(id,x.id))?'':right(id)===i.length?'known':'learning'};
+// known = every question right on at least two separate days, and none of them waiting for a review
+const status=id=>{const i=Q.get(id)||[];return !i.some(x=>rec(id,x.id))?'':i.every(x=>rec(id,x.id)?.box>1&&!isDue(rec(id,x.id)))?'known':'learning'};
 function label(b,c){const s=status(c.id);b.replaceChildren(dot(c.group),c.name);
-  if(s){const m=el('span',{className:'st',textContent:s==='known'?'✓':'',title:s==='known'?'Known':'Still learning'});if(s!=='known')m.classList.add('half-mark');m.setAttribute('role','img');m.setAttribute('aria-label',m.title);b.append(m)}}
+  if(s){const m=el('span',{className:'st',textContent:s==='known'?'✓':'',title:s==='known'?'Known':dueOf(c.id)?'Due for review':'Still learning'});if(s!=='known')m.classList.add('half-mark');m.setAttribute('role','img');m.setAttribute('aria-label',m.title);b.append(m)}}
 function marks(){for(const[id,b]of nodes)label(b,C.get(id));base=new Map}
 // saving: one write at a time, newest version of each document wins, failed ones are kept and tried again
 const pend=new Map;let writing='';
@@ -198,7 +206,7 @@ const note=()=>{const n=$('#saved');if(n)n.textContent=trouble?'Your progress co
 function readButton(id){const b=el('button',{id:'read',type:'button'}),t=()=>{const y=isRead(id),g=y&&!mine(id);b.textContent=g?'✓ Marked as done on your learning path':y?'✓ Read':'I’ve read this';b.setAttribute('aria-pressed',y);b.disabled=!ready||g};t();
   b.onclick=()=>{const p={q:{},...prog.get(id),read:!mine(id)};prog.set(id,p);save('progress/'+id,p);t()};return b}
 
-const pool=s=>[...C.values()].filter(c=>Q.has(c.id)&&(s==='all'||(s==='read'?isRead(c.id):c.group===s))).flatMap(c=>Q.get(c.id).map(i=>({c:c.id,i})));
+const pool=s=>[...C.values()].filter(c=>Q.has(c.id)&&(s==='all'||(s==='due'&&(dueOf(c.id)||isRead(c.id)&&!status(c.id)))||(s==='read'?isRead(c.id):c.group===s))).flatMap(c=>Q.get(c.id).map(i=>({c:c.id,i})));
 const mix=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 function choose(s){
   const all=mix(pool(s)),t=today(),R=x=>rec(x.c,x.i.id);
@@ -206,62 +214,73 @@ function choose(s){
   // harder questions open up once the easier ones about that concept were answered correctly
   const open=x=>Q.get(x.c).every(i=>LEVEL[i.kind]>=LEVEL[x.i.kind]||rec(x.c,i.id)?.box>0),byLevel=(a,b)=>LEVEL[a.i.kind]-LEVEL[b.i.kind];
   const fresh=all.filter(x=>!R(x)),easy=fresh.filter(open).sort(byLevel),hard=fresh.filter(x=>!open(x)).sort(byLevel);
+  const shaky=x=>R(x)?.box===0&&R(x).sure===true;missed.sort((a,b)=>shaky(b)-shaky(a));
+  // a review round: everything that is due, then the first questions about finished concepts that were never tested
+  if(s==='due')return[...missed,...due.sort((a,b)=>R(a).due-R(b).due),...easy].slice(0,10);
   const old=[...missed,...due],keep=old.slice(0,Math.max(7,10-easy.length));
-  return mix([...new Set([...keep,...easy,...old,...hard,...later])].slice(0,10));
+  return mix([...new Set([...keep,...easy,...old,...hard,...later])].slice(0,10)).sort((a,b)=>shaky(b)-shaky(a));
 }
-function start(){const L=choose(scope);if(!L.length)return;
+let sel=-1;
+function start(){const L=choose(scope);if(!L.length)return;sel=-1;
   round={at:0,done:false,list:L.map(x=>({c:x.c,q:x.i.id,order:mix([0,1,2]),pick:-1}))};save('round/current',round);paint(true)}
 const item1=x=>(Q.get(x.c)||[]).find(i=>i.id===x.q);
 const choices=(x,i)=>x.order.map(n=>n===0?{n,text:i.right}:{n,text:i.wrong[n-1].text,note:i.wrong[n-1].note});
-function answer(n){const x=round.list[round.at];if(x.pick>=0)return;x.pick=n;
-  const p=JSON.parse(JSON.stringify({read:false,q:{},...prog.get(x.c)})),o=p.q[x.q],ok=n===0,box=ok?Math.min(5,(o?.box||0)+1):0;
-  // a correct answer given before it was due does not push the question further away
-  p.q[x.q]=ok&&o?.box>0&&o.due>today()?{...o,seen:o.seen+1}:{box,due:ok?new Date(today()+GAP[box-1]*DAY+DAY/2).setHours(0,0,0,0):today(),seen:(o?.seen||0)+1};
+function answer(n,sure){const x=round.list[round.at];if(x.pick>=0)return;x.pick=n;x.sure=sure;sel=-1;
+  const p=JSON.parse(JSON.stringify({read:false,q:{},...prog.get(x.c)})),o=p.q[x.q],ok=n===0,box=!ok?0:sure?Math.min(5,(o?.box||0)+1):Math.max(1,o?.box||0);
+  // a correct answer given before it was due does not push the question further away; a guess that was right comes back tomorrow
+  p.q[x.q]=ok&&sure&&o?.box>0&&o.due>today()?{...o,seen:o.seen+1,sure}:{sure,box,due:ok&&!sure?new Date(today()+DAY*1.5).setHours(0,0,0,0):ok?new Date(today()+GAP[box-1]*DAY+DAY/2).setHours(0,0,0,0):today(),seen:(o?.seen||0)+1};
   prog.set(x.c,p);save('progress/'+x.c,p);save('round/current',round);marks();paint();$('#next')?.focus({preventScroll:true});$('#fb')?.scrollIntoView({block:'nearest'})}
 function next(){round.at++;if(round.at>=round.list.length)round.done=true;save('round/current',round);paint(true)}
 const btn=(cls,text,fn)=>{const b=el('button',{type:'button',className:cls,textContent:text});b.onclick=fn;return b};
 const soft=t=>el('p',{className:'soft',textContent:t});
 function paint(top){
   if(quiz.hidden)return;
+  // #review starts a review round as soon as the questions, the answers and the finished concepts are known
+  if(review&&C.size&&ready&&Q.size&&told){review=false;saved=null;if(pool('due').length){scope='due';start();return}round=null}
   const box=el('div'),h=t=>{const e=el('h2',{textContent:t});e.tabIndex=-1;return e};
-  if(!C.size||!ready||!Q.size)box.append(h('Quiz'),soft('Loading your questions…'));
+  if(!C.size||!ready||!Q.size||review)box.append(h('Quiz'),soft('Loading your questions…'));
   else if(!round)home(box,h);else if(round.done)result(box,h);else ask(box,h);
   const n=soft('');n.id='saved';n.setAttribute('role','status');box.append(n);quiz.replaceChildren(box);note();
   if(top){quiz.scrollTop=0;if(innerWidth<860)scrollTo(0,0);box.querySelector('h2').focus({preventScroll:true})}
 }
 function home(box,h){
-  const ids=[...C.keys()].filter(k=>Q.has(k)),k=ids.filter(i=>status(i)==='known').length,l=ids.filter(i=>status(i)==='learning').length;
+  const ids=[...C.keys()].filter(k=>Q.has(k)),w=dueAll(),k=ids.filter(i=>status(i)==='known').length,l=ids.filter(i=>status(i)==='learning').length;
   const b=el('div',{className:'bar'}),i1=el('i'),i2=el('i',{className:'half'});i1.style.width=k/ids.length*100+'%';i2.style.width=l/ids.length*100+'%';b.append(i1,i2);
+  if(!scope||scope==='due'&&!pool('due').length)scope=w?'due':'read';
   const f=el('fieldset',{},el('legend',{textContent:'What do you want to be tested on?'}));
-  for(const[v,t]of[['read','Concepts I’ve read'],['all','All topics'],...groups.map(g=>[g,g])]){const n=new Set(pool(v).map(x=>x.c)).size;
+  for(const[v,t]of[...(pool('due').length?[['due',w?'Due for review':'Finished, not tested yet']]:[]),['read','Concepts I’ve read'],['all','All topics'],...groups.map(g=>[g,g])]){const n=new Set(pool(v).map(x=>x.c)).size;
     const r=el('input',{type:'radio',name:'scope',value:v,checked:v===scope});r.onchange=()=>{scope=v;foot()};
     f.append(el('label',{},r,el('span',{textContent:t}),el('span',{textContent:n+(n===1?' concept':' concepts')})))}
-  const out=el('div');const foot=()=>{const n=Math.min(10,pool(scope).length);
-    if(n)out.replaceChildren(btn('go',`Start ${n} questions`,start));
+  const out=el('div');const foot=()=>{const n=choose(scope).length;
+    if(n)out.replaceChildren(btn('go',`Start ${n} question${n===1?'':'s'}`,start));
     else out.replaceChildren(el('p',{textContent:'You have not marked any concepts as read yet. Open one on the map and press “I’ve read this”, or choose another option above.'}),btn('go','Go to the map',()=>go('')))};
-  box.append(h('Test what you know'),el('p',{textContent:`${k} known, ${l} still learning, ${ids.length-k-l} not tested yet.`}),b,
-    soft('Three options per question, with an explanation after each answer. Questions you miss come back sooner. A concept counts as known when you have got all of its questions right.'),f,out);foot();
+  box.append(h('Test what you know'),el('p',{textContent:`${k} known, ${l} still learning, ${ids.length-k-l} not tested yet.`+(w?` ${w} question${w===1?' is':'s are'} due for review.`:'')}),b,
+    soft('Pick an answer, then say how sure you are. Questions you miss or guess come back sooner. A concept counts as known once you have got all of its questions right on two separate days, and stays known as long as you keep up with its reviews.'),f,out);foot();
 }
 function ask(box,h){
   const x=round.list[round.at],i=item1(x),c=C.get(x.c),N=round.list.length,b=el('div',{className:'bar'}),fill=el('i');fill.style.width=(round.at+(x.pick>=0))/N*100+'%';b.append(fill);
   const opts=el('div',{id:'opts'});
-  for(const o of choices(x,i)){const e=btn('',o.text,()=>answer(o.n));
+  for(const o of choices(x,i)){const e=btn('',o.text,()=>pick(o.n,e));if(x.pick<0)e.setAttribute('aria-pressed',o.n===sel);
     if(x.pick>=0){e.disabled=true;if(o.n===0){e.className='good';e.append(el('small',{textContent:x.pick===0?'✓ Your answer, correct':'✓ Correct answer'}))}else if(o.n===x.pick){e.className='bad';e.append(el('small',{textContent:'✗ Your answer'}))}}
     opts.append(e)}
-  box.append(soft(`Question ${round.at+1} of ${N}`),b,h(i.q),opts);
-  if(x.pick>=0){const f=el('div',{id:'fb'},el('p',{},el('b',{textContent:x.pick===0?'Correct':'Not quite'})));f.setAttribute('role','status');
+  const q=el('div',{id:'sure',hidden:sel<0},el('p',{id:'howsure',textContent:'How sure are you?'}),el('div',{},btn('','I’m sure',()=>answer(sel,true)),btn('','Not sure',()=>answer(sel,false))));q.setAttribute('role','group');q.setAttribute('aria-labelledby','howsure');
+  const pick=(n,e)=>{sel=n;for(const k of opts.children)k.setAttribute('aria-pressed',k===e);q.hidden=false;q.scrollIntoView({block:'nearest'})};
+  box.append(soft(`Question ${round.at+1} of ${N}`),b,h(i.q),opts,...(x.pick<0?[q]:[]));
+  if(x.pick>=0){const f=el('div',{id:'fb'},el('p',{},el('b',{textContent:x.pick===0?(x.sure===false?'Correct, and it comes back tomorrow':'Correct'):x.sure?'Not quite, and you were sure':'Not quite'})));f.setAttribute('role','status');
     if(x.pick>0)f.append(el('p',{textContent:i.wrong[x.pick-1].note}));
     const n=btn('go',round.at+1<N?'Next question':'See your result',next);n.id='next';
     f.append(el('p',{textContent:i.why}),el('div',{className:'row'},n,btn('plain',`Read about ${c.name} on the map`,()=>go(x.c))));box.append(f)}
   else box.append(el('div',{className:'row'},btn('plain','End this round',()=>{round.list=round.list.filter(y=>y.pick>=0);if(round.list.length){round.done=true;round.at=round.list.length}else round=null;save('round/current',round||{done:true,at:0,list:[]});paint(true)})));
 }
 function result(box,h){
-  const ok=round.list.filter(x=>x.pick===0).length,miss=round.list.filter(x=>x.pick>0);
-  box.append(h(`${ok} of ${round.list.length} correct`));
-  if(miss.length)box.append(el('p',{textContent:'These will come back in your next rounds. Read the concept again first if you like.'}),
+  const T=(ok,sure)=>round.list.filter(x=>(x.pick===0)===ok&&x.sure===sure),hit=round.list.filter(x=>x.pick===0).length,miss=round.list.filter(x=>x.pick>0).sort((a,b)=>!!b.sure-!!a.sure);
+  const rows=[['Right and sure',T(true,true),'You know these.'],['Right but not sure',T(true,false),'They come back tomorrow.'],['Wrong but sure',T(false,true),'The ones to look at first.'],['Wrong and not sure',T(false,false),'They come back in your next rounds.']].filter(x=>x[1].length);
+  box.append(h(`${hit} of ${round.list.length} correct`));
+  if(rows.length)box.append(el('ul',{className:'tally'},...rows.map(([t,l,w])=>el('li',{},el('b',{textContent:l.length}),el('span',{},el('b',{textContent:t}),el('small',{textContent:w}))))));
+  if(miss.length)box.append(el('h3',{textContent:'Read these again'}),
     el('ul',{},...miss.map(x=>{const i=item1(x);return el('li',{},el('b',{textContent:i.q}),el('div',{textContent:'Correct answer: '+i.right}),btn('plain',`Read about ${C.get(x.c).name} on the map`,()=>go(x.c)))})));
-  else box.append(el('p',{textContent:'You got everything right. These questions will come back later to check that you still remember.'}));
-  box.append(el('div',{className:'row'},btn('go','New round',()=>{round=null;paint(true)}),btn('plain','Back to the map',()=>{round=null;go('')})));
+  const left=dueAll();if(left)box.append(soft(`${left} question${left===1?' is':'s are'} still due for review.`));
+  box.append(el('div',{className:'row'},btn('go','New round',()=>{round=null;if(scope==='due')scope='';paint(true)}),btn('plain','Back to the map',()=>{round=null;go('')})));
 }
 function quizView(on){quiz.hidden=!on;map.hidden=panel.hidden=$('#find').hidden=$('#chips').hidden=on;$('#mode').textContent=on?'Map':'Quiz';$('#back').hidden=true}
 function bar(){const b=$('#back');b.hidden=!round;if(round)b.textContent=round.done?'← Back to your result':`← Back to quiz (${round.at+1} of ${round.list.length})`}
@@ -353,7 +372,7 @@ function move(L,jump){
   step(t0);
 }
 function go(id){if(location.hash.slice(1)===id){route();return}location.hash=id}
-function route(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}quizView(id==='quiz');if(id==='quiz'){focus='';paint();return}
+function route(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}if(id==='review'){review=true;try{history.replaceState(null,'','#quiz')}catch{}id='quiz'}quizView(id==='quiz');if(id==='quiz'){focus='';paint();return}
   focus=C.has(id)?id:'';if(focus&&only){only='';chips()}draw(!pos.size);show();bar()}
 const item=(id,note)=>{const c=C.get(id),b=el('button',{type:'button'},dot(c.group),' ',el('b',{textContent:c.name}));if(note)b.append(el('small',{textContent:note}));b.onclick=()=>{go(id);panel.scrollTop=0};return el('li',{},b)};
 function show(){
@@ -364,14 +383,14 @@ function show(){
     panel.replaceChildren(el('h2',{textContent:C.size+(C.size===1?' concept':' concepts')}),
       el('p',{textContent:'The map shows only the main connections. Pick a word to bring it to the centre with everything it connects to. With a mouse, you can also just point at a word to see all its links. Drag the map to move around it.'}),
       el('p',{textContent:`You have marked ${[...C.keys()].filter(isRead).length} of ${C.size} as read.`}),
-      ...([...C.keys()].some(k=>status(k))?[el('p',{},'On the map, ✓ means you got all of a concept’s quiz questions right, and ',el('span',{className:'half-mark'}),' means you are still learning it.')]:[]),
+      ...([...C.keys()].some(k=>status(k))?[el('p',{},'On the map, ✓ means you know a concept: all its quiz questions right on two separate days. ',el('span',{className:'half-mark'}),' means you are still learning it or a review is due.')]:[]),
       el('h3',{textContent:'Latest additions'}),el('ul',{},...all.slice(0,8).map(x=>item(x.id,'Added '+nice(x.added)))));
     return}
   const near=[...adj.get(c.id)].sort((a,b)=>C.get(a[0]).name.localeCompare(C.get(b[0]).name)),url=/^https:\/\//.test(c.source.url)?c.source.url:'';
   panel.replaceChildren(el('p',{className:'meta'},el('span',{textContent:c.group})),
     el('h2',{textContent:c.name}),el('p',{textContent:c.plain}),
     el('div',{className:'why'},el('h3',{textContent:'Why it matters for process automation'}),el('p',{textContent:c.why})),
-    readButton(c.id),...(status(c.id)?[el('p',{className:'meta',textContent:`Quiz: ${right(c.id)} of ${Q.get(c.id).length} questions right`})]:[]),
+    readButton(c.id),...(status(c.id)?[el('p',{className:'meta',textContent:`Quiz: ${right(c.id)} of ${Q.get(c.id).length} questions right`+(dueOf(c.id)?`, ${dueOf(c.id)} due for review`:'')})]:[]),
     el('h3',{textContent:'Connected to'}),near.length?el('ul',{},...near.map(([id,how])=>item(id,how))):el('p',{textContent:'Nothing yet.'}),
     el('h3',{textContent:'Source'}),el('p',{},url?el('a',{href:url,target:'_blank',rel:'noopener',textContent:c.source.title||url}):(c.source.title||'No source recorded')),
     el('p',{className:'meta',textContent:'Added '+nice(c.added)}));
@@ -417,7 +436,7 @@ $('#in').onclick=()=>zoom(1.3);$('#out').onclick=()=>zoom(1/1.3);$('#all').oncli
 addEventListener('hashchange',route);
 let size='';const ro=new ResizeObserver(()=>{const s=map.clientWidth+'x'+map.clientHeight;if(s!==size){size=s;base=new Map;draw(true)}});ro.observe(map);
 document.fonts?.ready.then(()=>{base=new Map;draw(true)});
-if(location.hash==='#quiz'){quizView(true);paint()}
+if(location.hash==='#quiz'||location.hash==='#review')route();
 // read marks passed in by an embedding page
 (async()=>{const e=await window.claude?.use?.('embed');if(!e)return;try{e.onInput?.(take);const v=await e.input?.();if(v)take(v)}catch{}})();
 // data
@@ -435,7 +454,7 @@ if(location.hash==='#quiz'){quizView(true);paint()}
   store=db;const lost=()=>{trouble=true;if(!ready||!Q.size)quiz.textContent='The quiz couldn’t be loaded. Reload the page to try again.'};
   db.collection('questions').limit(1000).onSnapshot(s=>{if(!(s.empty&&s.metadata.fromCache))loadQ(s.docs)},lost);
   db.collection('progress').limit(1000).onSnapshot(s=>{if(s.metadata.fromCache&&!ready)return;ready=true;loadP(s)},lost);
-  db.doc('given/learning-path').get().then(recall,()=>{});
+  db.doc('given/learning-path').get().then(recall,()=>{told=true;settle()});
   db.doc('round/current').get().then(s=>{if(s.exists){saved=s.data();settle()}},()=>{});
 })();
 }

@@ -15,7 +15,8 @@
    "why": "More information is not always better. Before you pay for a larger model, check what you are sending to the one you have.",
    "sources": [
     {
-     "title": "Sample text, no real source"
+     "title": "Sample text, no real source",
+     "date": "2026-12-28"
     }
    ]
   }
@@ -74,9 +75,11 @@
    "text": "An invented bank paused a chatbot after it promised a refund that its rules do not allow.",
    "sources": [
     {
-     "title": "Sample text, no real source"
+     "title": "Sample text, no real source",
+     "date": "2026-12-28"
     }
-   ]
+   ],
+   "label": "reported"
   },
   {
    "text": "A reminder about open-weight models: you can download the finished model, but usually not the data it learned from.",

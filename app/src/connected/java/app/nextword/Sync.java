@@ -67,6 +67,9 @@ final class Sync {
                 try { b = http(key, Config.NEWS, "GET", "/contents/" + p + "?ref=main", null, true); } catch (Refused e) { if (e.code != 404) throw e; continue; }
                 if (Store.sha(b).equals(files.getString(p))) Store.save(c, p, b);
             }
+            Set<String> listed = new HashSet<>();
+            for (Iterator<String> i = files.keys(); i.hasNext(); ) listed.add(i.next());
+            Store.prune(c, listed);
             Store.prefs(c).edit().putLong("checked", System.currentTimeMillis()).apply();
             Keys.lost(c, Keys.NEWS, false);
             return true;

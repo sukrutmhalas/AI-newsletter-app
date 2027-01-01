@@ -15,7 +15,7 @@
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/map.png" width="240" alt="Map tab with concepts joined by lines"><br><b>Map</b><br>How the concepts connect</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/quiz.png" width="240" alt="Quiz question with the answer explained"><br><b>Quiz</b><br>Missed questions come back</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/quiz.png" width="240" alt="Quiz question that asks how sure you are of your answer"><br><b>Quiz</b><br>It asks how sure you are</td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/models.png" width="240" alt="Models tab with a bar chart of sample scores"><br><b>Models</b><br>Open and closed models compared</td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/shares.png" width="240" alt="Shares tab with the biggest days numbered"><br><b>Shares</b><br>Why the big days happened</td>
 </tr>
@@ -25,7 +25,7 @@
 
 ## Try it
 
-**On an Android phone (Android 13 or newer):** download [next-word-demo-1.2.apk](install/next-word-demo-1.2.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
+**On an Android phone (Android 13 or newer):** download [next-word-demo-1.3.apk](install/next-word-demo-1.3.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
 
 **In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
 
@@ -55,6 +55,15 @@ I wanted to stay up to date with what happens in AI, mainly for process automati
 | Everything inside the app | All screens work without a connection, and only sources open in the browser |
 | Works while my laptop is off | The daily run happens in the cloud |
 
+### What an audit changed
+
+In January 2027 I had Claude check the whole app, and picked these improvements from its list:
+
+- **The quiz asks how sure you are.** A lucky guess comes back the next day, and a wrong answer you were sure about comes first. A concept counts as known only when all its questions were right on two separate days and no review is overdue.
+- **The Path tab says what is due.** Questions return after 1, 3, 7, 14 and 30 days.
+- **News shows how solid it is.** Items can be marked as reported, opinion or speculation, sources carry their date, and “Why it matters” is labelled as the AI’s own reading.
+- **The Models tab helps to choose.** It suggests which model to try first for which job.
+
 ## How the full version works
 
 ```mermaid
@@ -71,9 +80,9 @@ flowchart LR
 
 A few parts I find worth a look:
 
-- **The agent’s output is checked by ordinary code.** The app shows an edition only when its checksum matches the published list. In the full version, a script refuses share prices with a gap, a missing company or a jump of more than 25%. A new concept needs a source, a link to one the reader knows and [three complete questions](tools/add-concept.mjs).
+- **The agent’s output is checked by ordinary code.** The app shows an edition only when its checksum matches the published list, and a half-written edition is [refused before it is published](tools/build.py). In the full version, a script refuses share prices with a gap, a missing company or a jump of more than 25%. A new concept needs a source, a link to one the reader knows and [three complete questions](tools/add-concept.mjs).
 - **Each key can do one thing.** The app has one key that can only read editions and another that can only save progress. It tests the first one and [refuses it if it can also write](app/src/connected/java/app/nextword/Sync.java). Both are [encrypted on the phone](app/src/connected/java/app/nextword/Keys.java).
-- **A late edition is not silent.** The app looks every ten minutes from 7:35. If nothing has arrived by 9:00, it says so. The [time rules](app/src/main/java/app/nextword/Schedule.java) are separate from Android and [tested](app/src/test/java/app/nextword/ScheduleTest.java), including clock changes and other time zones.
+- **A late edition is not silent.** The app looks every ten minutes from 7:35. If nothing has arrived by 9:00, it says so once, then keeps looking every hour until 13:00. In the full version, a second scheduled check finishes an edition that the first run left undone. The [time rules](app/src/main/java/app/nextword/Schedule.java) are separate from Android and [tested](app/src/test/java/app/nextword/ScheduleTest.java), including clock changes and other time zones.
 - **Delivered content can’t touch progress.** The app [accepts only known file names](app/src/main/java/app/nextword/Store.java), and the reader’s own marks are not among them.
 
 ## How AI was used
