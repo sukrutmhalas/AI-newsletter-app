@@ -2,7 +2,7 @@
 
 **Next Word is an Android app for staying up to date with AI in a few minutes a day.** It covers:
 
-- **What is happening:** one main story each weekday and why it matters at work, instead of a flood of headlines
+- **What is happening:** one main story a day, weekends included, and why it matters at work, instead of a flood of headlines
 - **Which AI models lead:** the top models, how they score on benchmarks, and which ones you can download
 - **How the AI companies are doing:** their share prices, and the likely reasons behind the big moves
 - **What it all means:** AI concepts in plain language, on a learning path, a map and a quiz
@@ -25,7 +25,7 @@
 
 ## Try it
 
-**On an Android phone (Android 13 or newer):** download [next-word-demo-1.3.apk](install/next-word-demo-1.3.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
+**On an Android phone (Android 13 or newer):** download [next-word-demo-1.4.apk](install/next-word-demo-1.4.apk) and open it. Android warns about apps from outside its store, so you have to allow the installation. The demo needs no account, has no network permission and keeps your progress on the phone.
 
 **In a browser:** with Node, Playwright and Python 3, run `node tools/screenshots.cjs --serve`.
 
@@ -46,7 +46,7 @@ I wanted to stay up to date with what happens in AI, mainly for process automati
 | Decision | What it led to |
 |---|---|
 | Guide me, don’t bombard me | One main story a day, a learning path with one next step, and a line that says when an edition can be skipped |
-| About two hours a week | 10 to 15 minutes each weekday and one longer session with the quiz |
+| About two hours a week | 10 to 15 minutes a day and one longer session with the quiz |
 | Nothing I learn should get lost | Every concept has a place on a map. The map shows only the main lines, because showing all of them was too cluttered |
 | Test me | Three questions per concept: what it means, how it differs, and how to use it at work |
 | Give me advice I can follow | The best practice of the day names the concepts it builds on. An edition leaves it out when there is nothing to build on yet |
@@ -68,7 +68,7 @@ In January 2027 I had Claude check the whole app, and picked these improvements 
 
 ```mermaid
 flowchart LR
-  A[Weekday morning:<br>an AI agent runs] --> B[Reads news, papers<br>and closing prices]
+  A[Every morning:<br>an AI agent runs] --> B[Reads news, papers<br>and closing prices]
   B --> C[Writes the edition<br>for the next open concept]
   C --> D[Checks and publishes<br>to a private repository]
   D --> E[App fetches<br>what changed]

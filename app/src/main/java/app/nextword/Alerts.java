@@ -39,7 +39,7 @@ final class Alerts {
 
     static void channel(Context c) {
         NotificationChannel ch = new NotificationChannel(CHANNEL, "New editions", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("Tells you when the weekday edition is ready");
+        ch.setDescription("Tells you when the day\u2019s edition is ready");
         c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
     }
 

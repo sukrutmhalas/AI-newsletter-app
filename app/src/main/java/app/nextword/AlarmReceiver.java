@@ -18,7 +18,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     /** One check. Alerts once when the edition is there, and once before that if it is late. */
     static void run(Context c, ZonedDateTime now) {
         LocalDate day = now.toLocalDate(), done = Alerts.doneFor(c);
-        if (!Schedule.weekday(day) || (done != null && !day.isAfter(done))) return;
+        if (done != null && !day.isAfter(done)) return;
         Source.pull(c);
         String headline = Store.headline(c, day.toString());
         boolean late = !now.toLocalTime().isBefore(Schedule.LATE) && !Alerts.lateSaid(c, day);

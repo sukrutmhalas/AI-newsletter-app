@@ -39,7 +39,7 @@ for(const[id,,group,,first,drift,listed]of COMPANIES){const n=listed||N,own=new 
  for(const[back,who,move]of EVENTS)if(who===id||who.startsWith("ALL")||/^CHIP[+-]$/.test(who)&&group)own.set(back,who===id?move:move*(.8+rnd()*.4));
  let p=first;prices[id]=Array.from({length:n},(_,i)=>{const back=n-1-i,noise=Math.max(-1.7,Math.min(1.7,(rnd()+rnd()+rnd()-1.5)*1.5));if(i)p*=1+(own.get(back)??drift+noise)/100;return p.toFixed(2)}).join(" ")}
 // The full app adds prices on the morning after they closed
-const next=new Date(last+"T00:00Z");do next.setUTCDate(next.getUTCDate()+1);while(next.getUTCDay()%6===0);
+const next=new Date(last+"T00:00Z");next.setUTCDate(next.getUTCDate()+1);
 const data={updated:next.toISOString().slice(0,10),days:days.join(" "),prices,companies:COMPANIES.map(([id,name,group,what,,,,why])=>({id,name,group,what,why})),
  reasons:EVENTS.map(([back,who,,text])=>({who,day:days[N-1-back],text}))};
 writeFileSync(new URL("../web/market-data.js",import.meta.url),"// Invented companies and prices, written by tools/sample-prices.mjs. Reasons can also carry a source: {who,day,text,url,source}.\nwindow.MARKET="+JSON.stringify(data,null,1)+";\n");

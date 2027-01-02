@@ -108,7 +108,7 @@ const M=[["Closed model 1","Sample lab A",64,9.8,"c","No"],["Closed model 2","Sa
 // skill, example, open model, best closed model, which one
 const D=[["Long documents","Answers from business files",54,49,"Closed model 2"],["Command-line work","Tasks on a computer",66,71,"Closed model 1"],["Office automation","Steps across several apps",70,88,"Closed model 1"],["Avoiding made-up answers","Says so when it does not know",59,83,"Closed model 3"],["Changing real code","Fixes in existing software",28,52,"Closed model 1"],["Recalling facts","Questions without sources",47,73,"Closed model 1"],["Science problems","Questions for experts",31,77,"Closed model 2"]];
 const $=i=>document.getElementById(i),cost=v=>v==null?"not listed":"$"+v.toFixed(2),st={c:"Closed",o:"Open weight",s:"Download promised, not out yet"};
-$("upd").innerHTML=`<b>Last updated ${new Date(CHECKED+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</b><br>The full app checks real scores every weekday morning.`;
+$("upd").innerHTML=`<b>Last updated ${new Date(CHECKED+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</b><br>The full app checks real scores every morning.`;
 const top=k=>Math.max(...M.filter(m=>m[4]===k).map(m=>m[2]));$("gap").textContent=top("c")-top("o");
 for(const k of["score","cost"])for(const e of document.querySelectorAll(`[data-${k}]`)){const m=M.find(m=>m[0]===e.dataset[k]);e.textContent=k==="cost"?cost(m?.[3]):m?.[2]??"?"}
 // Shown at first: every model scoring 47 or more and the five best downloadable ones

@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
             boolean ok = Source.pull(c);
             LocalDate day = LocalDate.now(Schedule.ZONE);
             // Already on screen, so no alert is needed for it any more
-            if (ok && hasWindowFocus() && Schedule.weekday(day) && Store.headline(c, day.toString()) != null) { Alerts.done(c, day); Alerts.schedule(c); }
+            if (ok && hasWindowFocus() && Store.headline(c, day.toString()) != null) { Alerts.done(c, day); Alerts.schedule(c); }
             changed();
         }).start();
     }
